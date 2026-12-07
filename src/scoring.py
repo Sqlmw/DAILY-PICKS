@@ -99,7 +99,21 @@ def select_picks(scored: list[dict], config: dict, today: dt.date) -> list[dict]
     for item in adjacent:
         chosen_ids.add(item["uid"])
 
-    remainder = [item for item in eligible if item["uid"] not in chosen_ids]
+    # 发散推荐仍需在生物/细胞领域内：标题必须出现领域词，避免摘要里偶然一词混入
+    bio_terms = {
+        "cell", "cells", "gene", "genes", "genomic", "genome", "transcript", "transcriptomic",
+        "protein", "biological", "biology", "disease", "drug", "rna", "dna", "perturbation",
+        "patient", "tissue", "single-cell", "regulatory", "expression", "atlas",
+        "organism", "species", "clinical", "biomedical", "phenotype", "molecular",
+    }
+    def in_bio(item: dict) -> bool:
+        title = item.get("title", "").lower()
+        return any(re.search(rf"\b{re.escape(t)}\b", title) for t in bio_terms)
+
+    remainder = [
+        item for item in eligible
+        if item["uid"] not in chosen_ids and in_bio(item)
+    ]
     rng = random.Random(today.isoformat())
     serendipity = rng.sample(remainder, k=1) if remainder else []
 

@@ -15,14 +15,16 @@
 
 ## 工作流程
 
-1. 从 PubMed、arXiv、bioRxiv 抓取最近 7 天的候选论文。
+1. 从 7 个来源抓取最近 7 天的候选论文：PubMed、arXiv、bioRxiv、Europe PMC、OpenAlex、medRxiv，以及 Nature Methods / Nature Biotechnology / Nature Biomedical Engineering / Nature Communications 的 RSS。任一来源失败不影响整体。
 2. 按 DOI / PMID / 规范化标题去重。
 3. 根据 GitHub Issue 中的兴趣描述和种子词打分。
 4. 选出 5 篇：3 篇当前关注 + 1 篇邻近探索 + 1 篇发散推荐。
 5. 为每篇生成五段式中文推荐理由（研究问题 / 方法 / 数据规模 / 关键结果 / 局限）。
 6. 发送 HTML 邮件，并把数据提交回仓库，Pages 页面同步更新。
 
-推荐理由全部用中文书写，默认展开；只呈现能从标题/摘要确认的内容，抽不到的段落直接省略，不写占位说明。英文原文摘要在页面中单独折叠展示，便于核对。配置 `LLM_API_KEY` 后由模型生成更完整的中文理由，未配置时使用中文导读。页面另设“虚拟细胞赛事”栏目，赛事信息在 `config.json` 的 `competitions` 中维护。
+推荐理由全部用中文书写，默认展开；只呈现能从标题/摘要确认的内容，抽不到的段落直接省略，不写占位说明。英文原文摘要在页面中单独折叠展示，便于核对。配置 `LLM_API_KEY` 后由模型生成更完整的中文理由，未配置时使用中文导读。
+
+页面的“虚拟细胞赛事”栏目**每天自动抓取**：Virtual Cell Challenge 官网的赛事状态与统计数据、Arc Institute 新闻列表中与虚拟细胞相关的动态。抓取失败时回退到 `config.json` 的 `competitions` 静态配置，不会让栏目空白。
 
 ## 部署步骤
 
@@ -61,7 +63,7 @@ python -m src.main --dry-run
 
 - `site/rabbit.jpg` 兔子插画由用户提供，仅用于本项目个人文献看板。
 - 页面配色取自该兔子插画的青绿、砖红、米白与石蓝，视觉语言参考敦煌藻井纹样。
-- 论文元数据来自 PubMed / arXiv / bioRxiv 公开接口，页面只展示摘要与链接，不托管全文 PDF。
+- 论文元数据来自 PubMed / arXiv / bioRxiv / Europe PMC / OpenAlex / medRxiv 及 Nature 系列期刊 RSS，页面只展示摘要与链接，不托管全文 PDF。
 - 赛事信息来自 Virtual Cell Challenge 官网与 Arc Institute 公告，链接见页面赛事栏目。
 
 ## 已知边界

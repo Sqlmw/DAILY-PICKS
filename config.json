@@ -22,6 +22,24 @@
       "gene regulatory network",
       "drug response",
       "cross-species"
+    ],
+    "europepmc": "(virtual cell OR in silico cell OR single-cell foundation model OR gene regulatory network OR perturbation response prediction OR drug response prediction) AND (FIRST_PDATE:[2026-12-01 TO 2026-12-31])",
+    "openalex": "virtual cell perturbation single cell foundation model",
+    "medrxiv": [
+      "virtual cell",
+      "perturbation",
+      "drug response",
+      "single-cell"
+    ],
+    "journal_rss": {
+      "Nature Methods": "https://www.nature.com/nmeth.rss",
+      "Nature Biotechnology": "https://www.nature.com/nbt.rss",
+      "Nature Biomedical Engineering": "https://www.nature.com/natbiomedeng.rss",
+      "Nature Communications": "https://www.nature.com/ncomms.rss"
+    },
+    "journal_terms": [
+      "cell", "single-cell", "perturbation", "genome", "transcript", "GRN",
+      "foundation model", "drug response", "spatial", "regulatory"
     ]
   },
   "interest": {
