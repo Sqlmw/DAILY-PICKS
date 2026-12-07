@@ -21,22 +21,10 @@
     <div class="brand">{{SITE_TITLE}}</div>
     <div class="slogan">让每一篇前沿文献，都被好好读一遍</div>
     <nav class="nav">
-      <a href="#top" id="todayBtn">今日</a><span class="sep">｜</span>
-      <a href="#competitions" id="competitionsBtn">赛事</a><span class="sep">｜</span>
+      <a href="#top">今日</a><span class="sep">｜</span>
+      <a href="#competitions">赛事</a><span class="sep">｜</span>
       <a href="#favorites" id="favoritesBtn">收藏</a><span class="sep">｜</span>
-      <span class="settings-wrap" id="settingsWrap">
-        <button class="nav-button" id="settingsBtn" type="button" aria-expanded="false">设置</button>
-        <span class="settings-popover" id="settingsPopover">
-          <span class="settings-title">字体大小</span>
-          <span class="font-choices">
-            <button type="button" data-font="small">小</button>
-            <button type="button" data-font="normal" class="active">标准</button>
-            <button type="button" data-font="large">大</button>
-          </span>
-          <span class="settings-sep"></span>
-          <a id="interestBtn" href="#">修改兴趣 →</a>
-        </span>
-      </span>
+      <a id="interestBtn" class="nav-button" href="#">修改兴趣</a>
     </nav>
   </div>
 </header>
@@ -93,7 +81,6 @@ window.__DIGEST__ = {{DIGEST_JSON}};
 window.__HISTORY__ = {{HISTORY_JSON}};
 window.__ISSUE_URL__ = {{ISSUE_URL_JSON}};
 window.__COMPETITIONS__ = {{COMPETITIONS_JSON}};
-window.__JOURNAL_IF__ = {{JOURNAL_IF_JSON}};
 </script>
 <script src="app.js"></script>
 </body>

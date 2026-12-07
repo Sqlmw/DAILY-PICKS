@@ -3,28 +3,8 @@
   var history = window.__HISTORY__ || [];
   var issueUrl = window.__ISSUE_URL__ || "#";
   var competitions = window.__COMPETITIONS__ || [];
-  var journalIf = window.__JOURNAL_IF__ || {};
 
   var bucketLabel = { focus: "当前关注", adjacent: "邻近探索", serendipity: "发散推荐" };
-
-  // 视图状态：刷新后停留在原来的页面
-  var VIEW_KEY = "virtual-cell-view";
-  var DATE_KEY = "virtual-cell-date";
-  var FONT_KEY = "virtual-cell-font";
-  var SCROLL_KEY = "virtual-cell-scroll";
-  function getSaved(key, fallback) {
-    try { return localStorage.getItem(key) || fallback; } catch (e) { return fallback; }
-  }
-  function setSaved(key, value) {
-    try { localStorage.setItem(key, value); } catch (e) { /* 隐私模式忽略 */ }
-  }
-  function journalIfValue(journal) {
-    if (!journal) return "";
-    var name = journal.toLowerCase().replace(/\s*\(.*?\)\s*/g, " ").trim();
-    if (journalIf[name] !== undefined) return journalIf[name];
-    var match = Object.keys(journalIf).filter(function (k) { return name.indexOf(k) >= 0; });
-    return match.length ? journalIf[match[0]] : "";
-  }
 
   // 收藏：仅保存在本机浏览器，不上传，支持导出备份
   var FAV_KEY = "virtual-cell-favorites";
@@ -106,9 +86,7 @@
 
     var top = el("div", "card-top");
     top.appendChild(el("span", "badge", bucketLabel[item.bucket] || "推荐"));
-    var ifValue = journalIfValue(item.journal);
-    var journalText = (item.journal || "") + (ifValue !== "" ? "（IF " + ifValue + "）" : "");
-    top.appendChild(el("span", "meta", journalText + " · " + (item.published || "")));
+    top.appendChild(el("span", "meta", (item.journal || "") + " · " + (item.published || "")));
     var star = el("button", "fav-star" + (isFav ? " saved" : ""), isFav ? "★" : "☆");
     star.type = "button";
     star.title = isFav ? "取消收藏" : "收藏";
@@ -161,7 +139,7 @@
     });
     card.appendChild(tags);
 
-    var link = el("a", "source-link", item.doi ? "查看原文（" + item.doi + "）→" : "查看原文 →");
+    var link = el("a", "source-link", "查看原文 →");
     link.href = item.url || "#";
     link.target = "_blank";
     link.rel = "noopener noreferrer";
@@ -217,80 +195,6 @@
   var interestBtn = document.getElementById("interestBtn");
   if (interestBtn) interestBtn.href = issueUrl;
 
-  // 视图切换：今日 / 赛事 回首页，收藏单独显示
-  function showView(view) {
-    var fav = view === "favorites";
-    var favorites = document.getElementById("favorites");
-    var cards = document.getElementById("cards");
-    var hero = document.getElementById("top");
-    var comp = document.getElementById("competitions");
-    if (favorites) favorites.hidden = !fav;
-    if (cards) cards.hidden = fav;
-    if (hero) hero.hidden = fav;
-    if (comp) comp.hidden = fav;
-    setSaved(VIEW_KEY, view);
-    if (fav) renderFavorites();
-  }
-  function goTop() { window.scrollTo({ top: 0, behavior: "smooth" }); }
-
-  var todayBtn = document.getElementById("todayBtn");
-  if (todayBtn) {
-    todayBtn.addEventListener("click", function (ev) {
-      ev.preventDefault();
-      showView("home");
-      goTop();
-    });
-  }
-  var competitionsBtn = document.getElementById("competitionsBtn");
-  if (competitionsBtn) {
-    competitionsBtn.addEventListener("click", function (ev) {
-      ev.preventDefault();
-      showView("home");
-      setTimeout(function () {
-        var target = document.getElementById("competitions");
-        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 0);
-    });
-  }
-
-  // 设置面板：字体大小 + 修改兴趣
-  var settingsBtn = document.getElementById("settingsBtn");
-  var settingsPopover = document.getElementById("settingsPopover");
-  var settingsWrap = document.getElementById("settingsWrap");
-  var FONT_SCALE = { small: 0.9, normal: 1, large: 1.12 };
-  function applyFont(level) {
-    document.body.style.zoom = FONT_SCALE[level] || 1;
-    setSaved(FONT_KEY, level);
-    var buttons = document.querySelectorAll(".font-choices button");
-    for (var i = 0; i < buttons.length; i++) {
-      buttons[i].classList.toggle("active", buttons[i].getAttribute("data-font") === level);
-    }
-  }
-  function closeSettings() {
-    if (settingsPopover) settingsPopover.classList.remove("open");
-    if (settingsBtn) settingsBtn.setAttribute("aria-expanded", "false");
-  }
-  if (settingsBtn) {
-    settingsBtn.addEventListener("click", function (ev) {
-      ev.stopPropagation();
-      var open = settingsPopover.classList.toggle("open");
-      settingsBtn.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-  }
-  var fontButtons = document.querySelectorAll(".font-choices button");
-  for (var fi = 0; fi < fontButtons.length; fi++) {
-    fontButtons[fi].addEventListener("click", function () {
-      applyFont(this.getAttribute("data-font"));
-    });
-  }
-  document.addEventListener("mousedown", function (ev) {
-    if (settingsWrap && !settingsWrap.contains(ev.target)) closeSettings();
-  });
-  document.addEventListener("keydown", function (ev) {
-    if (ev.key === "Escape") closeSettings();
-  });
-  applyFont(getSaved(FONT_KEY, "normal"));
-
   // 收藏列表
   var favoritesBtn = document.getElementById("favoritesBtn");
   var favoritesSection = document.getElementById("favorites");
@@ -337,14 +241,23 @@
   if (favoritesBtn) {
     favoritesBtn.addEventListener("click", function (ev) {
       ev.preventDefault();
-      showView("favorites");
-      goTop();
+      if (favoritesSection) favoritesSection.hidden = false;
+      if (cardsSection) cardsSection.hidden = true;
+      if (heroSection) heroSection.hidden = true;
+      var comp = document.getElementById("competitions");
+      if (comp) comp.hidden = true;
+      renderFavorites();
+      window.scrollTo(0, 0);
     });
   }
   if (favoritesClose) {
     favoritesClose.addEventListener("click", function () {
-      showView("home");
-      goTop();
+      if (favoritesSection) favoritesSection.hidden = true;
+      if (cardsSection) cardsSection.hidden = false;
+      if (heroSection) heroSection.hidden = false;
+      var comp = document.getElementById("competitions");
+      if (comp) comp.hidden = false;
+      window.scrollTo(0, 0);
     });
   }
 
@@ -399,7 +312,6 @@
             event.stopPropagation();
             currentDate = k;
             dateLabel.textContent = date;
-            setSaved(DATE_KEY, k);
             render(date);
             renderCalendar();
             closePopover();
@@ -440,25 +352,5 @@
   });
 
   renderCalendar();
-
-  // 恢复上次停留的页面、日期与滚动位置
-  var savedView = getSaved(VIEW_KEY, "home");
-  var savedDate = getSaved(DATE_KEY, "");
-  if (savedDate && available[savedDate]) {
-    currentDate = savedDate;
-    dateLabel.textContent = savedDate;
-  }
-  if (digest && digest.date && !getSaved(DATE_KEY, "")) setSaved(DATE_KEY, digest.date);
-  showView(savedView);
-  render(currentDate || (digest && digest.date));
-
-  try {
-    var savedScroll = parseInt(sessionStorage.getItem(SCROLL_KEY) || "0", 10) || 0;
-    if (savedScroll > 0) {
-      setTimeout(function () { window.scrollTo(0, savedScroll); }, 80);
-    }
-  } catch (e) { /* 隐私模式忽略 */ }
-  window.addEventListener("beforeunload", function () {
-    try { sessionStorage.setItem(SCROLL_KEY, String(window.scrollY)); } catch (e) { /* 忽略 */ }
-  });
+  render(digest && digest.date);
 })();
