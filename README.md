@@ -26,6 +26,13 @@
 
 页面的“虚拟细胞赛事”栏目**每天自动抓取**：Virtual Cell Challenge 官网的赛事状态与统计数据、Arc Institute 新闻列表中与虚拟细胞相关的动态。抓取失败时回退到 `config.json` 的 `competitions` 静态配置，不会让栏目空白。
 
+页面交互说明：
+
+- 刷新后仍停留在当前所在页面（今日/收藏）与滚动位置；点“今日”回到首页顶部，点“赛事”从任意页面切回首页并滚动到赛事栏目。
+- 卡片期刊名后括号内的 IF 来自 `config.json` 的 `journal_if` 表，数值取自各期刊官网当前公布的 Journal Impact Factor。目前收录 Gene 2.7、The Plant Journal 6.2、Nature Communications 18.1（2025）、Genome Biology 9.2（2025）。要增加期刊，在 `journal_if` 里加 `"期刊名小写": 数值` 即可；预印本和未收录期刊不显示 IF。
+- 原文链接显示文章 DOI（无 DOI 时只显示“查看原文”）。
+- 右上角“设置”里可切换字体大小（小 / 标准 / 大）和修改兴趣；字体偏好保存在浏览器本地。收藏同样只保存在本机浏览器，不上传仓库。
+
 ## 部署步骤
 
 1. 在 GitHub 新建一个**公开**仓库（Free 账户的 Pages 只支持公开仓库）。
