@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<!-- 兔子插画来自 OpenMoji，许可 CC BY-SA 4.0。署名：OpenMoji – the open-source emoji and icon project. License: CC BY-SA 4.0 -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{SITE_TITLE}}</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <img class="logo" src="https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@master/color/svg/1F407.svg" alt="兔子插画">
+    <div class="brand">{{SITE_TITLE}}</div>
+    <div class="slogan">让每一篇前沿文献，都被好好读一遍</div>
+    <nav class="nav">
+      <a href="#top">今日</a><span class="sep">｜</span>
+      <a href="#archive">归档</a><span class="sep">｜</span>
+      <a href="#interest">兴趣</a><span class="sep">｜</span>
+      <a id="interestBtn" class="nav-button" href="#">修改兴趣</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div class="eyebrow">DAILY PICKS</div>
+    <h1>今日推荐 · <span id="heroDate">{{DATE}}</span></h1>
+    <div class="hero-meta" id="heroMeta">每天 10:07 更新 · 5 篇推荐</div>
+    <div class="date-picker" id="archive">
+      <select id="dateSelect" aria-label="选择日期"></select>
+    </div>
+  </div>
+</section>
+
+<main class="main" id="cards"></main>
+
+<footer class="site-footer" id="interest">
+  <div>{{SITE_TITLE}} · 每天 10:07 与你见面</div>
+  <div>数据来自 PubMed / arXiv / bioRxiv</div>
+</footer>
+
+<script>
+window.__DIGEST__ = {{DIGEST_JSON}};
+window.__HISTORY__ = {{HISTORY_JSON}};
+window.__ISSUE_URL__ = {{ISSUE_URL_JSON}};
+</script>
+<script src="app.js"></script>
+</body>
+</html>

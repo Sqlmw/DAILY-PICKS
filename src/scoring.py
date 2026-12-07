@@ -1,0 +1,127 @@
+"""去重、相关性打分与 3+1+1 选题。"""
+from __future__ import annotations
+
+import datetime as dt
+import random
+import re
+
+
+STOPWORDS = {"the", "and", "for", "with", "from", "this", "that", "into", "using", "based", "via", "cell", "cells", "model", "models"}
+
+
+def normalize_title(title: str) -> str:
+    return re.sub(r"[^a-z0-9\u4e00-\u9fff]+", "", title.lower())
+
+
+def dedupe(items: list[dict]) -> list[dict]:
+    seen: set[str] = set()
+    result: list[dict] = []
+    for item in items:
+        doi = item.get("doi", "").strip().lower()
+        key = f"doi:{doi}" if doi else item.get("uid") or f"title:{normalize_title(item.get('title', ''))}"
+        if key in seen:
+            continue
+        seen.add(key)
+        result.append(item)
+    return result
+
+
+def interest_terms(interest_text: str, config: dict) -> tuple[set[str], set[str]]:
+    """返回（用户明确提到的英文词，全部基础种子词）。"""
+    seed_map = config["interest"]["seed_terms"]
+    base: set[str] = set()
+    explicit: set[str] = set()
+    for chinese, english_terms in seed_map.items():
+        base.update(t.lower() for t in english_terms)
+        if chinese in interest_text:
+            explicit.update(t.lower() for t in english_terms)
+    words = {w.lower() for w in re.findall(r"[A-Za-z][A-Za-z-]{2,}", interest_text)}
+    explicit.update(w for w in words if w not in STOPWORDS)
+    return explicit, base
+
+
+def score_item(item: dict, explicit: set[str], base: set[str], adjacent: set[str], negative: set[str], weights: dict, today: dt.date) -> float:
+    title = item.get("title", "").lower()
+    abstract = item.get("abstract", "").lower()
+    all_terms = explicit | base
+
+    title_hits = sum(1 for term in all_terms if term in title)
+    abstract_hits = sum(1 for term in all_terms if term in abstract)
+    explicit_hits = sum(1 for term in explicit if term in title or term in abstract)
+    adjacent_hits = sum(1 for term in adjacent if term in title or term in abstract)
+    negative_hits = sum(1 for term in negative if term in title)
+
+    score = (
+        title_hits * weights["title_weight"]
+        + abstract_hits * weights["abstract_weight"]
+        + explicit_hits * weights["interest_bonus"]
+        + adjacent_hits * weights["adjacent_bonus"]
+        - negative_hits * 3.0
+    )
+
+    try:
+        published = dt.date.fromisoformat(item.get("published", "")[:10])
+        days_old = max(0, (today - published).days)
+    except ValueError:
+        days_old = 7
+    score += max(0.0, 1 - days_old / 7) * weights["recency_bonus_max"]
+    item["score"] = round(score, 3)
+    item["matched_terms"] = sorted(t for t in all_terms if t in title or t in abstract)[:6]
+    return item["score"]
+
+
+def select_picks(scored: list[dict], config: dict, today: dt.date) -> list[dict]:
+    wanted = config["daily_picks"]
+    focus_count = max(1, wanted - 2)
+    ranked = sorted(scored, key=lambda x: x.get("score", 0), reverse=True)
+    eligible = [item for item in ranked if item.get("score", 0) > 0.5]
+
+    focus: list[dict] = []
+    source_counts: dict[str, int] = {}
+    for item in eligible:
+        source = item.get("source", "")
+        if source_counts.get(source, 0) >= focus_count:
+            continue
+        focus.append(item)
+        source_counts[source] = source_counts.get(source, 0) + 1
+        if len(focus) >= focus_count:
+            break
+
+    chosen_ids = {item["uid"] for item in focus}
+    adjacent_terms = {t.lower() for t in config["interest"]["adjacent_terms"]}
+    adjacent_pool = [
+        item for item in eligible
+        if item["uid"] not in chosen_ids
+        and any(t in f"{item.get('title','')} {item.get('abstract','')}".lower() for t in adjacent_terms)
+    ]
+    adjacent = adjacent_pool[:1] if adjacent_pool else []
+
+    for item in adjacent:
+        chosen_ids.add(item["uid"])
+
+    remainder = [item for item in eligible if item["uid"] not in chosen_ids]
+    rng = random.Random(today.isoformat())
+    serendipity = rng.sample(remainder, k=1) if remainder else []
+
+    picks: list[dict] = []
+    for item in focus:
+        item["bucket"] = "focus"
+        picks.append(item)
+    for item in adjacent:
+        item["bucket"] = "adjacent"
+        picks.append(item)
+    for item in serendipity:
+        item["bucket"] = "serendipity"
+        picks.append(item)
+
+    if len(picks) < wanted:
+        for item in remainder:
+            if item["uid"] in {p["uid"] for p in picks}:
+                continue
+            item["bucket"] = "focus"
+            picks.append(item)
+            if len(picks) >= wanted:
+                break
+    picks = picks[:wanted]
+    bucket_order = {"focus": 0, "adjacent": 1, "serendipity": 2}
+    return sorted(picks, key=lambda x: bucket_order.get(x.get("bucket"), 3))

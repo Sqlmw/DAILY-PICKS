@@ -1,0 +1,70 @@
+# 虚拟细胞文献
+
+一个每天 10:07 自动抓取、筛选并推送虚拟细胞领域前沿文献的个人工具。论文数据由 GitHub Actions 生成，邮件负责当日推送，GitHub Pages 负责回顾。
+
+## 交付内容
+
+- `.github/workflows/daily.yml`：每天 10:07（Asia/Shanghai）运行，采集、打分、写数据、发邮件、提交结果。
+- `.github/workflows/keepalive.yml`：定期提交，避免公开仓库因长期无活动被 GitHub 禁用定时任务。
+- `.github/ISSUE_TEMPLATE/interest.md`：修改兴趣的 Issue 模板。
+- `config.json`：数据源、检索词、兴趣种子词、评分权重。
+- `src/`：采集、去重、打分、推荐理由、邮件、站点生成、Issue 配置读取。
+- `site/`：页面模板、样式和交互源码。
+- `data/`：按日期累积的日报数据。
+- 根目录 `index.html` / `style.css` / `app.js` / `data.json`：由脚本生成，供 GitHub Pages 发布。
+
+## 工作流程
+
+1. 从 PubMed、arXiv、bioRxiv 抓取最近 7 天的候选论文。
+2. 按 DOI / PMID / 规范化标题去重。
+3. 根据 GitHub Issue 中的兴趣描述和种子词打分。
+4. 选出 5 篇：3 篇当前关注 + 1 篇邻近探索 + 1 篇发散推荐。
+5. 为每篇生成约 150–250 字的六段式推荐理由。
+6. 发送 HTML 邮件，并把数据提交回仓库，Pages 页面同步更新。
+
+如果只配置摘要而无法解析全文，推荐理由会标注“基于摘要抽取”，不会编造实验细节。
+
+## 部署步骤
+
+1. 在 GitHub 新建一个**公开**仓库（Free 账户的 Pages 只支持公开仓库）。
+2. 开启 **Issues** 和 **Pages**：Settings → Pages → Build and deployment → Source 选择 `Deploy from a branch`，Branch 选 `main`、目录选 `/ (root)`。
+3. 把本目录所有文件推送到仓库 `main` 分支。
+4. 在 Settings → Secrets and variables → Actions 里添加以下 Secrets：
+   - `SMTP_HOST`：发信服务器，QQ 邮箱填 `smtp.qq.com`
+   - `SMTP_PORT`：QQ 邮箱 SSL 端口填 `465`
+   - `SMTP_USER`：发件邮箱地址
+   - `SMTP_PASSWORD`：QQ 邮箱 SMTP 授权码（不是登录密码）
+   - `MAIL_TO`：收件邮箱地址
+   - `PAGES_URL`（可选）：博客完整地址，例如 `https://你的用户名.github.io/仓库名/`
+   - `LLM_API_KEY`（可选）：OpenAI 兼容接口密钥；不填则使用基于摘要的抽取式理由
+   - `LLM_BASE_URL`（可选）：例如 `https://api.openai.com/v1`
+   - `LLM_MODEL`（可选）：例如 `gpt-4o-mini`
+5. 在 QQ 邮箱设置 → 账户中开启 SMTP 服务并生成授权码。
+6. 到 Actions 页面手动运行一次 `daily` 工作流，确认邮件和页面都正常。之后会自动按 10:07 运行。
+
+## 修改兴趣
+
+在仓库 Issues 里新建 Issue，模板选择“修改兴趣”，标题形如 `[兴趣] 最近关注跨物种迁移`，正文用一两句话写清现在想看什么方向，提交即可。
+
+工作流会读取**最新一条带 `interest` 标签的 Issue**作为兴趣描述。同一浏览器勾选“保持登录状态”后，无需每次重新登录。
+
+## 本地验证
+
+```bash
+pip install -r requirements.txt
+python -m src.main --dry-run
+```
+
+`--dry-run` 只采集、打分并生成页面，不发送邮件、不提交 Git。生成结果可以用浏览器直接打开根目录 `index.html` 查看。
+
+## 素材与许可
+
+- 兔子插画来自 [OpenMoji](https://openmoji.org/)，许可 CC BY-SA 4.0。按要求不在网页上显示署名，在此署名：OpenMoji – the open-source emoji and icon project. License: CC BY-SA 4.0。图片通过 jsDelivr 引用，源码注释中也保留同样说明。
+- 论文元数据来自 PubMed / arXiv / bioRxiv 公开接口，页面只展示摘要与链接，不托管全文 PDF。
+- 页面视觉语言参考作文纸条官网的配色与排版，不复制其图文内容。
+
+## 已知边界
+
+- 每天固定 5 篇，不提供“再看几篇”重新抓取。
+- 不做 Zotero 联动、本地 PDF 下载、跨设备收藏同步、周报导出。
+- GitHub 定时事件在高负载时可能延迟几分钟，因此任务设在 10:07 而不是整点。

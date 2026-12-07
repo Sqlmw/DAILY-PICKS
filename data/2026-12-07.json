@@ -1,0 +1,142 @@
+{
+  "date": "2026-12-07",
+  "generated_at": "2026-12-07T13:44:03+08:00",
+  "interest": "跨物种迁移、基因网络调控、加药后响应预测；同时保留对邻近方向和跨界方法的关注",
+  "items": [
+    {
+      "uid": "arxiv:2611.40324v1",
+      "source": "arxiv",
+      "source_id": "2611.40324v1",
+      "title": "PSD-GRN: Pseudotime-Enhanced Signed Directed Graph Learning for Gene Regulatory Network",
+      "abstract": "A complete characterization of a gene regulatory relationship requires determining its existence, direction, and activating or repressive effect. Existing single-cell gene regulatory network (GRN) inference methods often rely on static expression features, model direction and sign separately, and restrict candidate regulators to predefined transcription factors (TFs). Incomplete reference networks and TF catalogues may therefore exclude potential regulators. We propose PSD-GRN, a pseudotime-enhanced signed directed graph learning framework that partitions cells into consecutive pseudotime stages, extracts stage-specific expression features, and sequentially integrates gene representations. A prior graph is constructed from partially observed regulatory relationships, and magnetic Laplacian spectral convolution encodes regulatory direction and activating or repressive effects. PSD-GRN evaluates ordered gene pairs within the selected gene set and identifies potential regulatory sources beyond predefined TF lists. It supports both directed edge-existence prediction and signed directed regulatory relationship prediction. Across single-cell RNA-seq benchmarks, PSD-GRN achieves comparable or superior performance to baseline methods. In an idiopathic pulmonary fibrosis (IPF) case study, PSD-GRN identifies candidate gains, losses, and sign changes in regulatory relationships across repair- and disease-associated epithelial trajectories, with some changes reproduced in an independent cohort. These findings support its use in identifying potential regulators and trajectory-associated regulatory changes.",
+      "authors": [
+        "Qi Chen",
+        "Kai Wang",
+        "Hongliang Zhang",
+        "Wei Xiong",
+        "Yuan-nong Ye",
+        "Bin Zhao"
+      ],
+      "journal": "arXiv 预印本",
+      "published": "2026-11-30",
+      "doi": "",
+      "url": "http://arxiv.org/abs/2611.40324v1",
+      "score": 16.5,
+      "matched_terms": [
+        "gene regulatory network",
+        "grn",
+        "transcription factor"
+      ],
+      "bucket": "focus",
+      "reason": "基于摘要抽取。研究问题：摘要未明确描述研究问题，需读全文确认。\n方法：Existing single-cell gene regulatory network (GRN) inference methods often rely on static …。\n数据规模：摘要未披露具体规模。\n关键结果：Across single-cell RNA-seq benchmarks, PSD-GRN achieves comparable or superior performance…。\n局限：摘要未讨论局限，需读全文判断。\n与你的关系：结合你关注的“跨物种迁移、基因网络调控、加药后响应预测；同时保留对邻近方向和跨界方法的关注”，直接命中你当前关注的重点；匹配关键词为 gene regulatory network、grn、transcription factor。",
+      "is_extractive": true,
+      "one_line": "gene regulatory network · 摘要未提供关键数值"
+    },
+    {
+      "uid": "pubmed:42624178",
+      "source": "pubmed",
+      "source_id": "42624178",
+      "title": "Integrative multi-omics analysis identifies an enhancer-driven ELF3-CLDN4 regulatory axis that shapes an immunosuppressive microenvironment and predicts prognosis in high-grade serous ovarian cancer.",
+      "abstract": "High-grade serous ovarian cancer (HGSOC) is marked by genomic instability, immune suppression, and poor outcome, yet enhancer-gene networks coordinating malignant epithelial programs and CD4⁺ T-cell states remain unclear. We aimed to identify enhancer-associated regulatory circuits linking tumor plasticity, CD4⁺ T-cell polarization, and prognosis in HGSOC. We integrated H3K27ac ChIP-seq, Hi-C, single-cell RNA-seq, spatial transcriptomics, TCGA-OV data, CD4⁺ T-cell eQTLs, and pharmacogenomic annotations to reconstruct cell-type-specific enhancer-gene regulatory networks. Motif enrichment, SCENIC, Louvain clustering, CellChat, pseudotime analysis, spatial deconvolution, GSVA, and survival modeling were applied. Seven-color multiplex immunofluorescence was performed in 90 primary HGSOC and 10 non-malignant ovarian tissues. HGSOC showed redistribution of H3K27ac signals toward distal regulatory regions linked to immune and tumor-cell programs. Single-cell profiling identified an aneuploid malignant epithelial compartment and a Treg-skewed CD4⁺ T-cell landscape. Integrated network analysis highlighted ELF3, FLI1, KLF4, and ZNF250 as shared hub transcription factors. Among these, an ELF3-associated enhancer-CLDN4 axis was supported by chromatin contacts and CD4⁺ T-cell eQTL evidence. eGRN-active CD4⁺ Th17 cells showed altered communication patterns, aberrant pseudotime positioning, and preferential peritumoral localization, particularly in JAK1-high spatial samples, where they co-localized with Tregs and macrophages. Multiplex immunofluorescence confirmed elevated ELF3 and CLDN4 expression in HGSOC, positive associations with Treg accumulation, inverse associations with Th17 infiltration, and correlations with poor overall survival. ELF3-high and CLDN4-high status remained independent adverse prognostic factors. An enhancer-associated ELF3-CLDN4 axis links tumor-cell regulatory plasticity with CD4⁺ T-cell immunosuppression and adverse prognosis in HGSOC.",
+      "authors": [
+        "Pingping Xu",
+        "Kun Wang",
+        "Suyan Shen",
+        "Zuofei Song"
+      ],
+      "journal": "Gene",
+      "published": "2026-08-20",
+      "doi": "10.1016/j.gene.2026.150360",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42624178/",
+      "score": 14.8,
+      "matched_terms": [
+        "gene network",
+        "gene regulatory network",
+        "grn",
+        "transcription factor"
+      ],
+      "bucket": "focus",
+      "reason": "基于摘要抽取。研究问题：We aimed to identify enhancer-associated regulatory circuits linking tumor plasticity, CD4…。\n方法：Motif enrichment, SCENIC, Louvain clustering, CellChat, pseudotime analysis, spatial decon…。\n数据规模：摘要披露的数字包括 90、10。\n关键结果：摘要未给出明确数值结果。\n局限：摘要未讨论局限，需读全文判断。\n与你的关系：结合你关注的“跨物种迁移、基因网络调控、加药后响应预测；同时保留对邻近方向和跨界方法的关注”，直接命中你当前关注的重点；匹配关键词为 gene network、gene regulatory network、grn、transcription factor。",
+      "is_extractive": true,
+      "one_line": "gene network · 摘要关键数字 90、10"
+    },
+    {
+      "uid": "arxiv:2611.13801v1",
+      "source": "arxiv",
+      "source_id": "2611.13801v1",
+      "title": "Bridging Graph and Pairwise Learning for Gene Regulatory Network Inference from scRNA-seq Data",
+      "abstract": "Motivation: Gene regulatory networks (GRNs) capture the underlying interactions through which transcription factors (TFs) regulate genes. Based on gene expression data, existing GRN inference approaches generally fall into two categories: graph-based methods, which model the GRN as a whole graph, and pairwise-based methods, which decompose the GRN into individual TF-target gene pairs for modeling. However, each approach exhibits limitations that are precisely the strengths of its counterpart. Graph-based methods tend to overfit due to their reliance on a single training graph, whereas pairwise-based methods benefit from abundant TF-target training pairs. In contrast, pairwise-based methods overlook the global topological structure, which is essential for comprehensively capturing regulatory mechanisms. Results: To address these limitations, we propose scGPL, an end-to-end unified framework that jointly models global regulatory topology and local interactions. scGPL extracts macro-level features from the global regulatory graph and introduces a dynamic, importance-guided subgraph sampling mechanism to capture fine-grained local dependencies. By fusing global representations with subgraph-enhanced local features, our framework bridges the gap between the two paradigms, incorporating essential whole-graph topological dependencies while retaining the data abundance advantage of pairwise methods. Extensive experiments on seven benchmark datasets demonstrate that scGPL consistently achieves state-of-the-art performance, with up to 13.7% improvement over the strongest baseline, validating the effectiveness of our integrative design. Availability and implementation: The source code is maintained on GitHub (https://github.com/talent-hang/scGPL), and the datasets and versioned releases are archived at https://doi.org/10.5281/zenodo.21608485 for reproducibility.",
+      "authors": [
+        "Hang Li",
+        "Jiaxin Qi",
+        "Yan Cui",
+        "Yuhua Zheng",
+        "Jianqiang Huang"
+      ],
+      "journal": "arXiv 预印本",
+      "published": "2026-11-10",
+      "doi": "",
+      "url": "http://arxiv.org/abs/2611.13801v1",
+      "score": 13.5,
+      "matched_terms": [
+        "gene regulatory network",
+        "grn",
+        "transcription factor"
+      ],
+      "bucket": "focus",
+      "reason": "基于摘要抽取。研究问题：摘要未明确描述研究问题，需读全文确认。\n方法：Based on gene expression data, existing GRN inference approaches generally fall into two c…。\n数据规模：摘要披露的数字包括 13.7、10.5281、21608485。\n关键结果：Results: To address these limitations, we propose scGPL, an end-to-end unified framework t…。\n局限：However, each approach exhibits limitations that are precisely the strengths of its counte…。\n与你的关系：结合你关注的“跨物种迁移、基因网络调控、加药后响应预测；同时保留对邻近方向和跨界方法的关注”，直接命中你当前关注的重点；匹配关键词为 gene regulatory network、grn、transcription factor。",
+      "is_extractive": true,
+      "one_line": "gene regulatory network · 摘要关键数字 13.7、10.5281、21608485"
+    },
+    {
+      "uid": "pubmed:43133999",
+      "source": "pubmed",
+      "source_id": "43133999",
+      "title": "Organ context dominates cell identity across a multi-organ single-cell atlas of grapevine.",
+      "abstract": "How transcriptional programs defining cell identity are maintained or remodeled across organ contexts remains a fundamental question in plant biology, particularly in long-lived perennials. We generated a multi-organ single-nucleus transcriptomic atlas of the dwarf grapevine cultivar Pixie, comprising over 220 000 nuclei from nine organs across vegetative and reproductive development, each sampled in two biological replicates. We annotated 46 distinct cell types and anatomical structures, reconstructed developmental trajectories within selected cell types, and inferred gene regulatory networks at cell-type resolution. Organ identity accounted for 65% of regulon activity variance across the atlas compared with only 17% for cell type, demonstrating that organ context is the dominant driver of transcriptional variation in most shared cell types. Broadly distributed cell types including epidermis and xylem parenchyma underwent extensive organ-specific reprogramming, while companion cells maintained organ-independent regulatory programs across all nine organs, representing the stable end of a continuum of transcriptional plasticity. This finding suggests that companion cell identity is buffered against organ context, consistent with their invariant role in phloem loading. This atlas establishes a reference framework for dissecting gene regulatory network organization across organs in a perennial crop and provides a resource for cell-type-resolved functional genomics in grapevine and other woody perennials.",
+      "authors": [
+        "Maria-Sole Bonarota",
+        "Rosa Figueroa-Balderas",
+        "Noé Cochetel",
+        "Dario Cantu"
+      ],
+      "journal": "The Plant journal : for cell and molecular biology",
+      "published": "2026-12-01",
+      "doi": "10.1111/tpj.71277",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43133999/",
+      "score": 8.014,
+      "matched_terms": [
+        "gene regulatory network",
+        "regulon"
+      ],
+      "bucket": "adjacent",
+      "reason": "基于摘要抽取。研究问题：How transcriptional programs defining cell identity are maintained or remodeled across org…。\n方法：How transcriptional programs defining cell identity are maintained or remodeled across org…。\n数据规模：摘要披露的数字包括 220、000、46、65、17。\n关键结果：摘要未给出明确数值结果。\n局限：How transcriptional programs defining cell identity are maintained or remodeled across org…。\n与你的关系：结合你关注的“跨物种迁移、基因网络调控、加药后响应预测；同时保留对邻近方向和跨界方法的关注”，属于邻近方向，可补一个不同视角；匹配关键词为 gene regulatory network、regulon。",
+      "is_extractive": true,
+      "one_line": "gene regulatory network · 摘要关键数字 220、000、46"
+    },
+    {
+      "uid": "arxiv:2607.23596v1",
+      "source": "arxiv",
+      "source_id": "2607.23596v1",
+      "title": "Statistical Analysis of Network Collections Using Persistent Homology and Functional Data Analysis",
+      "abstract": "Statistical analysis of collections of networks, where each network is treated as the primary unit of observation, is of growing importance across a wide range of application domains, including gene regulatory, social, and financial networks. As networks consist of vertices and edges that do not naturally reside in Euclidean space, the direct application of conventional statistical methodologies, such as the computation of means and covariances, principal component analysis, and hypothesis testing, to samples of networks is not straightforward. A central challenge lies in defining meaningful measures of similarity or distance between networks of potentially varying sizes and structural types (e.g., directed, undirected, weighted or unweighted), particularly when no predefined node correspondence exists. To address these challenges, we introduce a framework termed functional topological data analysis (funTDA), which integrates tools from functional data analysis and topological data analysis to facilitate exploratory data analysis and inference on samples of networks. The proposed framework enables the computation of summary statistics, including means and variances, and supports the application of principal component analysis and hypothesis testing to topological features extracted from network data. Through simulation studies involving networks with varying connectivity structures, we demonstrate the ability of funTDA to distinguish between distinct network configurations. The methodology is illustrated through two real-data applications: networks constructed from pairwise word co-occurrences in novels by Jane Austen and Charles Dickens, and gene regulatory networks derived from gene expression measurements for seventeen individuals exposed to H3N2 influenza. In both applications, differences in network topology are assessed using principal component analysis and hypothesis testing.",
+      "authors": [
+        "Catherine Higgins",
+        "Hulin Wu",
+        "Michelle Carey"
+      ],
+      "journal": "arXiv 预印本",
+      "published": "2026-07-26",
+      "doi": "",
+      "url": "http://arxiv.org/abs/2607.23596v1",
+      "score": 3.5,
+      "matched_terms": [
+        "gene regulatory network"
+      ],
+      "bucket": "serendipity",
+      "reason": "基于摘要抽取。研究问题：A central challenge lies in defining meaningful measures of similarity or distance between…。\n方法：As networks consist of vertices and edges that do not naturally reside in Euclidean space,…。\n数据规模：摘要未披露具体规模。\n关键结果：摘要未给出明确数值结果。\n局限：摘要未讨论局限，需读全文判断。\n与你的关系：结合你关注的“跨物种迁移、基因网络调控、加药后响应预测；同时保留对邻近方向和跨界方法的关注”，刻意跳出当前重点，作为发散阅读；匹配关键词为 gene regulatory network。",
+      "is_extractive": true,
+      "one_line": "gene regulatory network · 摘要未提供关键数值"
+    }
+  ]
+}

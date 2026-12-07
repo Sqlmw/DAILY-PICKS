@@ -1,0 +1,44 @@
+{
+  "site_title": "虚拟细胞文献",
+  "daily_picks": 5,
+  "pipeline": {
+    "lookback_days": 7,
+    "max_per_source": 60,
+    "candidate_pool": 20,
+    "request_timeout": 25,
+    "user_agent": "VirtualCellLiteratureBot/1.0 (personal research digest)"
+  },
+  "queries": {
+    "pubmed": "(virtual cell[Title/Abstract] OR in silico cell[Title/Abstract] OR single-cell foundation model[Title/Abstract] OR gene regulatory network[Title/Abstract] OR drug response prediction[Title/Abstract] OR cross-species perturbation[Title/Abstract]) AND (\"2026/12/01\"[Date - Publication] : \"3000\"[Date - Publication])",
+    "arxiv": [
+      "virtual cell",
+      "single cell foundation model",
+      "perturbation response prediction",
+      "gene regulatory network"
+    ],
+    "biorxiv": [
+      "virtual cell",
+      "perturbation",
+      "gene regulatory network",
+      "drug response",
+      "cross-species"
+    ]
+  },
+  "interest": {
+    "default": "跨物种迁移、基因网络调控、加药后响应预测；同时保留对邻近方向和跨界方法的关注",
+    "seed_terms": {
+      "跨物种迁移": ["cross-species", "cross species", "cross-cell", "cell line transfer", "species transfer", "domain adaptation"],
+      "基因网络调控": ["gene regulatory network", "GRN", "transcription factor", "regulon", "gene network", "chromatin accessibility"],
+      "加药响应预测": ["drug response", "drug perturbation", "pharmacological", "compound perturbation", "chemical perturbation", "drug sensitivity"]
+    },
+    "adjacent_terms": ["foundation model", "representation learning", "spatial transcriptomics", "multiome", "single-cell atlas", "cell embedding"],
+    "negative_terms": ["review", "editorial", "commentary", "news", "perspective"]
+  },
+  "scoring": {
+    "title_weight": 3.0,
+    "abstract_weight": 1.0,
+    "interest_bonus": 2.5,
+    "recency_bonus_max": 1.5,
+    "adjacent_bonus": 0.8
+  }
+}
