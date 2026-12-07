@@ -109,16 +109,70 @@
   var interestBtn = document.getElementById("interestBtn");
   if (interestBtn) interestBtn.href = issueUrl;
 
-  var select = document.getElementById("dateSelect");
-  var dates = history.map(function (d) { return d.date; }).sort().reverse();
-  dates.forEach(function (date) {
-    var option = document.createElement("option");
-    option.value = date;
-    option.textContent = date;
-    if (digest && date === digest.date) option.selected = true;
-    select.appendChild(option);
-  });
-  select.addEventListener("change", function () { render(select.value); });
+  // 日历：有日报的日期显示圆点并可点击，其余留空
+  var available = {};
+  history.forEach(function (d) { available[d.date] = d; });
+  var calendar = document.getElementById("calGrid");
+  var calTitle = document.getElementById("calTitle");
+  var today = new Date();
+  var view = digest && digest.date
+    ? new Date(digest.date + "T00:00:00")
+    : new Date(today.getFullYear(), today.getMonth(), 1);
+  var currentDate = digest && digest.date;
 
+  function dateKey(y, m, d) {
+    return y + "-" + String(m + 1).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+  }
+
+  function isFuture(y, m, d) {
+    var t = new Date(y, m, d);
+    var now = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    return t > now;
+  }
+
+  function renderCalendar() {
+    var y = view.getFullYear();
+    var m = view.getMonth();
+    calTitle.textContent = y + " 年 " + (m + 1) + " 月";
+    calendar.innerHTML = "";
+
+    var firstDay = new Date(y, m, 1).getDay(); // 0=周日
+    var offset = (firstDay + 6) % 7; // 周一为第一列
+    var daysInMonth = new Date(y, m + 1, 0).getDate();
+    var i;
+
+    for (i = 0; i < offset; i++) {
+      calendar.appendChild(el("div", "cal-cell cal-empty"));
+    }
+    for (i = 1; i <= daysInMonth; i++) {
+      var key = dateKey(y, m, i);
+      var hasData = !!available[key];
+      var cell = el("div", "cal-cell" + (hasData ? " has-data" : "") + (key === currentDate ? " selected" : ""));
+      cell.appendChild(el("span", "cal-day", String(i)));
+      if (hasData) {
+        cell.appendChild(el("span", "cal-dot"));
+        cell.title = key + " · " + (available[key].items || []).length + " 篇推荐";
+        (function (date, k) {
+          cell.addEventListener("click", function () {
+            currentDate = k;
+            render(date);
+            renderCalendar();
+          });
+        })(key, key);
+      }
+      calendar.appendChild(cell);
+    }
+  }
+
+  document.getElementById("prevMonth").addEventListener("click", function () {
+    view = new Date(view.getFullYear(), view.getMonth() - 1, 1);
+    renderCalendar();
+  });
+  document.getElementById("nextMonth").addEventListener("click", function () {
+    view = new Date(view.getFullYear(), view.getMonth() + 1, 1);
+    renderCalendar();
+  });
+
+  renderCalendar();
   render(digest && digest.date);
 })();
