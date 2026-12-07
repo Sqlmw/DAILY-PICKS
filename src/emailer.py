@@ -74,11 +74,16 @@ def build_html(digest: dict, pages_url: str) -> str:
 def send_digest(digest: dict, pages_url: str) -> bool:
     host = os.getenv("SMTP_HOST", "smtp.qq.com")
     port = int(os.getenv("SMTP_PORT", "465"))
-    user = os.getenv("SMTP_USER")
-    password = os.getenv("SMTP_PASSWORD")
-    recipient = os.getenv("MAIL_TO", user)
+    user = (os.getenv("SMTP_USER") or "").strip()
+    password = os.getenv("SMTP_PASSWORD") or ""
+    # 注意：GitHub Secret 可以存空值，os.getenv 会返回 "" 而不是默认值。
+    # 空收件人会让 QQ 邮箱报 501 Bad address syntax，这里回退到发件邮箱。
+    recipient = (os.getenv("MAIL_TO") or "").strip() or user
     if not user or not password:
         print("[email] 缺少 SMTP_USER / SMTP_PASSWORD，跳过发送")
+        return False
+    if "@" not in user or "@" not in recipient:
+        print(f"[email] 邮箱地址格式异常：SMTP_USER={user!r}，MAIL_TO={recipient!r}，跳过发送")
         return False
 
     message = MIMEMultipart("alternative")
