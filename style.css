@@ -1,15 +1,19 @@
 :root {
   --page-width: 1100px;
-  --color-primary: #c23742;
-  --color-primary-hover: #cf5b61;
-  --color-primary-bg: #fff1f0;
-  --color-primary-border: #e8b1b0;
-  --color-text: #3e3c3d;
-  --color-text-secondary: rgba(0, 0, 0, .65);
-  --color-text-tertiary: rgba(0, 0, 0, .45);
-  --color-border: #e2e4ea;
-  --color-border-soft: #f0f0f0;
-  --color-bg: #f7f9fc;
+  /* 敦煌藻井配色：青绿、砖红、米白、石蓝 */
+  --color-primary: #2f6f63;
+  --color-primary-hover: #23564d;
+  --color-primary-bg: #eef4ef;
+  --color-primary-border: #b8d2c7;
+  --color-accent: #b8503f;
+  --color-accent-bg: #fbeeea;
+  --color-blue: #2b4c70;
+  --color-text: #2c3532;
+  --color-text-secondary: rgba(44, 53, 50, .72);
+  --color-text-tertiary: rgba(44, 53, 50, .5);
+  --color-border: #d9e2dc;
+  --color-border-soft: #e8eee9;
+  --color-bg: #f4f1e8;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
@@ -22,15 +26,15 @@ body {
 a { color: inherit; text-decoration: none; }
 .site-header {
   position: sticky; top: 0; z-index: 20;
-  background: rgba(255,255,255,.97);
-  border-bottom: 1px solid var(--color-border-soft);
+  background: rgba(255,253,248,.97);
+  border-bottom: 1px solid var(--color-border);
 }
 .header-inner {
   max-width: var(--page-width); margin: 0 auto; height: 64px;
   display: flex; align-items: center; gap: 12px; padding: 0 24px;
 }
-.logo { width: 30px; height: 30px; }
-.brand { font-size: 15px; font-weight: 600; letter-spacing: .5px; white-space: nowrap; }
+.logo { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid var(--color-primary); }
+.brand { font-size: 15px; font-weight: 600; letter-spacing: .5px; white-space: nowrap; color: var(--color-blue); }
 .slogan { font-size: 11px; color: var(--color-text-tertiary); letter-spacing: 2px; white-space: nowrap; }
 .nav { margin-left: auto; display: flex; align-items: center; font-size: 13px; white-space: nowrap; }
 .nav a { color: var(--color-text-secondary); }
@@ -38,55 +42,96 @@ a { color: inherit; text-decoration: none; }
 .sep { color: var(--color-border); margin: 0 12px; }
 .nav-button {
   display: inline-block; padding: 5px 13px; border-radius: 999px;
-  background: var(--color-primary-bg); border: 1px solid var(--color-primary-border);
-  color: var(--color-primary); font-size: 12px;
+  background: var(--color-accent-bg); border: 1px solid #e2b3a8;
+  color: var(--color-accent); font-size: 12px;
 }
-.nav-button:hover { background: #f5e2e1; }
-.hero { background: var(--color-primary-bg); padding: 34px 24px 26px; }
+.nav-button:hover { background: #f4d9d1; }
+.hero {
+  background: linear-gradient(135deg, #eef4ef 0%, #f4f1e8 60%, #fbeeea 100%);
+  border-bottom: 1px solid var(--color-border);
+  padding: 34px 24px 26px;
+}
 .hero-inner { max-width: var(--page-width); margin: 0 auto; }
-.eyebrow { font-size: 11px; letter-spacing: 4px; color: var(--color-primary); }
-.hero h1 { font-family: Georgia, "Songti SC", serif; font-size: 28px; font-weight: 500; margin: 6px 0 6px; }
+.eyebrow { font-size: 11px; letter-spacing: 4px; color: var(--color-accent); }
+.hero h1 { font-family: Georgia, "Songti SC", serif; font-size: 28px; font-weight: 500; margin: 6px 0 6px; color: var(--color-blue); }
 .hero-meta { font-size: 12px; color: var(--color-text-secondary); }
 .date-picker { margin-top: 14px; }
 .date-picker select {
   font-size: 12px; padding: 5px 10px; border-radius: 999px;
   border: 1px solid var(--color-primary-border); background: #fff; color: var(--color-primary);
 }
-.main { max-width: var(--page-width); margin: 0 auto; padding: 24px 24px 40px; }
+.main { max-width: var(--page-width); margin: 0 auto; padding: 24px 24px 18px; }
 .card {
-  background: #fff; border: 1px solid var(--color-border-soft); border-radius: 8px;
+  background: #fffefa; border: 1px solid var(--color-border); border-radius: 10px;
   padding: 18px 22px; margin-bottom: 14px;
 }
 .focus { border-left: 3px solid var(--color-primary); }
-.adjacent { border-left: 3px solid var(--color-text); }
-.serendipity { border-left: 3px solid #8a6d3b; }
+.adjacent { border-left: 3px solid var(--color-blue); }
+.serendipity { border-left: 3px solid var(--color-accent); }
 .card-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .badge { font-size: 11px; padding: 2px 10px; border-radius: 999px; border: 1px solid currentColor; }
 .focus .badge { color: var(--color-primary); }
-.adjacent .badge { color: var(--color-text); }
-.serendipity .badge { color: #8a6d3b; }
+.adjacent .badge { color: var(--color-blue); }
+.serendipity .badge { color: var(--color-accent); }
 .meta { font-size: 11px; color: var(--color-text-tertiary); }
 .card h2 {
   font-family: Georgia, "Songti SC", serif; font-size: 17px; font-weight: 500;
-  line-height: 1.55; margin: 8px 0 4px;
+  line-height: 1.55; margin: 8px 0 4px; color: var(--color-blue);
 }
 .one-line { font-size: 12px; color: var(--color-text-secondary); }
-.reason-head {
+.toggle-head {
   font-size: 11px; color: var(--color-primary); margin-top: 12px;
   cursor: pointer; user-select: none;
 }
-.reason {
-  display: none; margin-top: 8px; padding-left: 12px;
-  border-left: 2px solid var(--color-primary-border);
-  font-size: 12px; line-height: 1.85; color: #4a4a4a;
+.toggle-head:hover { color: var(--color-accent); }
+.abstract-head { color: var(--color-text-tertiary); }
+.reason, .abstract {
+  display: none; margin-top: 8px; padding: 10px 14px;
+  border-left: 3px solid var(--color-primary-border);
+  border-radius: 0 6px 6px 0;
+  background: #f7faf7;
+  font-size: 12px; line-height: 1.9; color: #3a4742;
   white-space: pre-line;
 }
-.card.open .reason { display: block; }
+.reason.visible, .abstract.visible { display: block; }
+.abstract {
+  border-left-color: #ddd2b4; background: #fbf8ee; color: #5a5446;
+  font-family: Georgia, "Songti SC", serif; line-height: 1.7;
+}
 .tags { margin-top: 12px; }
-.tag { display: inline-block; font-size: 11px; padding: 2px 9px; margin-right: 6px; border-radius: 999px; background: var(--color-bg); color: var(--color-text-secondary); }
-.source-link { display: inline-block; margin-top: 10px; font-size: 12px; color: var(--color-primary); }
-.source-link:hover { color: var(--color-primary-hover); }
-.site-footer { background: var(--color-text); color: rgba(255,255,255,.6); text-align: center; padding: 20px 24px; font-size: 11px; line-height: 1.8; }
+.tag { display: inline-block; font-size: 11px; padding: 2px 9px; margin-right: 6px; border-radius: 999px; background: var(--color-primary-bg); color: var(--color-primary); }
+.source-link { display: inline-block; margin-top: 10px; font-size: 12px; color: var(--color-accent); }
+.source-link:hover { color: #8e3a2e; }
+
+.competitions {
+  background: #fffefa; border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border); padding: 30px 24px 34px;
+}
+.section-inner { max-width: var(--page-width); margin: 0 auto; }
+.section-eyebrow { font-size: 11px; letter-spacing: 4px; color: var(--color-accent); }
+.competitions h2 {
+  font-family: Georgia, "Songti SC", serif; font-size: 22px; font-weight: 500;
+  color: var(--color-blue); margin: 6px 0 18px;
+}
+.competition-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+.competition {
+  background: var(--color-bg); border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-primary); border-radius: 8px; padding: 16px 18px;
+}
+.competition.closed { border-top-color: var(--color-blue); }
+.competition.upcoming { border-top-color: var(--color-accent); }
+.competition-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.competition-status { font-size: 11px; padding: 2px 9px; border-radius: 999px; background: var(--color-primary-bg); color: var(--color-primary); }
+.competition.closed .competition-status { background: #e9eef4; color: var(--color-blue); }
+.competition.upcoming .competition-status { background: var(--color-accent-bg); color: var(--color-accent); }
+.competition-period { font-size: 11px; color: var(--color-text-tertiary); }
+.competition h3 { font-family: Georgia, "Songti SC", serif; font-size: 16px; font-weight: 500; margin: 10px 0 4px; color: var(--color-blue); }
+.competition-org { font-size: 11px; color: var(--color-text-tertiary); }
+.competition-detail { font-size: 12px; color: var(--color-text-secondary); line-height: 1.8; margin: 10px 0 0; }
+.competition-link { display: inline-block; margin-top: 10px; font-size: 12px; color: var(--color-accent); }
+.competition-link:hover { color: #8e3a2e; }
+
+.site-footer { background: var(--color-blue); color: rgba(255,255,255,.7); text-align: center; padding: 20px 24px; font-size: 11px; line-height: 1.8; }
 .site-footer .sep { color: rgba(255,255,255,.35); }
 .empty { background: #fff; border-radius: 8px; padding: 30px; text-align: center; color: var(--color-text-tertiary); font-size: 13px; }
 @media (max-width: 720px) {
@@ -96,7 +141,9 @@ a { color: inherit; text-decoration: none; }
   .sep { margin: 0 8px; }
   .hero { padding: 24px 16px 20px; }
   .hero h1 { font-size: 22px; }
-  .main { padding: 16px 12px 30px; }
+  .main { padding: 16px 12px 18px; }
   .card { padding: 15px 16px; }
   .card h2 { font-size: 15px; }
+  .competitions { padding: 24px 12px 26px; }
+  .competition-list { grid-template-columns: 1fr; }
 }

@@ -41,6 +41,7 @@ def render_site(digest: dict, config: dict, repo: str = "") -> None:
         "{{DIGEST_JSON}}": _json_for_script(digest),
         "{{HISTORY_JSON}}": _json_for_script(history),
         "{{ISSUE_URL_JSON}}": _json_for_script(issue_url(repo)),
+        "{{COMPETITIONS_JSON}}": _json_for_script(config.get("competitions", [])),
     }
     html_output = template
     for key, value in replacements.items():
@@ -49,6 +50,9 @@ def render_site(digest: dict, config: dict, repo: str = "") -> None:
     (ROOT / "index.html").write_text(html_output, encoding="utf-8")
     shutil.copyfile(SITE_SOURCE / "style.css", ROOT / "style.css")
     shutil.copyfile(SITE_SOURCE / "app.js", ROOT / "app.js")
+    rabbit = SITE_SOURCE / "rabbit.jpg"
+    if rabbit.exists():
+        shutil.copyfile(rabbit, ROOT / "rabbit.jpg")
     (ROOT / "data.json").write_text(
         json.dumps(history, ensure_ascii=False, indent=2), encoding="utf-8"
     )

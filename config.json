@@ -40,5 +40,25 @@
     "interest_bonus": 2.5,
     "recency_bonus_max": 1.5,
     "adjacent_bonus": 0.8
-  }
+  },
+  "competitions": [
+    {
+      "name": "Virtual Cell Challenge 2026",
+      "organizer": "Arc Institute（NVIDIA / 10x Genomics / Ultima Genomics 赞助）",
+      "status": "已结束 · 获奖名单已公布",
+      "status_type": "closed",
+      "period": "2026 年 8 月 20 日启动 · 11 月 5 日最终提交 · 11 月下旬公布结果",
+      "detail": "第二届赛事聚焦跨细胞背景泛化与零样本预测：仅凭非靶向对照数据，预测多个细胞系在指定基因敲低后的转录组变化。共 4,257 支队伍、126 个国家参与；前三名奖金 10 万 / 5 万 / 2.5 万美元，冠军为 BioInsight AI Lab（总分 0.4399）。",
+      "url": "https://virtualcellchallenge.org/"
+    },
+    {
+      "name": "Virtual Cell Challenge 2027",
+      "organizer": "Arc Institute",
+      "status": "尚未公布 · 关注官网",
+      "status_type": "upcoming",
+      "period": "按年度举办，新一届安排以官网公告为准",
+      "detail": "该挑战赛每年提出新任务，推动虚拟细胞模型的开放评测。2027 届的时间、任务与数据尚未发布，建议留意官网与 Arc Institute 新闻。",
+      "url": "https://arcinstitute.org/news/virtual-cell-challenge-2026"
+    }
+  ]
 }

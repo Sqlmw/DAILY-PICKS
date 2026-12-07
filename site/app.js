@@ -2,6 +2,7 @@
   var digest = window.__DIGEST__ || null;
   var history = window.__HISTORY__ || [];
   var issueUrl = window.__ISSUE_URL__ || "#";
+  var competitions = window.__COMPETITIONS__ || [];
 
   var bucketLabel = { focus: "当前关注", adjacent: "邻近探索", serendipity: "发散推荐" };
 
@@ -23,14 +24,28 @@
     card.appendChild(el("h2", "", item.title || ""));
     card.appendChild(el("div", "one-line", item.one_line || ""));
 
-    var head = el("div", "reason-head", "▸ 看完整推荐理由");
+    // 推荐理由：默认展开，可点击收起
     var reason = el("div", "reason", item.reason || "");
-    head.addEventListener("click", function () {
-      var open = card.classList.toggle("open");
-      head.textContent = open ? "▾ 收起推荐理由" : "▸ 看完整推荐理由";
+    reason.classList.add("visible");
+    var reasonHead = el("div", "toggle-head", "▾ 收起推荐理由");
+    reasonHead.addEventListener("click", function () {
+      var visible = reason.classList.toggle("visible");
+      reasonHead.textContent = visible ? "▾ 收起推荐理由" : "▸ 展开推荐理由";
     });
-    card.appendChild(head);
+    card.appendChild(reasonHead);
     card.appendChild(reason);
+
+    // 原文摘要：默认折叠，点击展开
+    if (item.abstract) {
+      var abstract = el("div", "abstract", item.abstract);
+      var abstractHead = el("div", "toggle-head abstract-head", "▸ 看原文摘要");
+      abstractHead.addEventListener("click", function () {
+        var visible = abstract.classList.toggle("visible");
+        abstractHead.textContent = visible ? "▾ 收起原文摘要" : "▸ 看原文摘要";
+      });
+      card.appendChild(abstractHead);
+      card.appendChild(abstract);
+    }
 
     var tags = el("div", "tags");
     (item.matched_terms || []).slice(0, 4).forEach(function (term) {
@@ -43,6 +58,27 @@
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     card.appendChild(link);
+    return card;
+  }
+
+  function renderCompetition(c) {
+    var card = el("article", "competition " + (c.status_type || "upcoming"));
+    var head = el("div", "competition-head");
+    head.appendChild(el("span", "competition-status", c.status || "赛事动态"));
+    head.appendChild(el("span", "competition-period", c.period || ""));
+    card.appendChild(head);
+
+    card.appendChild(el("h3", "", c.name || ""));
+    card.appendChild(el("div", "competition-org", c.organizer || ""));
+    card.appendChild(el("p", "competition-detail", c.detail || ""));
+
+    if (c.url) {
+      var link = el("a", "competition-link", "查看官方信息 →");
+      link.href = c.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      card.appendChild(link);
+    }
     return card;
   }
 
@@ -59,6 +95,15 @@
       return;
     }
     target.items.forEach(function (item) { main.appendChild(renderCard(item)); });
+  }
+
+  var competitionList = document.getElementById("competitionList");
+  if (competitionList) {
+    if (!competitions.length) {
+      competitionList.appendChild(el("div", "empty", "赛事信息即将更新。"));
+    } else {
+      competitions.forEach(function (c) { competitionList.appendChild(renderCompetition(c)); });
+    }
   }
 
   var interestBtn = document.getElementById("interestBtn");
