@@ -22,30 +22,43 @@
     return node;
   }
 
-  // 收藏悬浮窗：输入理由后点 ✅，或不输入直接点 ❌，均完成收藏
+  // 收藏悬浮窗：输入框右下角勾=完成收藏（理由可填可不填），叉=取消收藏
   function openFavoriteDialog(item, anchor, onDone) {
     var favs = loadFavorites();
     var id = favoriteId(item);
     var existing = favs[id] || {};
     var pop = el("div", "fav-popover");
-    var title = el("div", "fav-popover-title", "收藏这篇文献");
-    var label = el("label", "fav-label", "收藏理由（可不填）");
+    pop.appendChild(el("div", "fav-popover-title", "收藏这篇文献"));
+
+    var box = el("div", "fav-input-wrap");
     var input = document.createElement("textarea");
     input.className = "fav-input";
-    input.placeholder = "例如：方法可迁移到我的课题";
+    input.placeholder = "写点收藏理由（选填）";
     input.value = existing.reason || "";
     input.rows = 3;
+    box.appendChild(input);
+
     var actions = el("div", "fav-actions");
-    var ok = el("button", "fav-btn fav-ok", "✅ 完成收藏");
-    var cancel = el("button", "fav-btn fav-cancel", "❌ 完成收藏");
+    var ok = el("button", "fav-btn fav-ok");
+    ok.type = "button";
+    ok.title = "完成收藏";
+    ok.setAttribute("aria-label", "完成收藏");
+    ok.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var cancel = el("button", "fav-btn fav-cancel");
+    cancel.type = "button";
+    cancel.title = "取消收藏";
+    cancel.setAttribute("aria-label", "取消收藏");
+    cancel.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
     actions.appendChild(ok);
     actions.appendChild(cancel);
-    pop.appendChild(title);
-    pop.appendChild(label);
-    pop.appendChild(input);
-    pop.appendChild(actions);
+    box.appendChild(actions);
+    pop.appendChild(box);
     anchor.appendChild(pop);
 
+    function close() {
+      pop.remove();
+      document.removeEventListener("mousedown", outside, true);
+    }
     function finish() {
       favs[id] = {
         title: item.title || "",
@@ -55,13 +68,12 @@
         saved_at: new Date().toISOString(),
       };
       saveFavorites(favs);
-      pop.remove();
-      document.removeEventListener("mousedown", outside, true);
+      close();
       if (onDone) onDone();
     }
-    function outside(ev) { if (!pop.contains(ev.target) && ev.target !== anchor) { pop.remove(); document.removeEventListener("mousedown", outside, true); } }
+    function outside(ev) { if (!pop.contains(ev.target) && ev.target !== anchor) close(); }
     ok.addEventListener("click", finish);
-    cancel.addEventListener("click", finish);
+    cancel.addEventListener("click", close);
     setTimeout(function () { document.addEventListener("mousedown", outside, true); }, 0);
     input.focus();
   }
