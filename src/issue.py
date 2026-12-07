@@ -11,18 +11,26 @@ def read_interest(config: dict) -> str:
     if not repo:
         return config["interest"]["default"]
 
+    owner = repo.split("/", 1)[0]
     token = os.getenv("GITHUB_TOKEN", "")
     headers = {"Accept": "application/vnd.github+json", "User-Agent": "VirtualCellLiteratureBot/1.0"}
     if token:
         headers["Authorization"] = f"Bearer {token}"
     url = f"https://api.github.com/repos/{repo}/issues"
-    params = {"labels": "interest", "state": "open", "sort": "updated", "direction": "desc", "per_page": 1}
+    params = {"labels": "interest", "state": "open", "sort": "updated", "direction": "desc", "per_page": 20}
     try:
         response = requests.get(url, headers=headers, params=params, timeout=20)
         response.raise_for_status()
         issues = response.json()
-        if issues and issues[0].get("body", "").strip():
-            return issues[0]["body"].strip()
+        # 仓库是公开的，任何人都能开 Issue；只认仓库所有者发的、标题带 [兴趣] 的 Issue，
+        # 其他人即使打了 interest 标签也不能修改推荐方向。
+        for issue in issues:
+            author = (issue.get("user") or {}).get("login", "")
+            title = issue.get("title", "")
+            body = (issue.get("body") or "").strip()
+            if author.lower() != owner.lower() or "[兴趣]" not in title or not body:
+                continue
+            return body
     except Exception as exc:  # noqa: BLE001
         print(f"[issue] 读取兴趣失败，使用默认配置：{exc}")
     return config["interest"]["default"]
