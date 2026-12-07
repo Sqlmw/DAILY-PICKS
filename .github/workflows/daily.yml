@@ -2,7 +2,7 @@ name: 虚拟细胞文献日报
 
 on:
   schedule:
-    - cron: '07 02 * * *'
+    - cron: '00 02 * * *'
   workflow_dispatch:
 
 concurrency:

@@ -63,7 +63,7 @@ def build_html(digest: dict, pages_url: str) -> str:
           </div>
         </div>
         <div style="background:#2b5578;color:#cbd4de;text-align:center;padding:16px;font-size:11px;line-height:1.7;">
-          虚拟细胞文献 · 每天 10:07 与你见面<br>
+          虚拟细胞文献 · 每天 10:00 与你见面<br>
           数据来自 PubMed / arXiv / bioRxiv / Europe PMC / OpenAlex / medRxiv
         </div>
       </div>

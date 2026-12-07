@@ -6,7 +6,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{SITE_TITLE}}</title>
 <link rel="icon" type="image/jpeg" href="rabbit.jpg">
-<link rel="apple-touch-icon" href="rabbit.jpg">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2d7a66">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="文献日报">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -28,7 +33,7 @@
   <div class="hero-inner">
     <div class="eyebrow">DAILY PICKS</div>
     <h1>今日推荐 · <span id="heroDate">{{DATE}}</span></h1>
-    <div class="hero-meta" id="heroMeta">每天 10:07 更新 · 5 篇推荐</div>
+    <div class="hero-meta" id="heroMeta">每天 10:00 更新 · 5 篇推荐</div>
     <div class="date-picker" id="archive">
       <button class="date-trigger" id="dateTrigger" aria-expanded="false">
         <span id="dateLabel">{{DATE}}</span><span class="date-caret">⌄</span>
@@ -57,8 +62,9 @@
 </section>
 
 <footer class="site-footer" id="interest">
-  <div>{{SITE_TITLE}} · 每天 10:07 与你见面</div>
-  <div>数据来自 PubMed / arXiv / bioRxiv / Europe PMC / OpenAlex / medRxiv · 赛事每日抓取自官方公告</div>
+  <div>{{SITE_TITLE}} · 每天 10:00 与你见面</div>
+  <div>数据来自 PubMed / arXiv / bioRxiv / Europe PMC / OpenAlex / medRxiv · 赛事来自官方公告</div>
+  <div class="install-tip">手机浏览器点「分享 / 菜单」→「添加到主屏幕」，即可像 App 一样打开</div>
 </footer>
 
 <script>

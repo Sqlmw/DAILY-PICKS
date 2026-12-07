@@ -53,6 +53,10 @@ def render_site(digest: dict, config: dict, repo: str = "") -> None:
     rabbit = SITE_SOURCE / "rabbit.jpg"
     if rabbit.exists():
         shutil.copyfile(rabbit, ROOT / "rabbit.jpg")
+    for name in ("manifest.json", "icon-192.png", "icon-512.png"):
+        source = SITE_SOURCE / name
+        if source.exists():
+            shutil.copyfile(source, ROOT / name)
     (ROOT / "data.json").write_text(
         json.dumps(history, ensure_ascii=False, indent=2), encoding="utf-8"
     )
