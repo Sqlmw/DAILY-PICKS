@@ -135,15 +135,14 @@ a { color: inherit; text-decoration: none; }
 }
 .fav-actions { position: absolute; right: 8px; bottom: 8px; display: flex; gap: 8px; }
 .fav-btn {
-  width: 30px; height: 30px; padding: 0; border-radius: 50%; cursor: pointer;
-  display: inline-flex; align-items: center; justify-content: center;
-  border: 1px solid var(--color-border); background: #fff;
+  width: 30px; height: 30px; padding: 0; border: 0; background: transparent;
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
 }
-.fav-btn svg { width: 16px; height: 16px; }
-.fav-ok { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
-.fav-ok:hover { background: var(--color-primary-hover); }
-.fav-cancel { border-color: var(--color-accent); color: var(--color-accent); }
-.fav-cancel:hover { background: var(--color-accent-bg); }
+.fav-btn svg { width: 20px; height: 20px; }
+.fav-ok { color: var(--color-primary); }
+.fav-ok:hover { color: var(--color-primary-hover); }
+.fav-cancel { color: var(--color-accent); }
+.fav-cancel:hover { color: #9d3a24; }
 .card h2 {
   font-family: Georgia, "Songti SC", serif; font-size: 17px; font-weight: 500;
   line-height: 1.55; margin: 8px 0 4px; color: var(--color-blue);

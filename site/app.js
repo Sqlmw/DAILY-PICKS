@@ -33,7 +33,7 @@
     var box = el("div", "fav-input-wrap");
     var input = document.createElement("textarea");
     input.className = "fav-input";
-    input.placeholder = "写点收藏理由（选填）";
+    input.placeholder = "研究方法与课题相关（选填）";
     input.value = existing.reason || "";
     input.rows = 3;
     box.appendChild(input);
