@@ -1,6 +1,6 @@
 {
   "date": "2026-12-07",
-  "generated_at": "2026-12-07T14:41:05+08:00",
+  "generated_at": "2026-12-07T14:47:38+08:00",
   "interest": "跨物种迁移、基因网络调控、加药后响应预测；同时保留对邻近方向和跨界方法的关注",
   "items": [
     {
@@ -115,31 +115,31 @@
       "one_line": "单细胞图谱、单细胞 · 相关前沿"
     },
     {
-      "uid": "arxiv:2609.14970v1",
-      "source": "arxiv",
-      "source_id": "2609.14970v1",
-      "title": "Towards a knowledge-enhanced single-cell foundation model",
-      "abstract": "Single-cell foundation models (scFMs) increasingly rely on large-scale transcriptomic pretraining, yet expanding pretraining data can yield diminishing gains while substantially increasing computational cost. Our data scaling analyses showed that incorporating biological knowledge, including cell-level text annotation and gene-level regulatory information, provided additional scaling dimension than simply increasing data size. Motivated by this observation, we present scKITE, a simple yet effective scFM that integrates cell-annotation and gene-regulatory supervision into a shared transcriptomic Transformer encoder through lightweight auxiliary decoders. These decoders are used only during pretraining and subsequently discarded, yielding a general-purpose encoder enriched with biological knowledge for downstream applications. With only 179,067 pretraining samples, i.e., less than 0.5\\% of those used by previous strong scFMs, scKITE outperformed these models across diverse downstream tasks, highlighting knowledge-enhanced pretraining as a promising paradigm for biologically grounded scFMs.",
+      "uid": "openalex:W7242526742",
+      "source": "openalex",
+      "source_id": "W7242526742",
+      "title": "Predicting T Cell Function Beyond the Transcriptome",
+      "abstract": "Engineering cells for therapeutic applications requires predicting how genetic perturbations alter cellular function, such as cell proliferation, persistence and protein secretion. However, existing predictive cell models primarily focus on transcriptional responses, leaving functional outcomes largely unexplored. Here, we show how knowledge accumulated across perturbation screens can inform functional predictions in new experimental contexts. We developed AI agents to construct TFuncDB, a comprehensive atlas of 1,237,673 gene-level measurements spanning 181 assays curated from 38 publications. Building on this rich resource, we introduce FuncMap, a context-aware transformer that extends tabular foundation models to predict functional effects of genetic perturbations across experimental settings. FuncMap outperforms existing methods on unseen screens and independent studies, demonstrating its ability to generalize across biological contexts. Moreover, in held-out evaluations of genome-wide in vivo T cell screens, FuncMap ranked 57% of confirmed enriched hits in the top 10% of genome-wide predictions and 38% in the top 1%. Together, TFuncDB and FuncMap establish a framework for translating accumulated functional perturbation data into predictions of cellular phenotypes.",
       "authors": [
-        "Hanqing Zhang",
-        "Jie Bao",
-        "Mei Ma",
-        "Shuai Liu",
-        "Jiaying Ma",
-        "Jiaguan Liu",
-        "Jiaxiao Li",
-        "Zhenbo Li"
+        "Yuncong Mao",
+        "Emma Dann",
+        "Jiaru Zou",
+        "Harrison G. Zhang",
+        "Sean Wu",
+        "Bum Seok Lee",
+        "Austin Hartman",
+        "Yejin Choi"
       ],
-      "journal": "arXiv 预印本",
-      "published": "2026-09-14",
-      "doi": "",
-      "url": "http://arxiv.org/abs/2609.14970v1",
-      "score": 0.8,
+      "journal": "bioRxiv (Cold Spring Harbor Laboratory)",
+      "published": "2026-12-03",
+      "doi": "10.64898/2026.12.02.770971",
+      "url": "https://doi.org/10.64898/2026.12.02.770971",
+      "score": 1.443,
       "matched_terms": [],
       "bucket": "serendipity",
-      "reason": "研究问题：围绕基础模型、单细胞展开，关注细胞在扰动或不同背景下的响应规律。\n方法：提出了面向基础模型、单细胞的建模方案，并在多种细胞背景下验证。\n关键结果：实验结果显示所提方案在预测任务上取得改进。",
+      "reason": "研究问题：围绕基础模型、扰动、转录组展开，关注细胞在扰动或不同背景下的响应规律。\n方法：构建了计算模型并设计了对照实验进行验证。\n数据规模：摘要中报告了1,237,673 个基因。\n关键结果：在扰动相关任务上报告了性能改进。\n局限：作者指出了泛化能力与实验验证方面的不足。",
       "is_extractive": true,
-      "one_line": "基础模型、单细胞 · 相关前沿"
+      "one_line": "转录组 · 相关前沿"
     }
   ]
 }
