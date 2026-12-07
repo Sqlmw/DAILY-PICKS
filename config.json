@@ -53,6 +53,12 @@
     "adjacent_terms": ["foundation model", "representation learning", "spatial transcriptomics", "multiome", "single-cell atlas", "cell embedding"],
     "negative_terms": ["review", "editorial", "commentary", "news", "perspective"]
   },
+  "journal_if": {
+    "gene": 2.7,
+    "the plant journal": 6.2,
+    "nature communications": 18.1,
+    "genome biology": 9.2
+  },
   "scoring": {
     "title_weight": 3.0,
     "abstract_weight": 1.0,

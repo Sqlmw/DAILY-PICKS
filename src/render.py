@@ -42,6 +42,7 @@ def render_site(digest: dict, config: dict, repo: str = "") -> None:
         "{{HISTORY_JSON}}": _json_for_script(history),
         "{{ISSUE_URL_JSON}}": _json_for_script(issue_url(repo)),
         "{{COMPETITIONS_JSON}}": _json_for_script(config.get("competitions", [])),
+        "{{JOURNAL_IF_JSON}}": _json_for_script(config.get("journal_if", {})),
     }
     html_output = template
     for key, value in replacements.items():
