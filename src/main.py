@@ -26,7 +26,7 @@ ROOT = Path(__file__).resolve().parent.parent
 def run(dry_run: bool = False) -> int:
     config = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
     today = dt.date.today()
-    repo = os.getenv("GITHUB_REPOSITORY", "")
+    repo = os.getenv("GITHUB_REPOSITORY", "") or config.get("repo", "")
 
     interest = read_interest(config)
     explicit, base = interest_terms(interest, config)

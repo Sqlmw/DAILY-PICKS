@@ -1,5 +1,6 @@
 {
   "site_title": "虚拟细胞文献",
+  "repo": "Sqlmw/DAILY-PICKS",
   "daily_picks": 5,
   "pipeline": {
     "lookback_days": 7,

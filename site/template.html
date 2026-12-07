@@ -29,14 +29,19 @@
     <div class="eyebrow">DAILY PICKS</div>
     <h1>今日推荐 · <span id="heroDate">{{DATE}}</span></h1>
     <div class="hero-meta" id="heroMeta">每天 10:07 更新 · 5 篇推荐</div>
-    <div class="calendar" id="archive">
-      <div class="calendar-head">
-        <button class="cal-nav" id="prevMonth" aria-label="上个月">‹</button>
-        <span class="cal-title" id="calTitle"></span>
-        <button class="cal-nav" id="nextMonth" aria-label="下个月">›</button>
+    <div class="date-picker" id="archive">
+      <button class="date-trigger" id="dateTrigger" aria-expanded="false">
+        <span id="dateLabel">{{DATE}}</span><span class="date-caret">⌄</span>
+      </button>
+      <div class="calendar-popover" id="calendarPopover">
+        <div class="calendar-head">
+          <button class="cal-nav" id="prevMonth" aria-label="上个月">‹</button>
+          <span class="cal-title" id="calTitle"></span>
+          <button class="cal-nav" id="nextMonth" aria-label="下个月">›</button>
+        </div>
+        <div class="cal-weekdays"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+        <div class="cal-grid" id="calGrid"></div>
       </div>
-      <div class="cal-weekdays"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
-      <div class="cal-grid" id="calGrid"></div>
     </div>
   </div>
 </section>
