@@ -6,6 +6,15 @@
 
   var bucketLabel = { focus: "当前关注", adjacent: "邻近探索", serendipity: "发散推荐" };
 
+  // 收藏：仅保存在本机浏览器，不上传，支持导出备份
+  var FAV_KEY = "virtual-cell-favorites";
+  function loadFavorites() {
+    try { return JSON.parse(localStorage.getItem(FAV_KEY) || "{}") || {}; }
+    catch (e) { return {}; }
+  }
+  function saveFavorites(favs) { localStorage.setItem(FAV_KEY, JSON.stringify(favs)); }
+  function favoriteId(item) { return item.uid || item.doi || item.url || item.title; }
+
   function el(tag, className, text) {
     var node = document.createElement(tag);
     if (className) node.className = className;
@@ -13,12 +22,77 @@
     return node;
   }
 
+  // 收藏悬浮窗：输入理由后点 ✅，或不输入直接点 ❌，均完成收藏
+  function openFavoriteDialog(item, anchor, onDone) {
+    var favs = loadFavorites();
+    var id = favoriteId(item);
+    var existing = favs[id] || {};
+    var pop = el("div", "fav-popover");
+    var title = el("div", "fav-popover-title", "收藏这篇文献");
+    var label = el("label", "fav-label", "收藏理由（可不填）");
+    var input = document.createElement("textarea");
+    input.className = "fav-input";
+    input.placeholder = "例如：方法可迁移到我的课题";
+    input.value = existing.reason || "";
+    input.rows = 3;
+    var actions = el("div", "fav-actions");
+    var ok = el("button", "fav-btn fav-ok", "✅ 完成收藏");
+    var cancel = el("button", "fav-btn fav-cancel", "❌ 完成收藏");
+    actions.appendChild(ok);
+    actions.appendChild(cancel);
+    pop.appendChild(title);
+    pop.appendChild(label);
+    pop.appendChild(input);
+    pop.appendChild(actions);
+    anchor.appendChild(pop);
+
+    function finish() {
+      favs[id] = {
+        title: item.title || "",
+        url: item.url || "",
+        reason: input.value.trim(),
+        date: (history.filter(function (d) { return (d.items || []).some(function (x) { return favoriteId(x) === id; }); })[0] || {}).date || "",
+        saved_at: new Date().toISOString(),
+      };
+      saveFavorites(favs);
+      pop.remove();
+      document.removeEventListener("mousedown", outside, true);
+      if (onDone) onDone();
+    }
+    function outside(ev) { if (!pop.contains(ev.target) && ev.target !== anchor) { pop.remove(); document.removeEventListener("mousedown", outside, true); } }
+    ok.addEventListener("click", finish);
+    cancel.addEventListener("click", finish);
+    setTimeout(function () { document.addEventListener("mousedown", outside, true); }, 0);
+    input.focus();
+  }
+
   function renderCard(item) {
     var card = el("article", "card " + (item.bucket || "focus"));
+    var favs = loadFavorites();
+    var id = favoriteId(item);
+    var isFav = !!favs[id];
 
     var top = el("div", "card-top");
     top.appendChild(el("span", "badge", bucketLabel[item.bucket] || "推荐"));
     top.appendChild(el("span", "meta", (item.journal || "") + " · " + (item.published || "")));
+    var star = el("button", "fav-star" + (isFav ? " saved" : ""), isFav ? "★" : "☆");
+    star.type = "button";
+    star.title = isFav ? "取消收藏" : "收藏";
+    star.setAttribute("aria-label", star.title);
+    top.appendChild(star);
+    star.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      if (isFav) {
+        var current = loadFavorites();
+        delete current[id];
+        saveFavorites(current);
+        render(document.getElementById("heroDate").textContent);
+        return;
+      }
+      openFavoriteDialog(item, card, function () {
+        render(document.getElementById("heroDate").textContent);
+      });
+    });
     card.appendChild(top);
 
     card.appendChild(el("h2", "", item.title || ""));
@@ -108,6 +182,72 @@
 
   var interestBtn = document.getElementById("interestBtn");
   if (interestBtn) interestBtn.href = issueUrl;
+
+  // 收藏列表
+  var favoritesBtn = document.getElementById("favoritesBtn");
+  var favoritesSection = document.getElementById("favorites");
+  var favoritesList = document.getElementById("favoritesList");
+  var favoritesClose = document.getElementById("favoritesClose");
+  var cardsSection = document.getElementById("cards");
+  var heroSection = document.getElementById("top");
+
+  function renderFavorites() {
+    if (!favoritesList) return;
+    favoritesList.innerHTML = "";
+    var favs = loadFavorites();
+    var keys = Object.keys(favs).reverse();
+    if (!keys.length) {
+      favoritesList.appendChild(el("div", "empty", "还没有收藏。点击文献卡片右上角的 ☆ 收藏。"));
+      return;
+    }
+    keys.forEach(function (key) {
+      var entry = favs[key];
+      var card = el("article", "favorite-item");
+      card.appendChild(el("div", "fav-date", entry.date || ""));
+      card.appendChild(el("h3", "", entry.title || ""));
+      if (entry.reason) card.appendChild(el("div", "fav-reason", "收藏理由：" + entry.reason));
+      if (entry.url) {
+        var link = el("a", "source-link", "查看原文 →");
+        link.href = entry.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        card.appendChild(link);
+      }
+      var remove = el("button", "fav-remove", "取消收藏");
+      remove.type = "button";
+      remove.addEventListener("click", function () {
+        var current = loadFavorites();
+        delete current[key];
+        saveFavorites(current);
+        renderFavorites();
+        render(document.getElementById("heroDate").textContent);
+      });
+      card.appendChild(remove);
+      favoritesList.appendChild(card);
+    });
+  }
+  if (favoritesBtn) {
+    favoritesBtn.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      if (favoritesSection) favoritesSection.hidden = false;
+      if (cardsSection) cardsSection.hidden = true;
+      if (heroSection) heroSection.hidden = true;
+      var comp = document.getElementById("competitions");
+      if (comp) comp.hidden = true;
+      renderFavorites();
+      window.scrollTo(0, 0);
+    });
+  }
+  if (favoritesClose) {
+    favoritesClose.addEventListener("click", function () {
+      if (favoritesSection) favoritesSection.hidden = true;
+      if (cardsSection) cardsSection.hidden = false;
+      if (heroSection) heroSection.hidden = false;
+      var comp = document.getElementById("competitions");
+      if (comp) comp.hidden = false;
+      window.scrollTo(0, 0);
+    });
+  }
 
   // 日历：有日报的日期显示圆点并可点击，其余留空
   var available = {};

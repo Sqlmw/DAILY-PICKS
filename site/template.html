@@ -23,7 +23,7 @@
     <nav class="nav">
       <a href="#top">今日</a><span class="sep">｜</span>
       <a href="#competitions">赛事</a><span class="sep">｜</span>
-      <a href="#archive">归档</a><span class="sep">｜</span>
+      <a href="#favorites" id="favoritesBtn">收藏</a><span class="sep">｜</span>
       <a id="interestBtn" class="nav-button" href="#">修改兴趣</a>
     </nav>
   </div>
@@ -58,6 +58,15 @@
     <div class="section-eyebrow">VIRTUAL CELL COMPETITIONS</div>
     <h2>虚拟细胞赛事</h2>
     <div class="competition-list" id="competitionList"></div>
+  </div>
+</section>
+
+<section class="favorites" id="favorites" hidden>
+  <div class="section-inner">
+    <div class="section-eyebrow">MY FAVORITES</div>
+    <h2>我的收藏</h2>
+    <div class="favorites-list" id="favoritesList"></div>
+    <button class="favorites-close" id="favoritesClose">返回今日推荐</button>
   </div>
 </section>
 
