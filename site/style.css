@@ -1,19 +1,21 @@
 :root {
   --page-width: 1100px;
-  /* 敦煌藻井配色：青绿、砖红、米白、石蓝 */
-  --color-primary: #2f6f63;
-  --color-primary-hover: #23564d;
-  --color-primary-bg: #eef4ef;
-  --color-primary-border: #b8d2c7;
-  --color-accent: #b8503f;
-  --color-accent-bg: #fbeeea;
-  --color-blue: #2b4c70;
-  --color-text: #2c3532;
-  --color-text-secondary: rgba(44, 53, 50, .72);
-  --color-text-tertiary: rgba(44, 53, 50, .5);
-  --color-border: #d9e2dc;
-  --color-border-soft: #e8eee9;
-  --color-bg: #f4f1e8;
+  /* 敦煌藻井：深靛蓝底、浓墨绿、赭红、暖米白，高对比 */
+  --color-primary: #1f6b57;
+  --color-primary-hover: #175344;
+  --color-primary-bg: #e3eee6;
+  --color-primary-border: #8fbfa8;
+  --color-accent: #b23a20;
+  --color-accent-bg: #f6e2d6;
+  --color-blue: #1c4268;
+  --color-blue-deep: #12304f;
+  --color-text: #24302c;
+  --color-text-secondary: rgba(36, 48, 44, .82);
+  --color-text-tertiary: rgba(36, 48, 44, .58);
+  --color-border: #c6d5c8;
+  --color-border-soft: #d8e2d5;
+  --color-bg: #ebe3d0;
+  --color-card: #fbf6ea;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
@@ -26,42 +28,42 @@ body {
 a { color: inherit; text-decoration: none; }
 .site-header {
   position: sticky; top: 0; z-index: 20;
-  background: rgba(255,253,248,.97);
-  border-bottom: 1px solid var(--color-border);
+  background: rgba(18, 48, 79, .97);
+  border-bottom: 2px solid var(--color-accent);
 }
 .header-inner {
   max-width: var(--page-width); margin: 0 auto; height: 64px;
   display: flex; align-items: center; gap: 12px; padding: 0 24px;
 }
 .logo { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid var(--color-primary); }
-.brand { font-size: 15px; font-weight: 600; letter-spacing: .5px; white-space: nowrap; color: var(--color-blue); }
-.slogan { font-size: 11px; color: var(--color-text-tertiary); letter-spacing: 2px; white-space: nowrap; }
+.brand { font-size: 15px; font-weight: 600; letter-spacing: .5px; white-space: nowrap; color: #fdf6e6; }
+.slogan { font-size: 11px; color: #b6cfc5; letter-spacing: 2px; white-space: nowrap; }
 .nav { margin-left: auto; display: flex; align-items: center; font-size: 13px; white-space: nowrap; }
-.nav a { color: var(--color-text-secondary); }
-.nav a:hover { color: var(--color-primary); }
-.sep { color: var(--color-border); margin: 0 12px; }
+.nav a { color: #e2ece6; }
+.nav a:hover { color: #e9c98f; }
+.sep { color: #54748b; margin: 0 12px; }
 .nav-button {
   display: inline-block; padding: 5px 13px; border-radius: 999px;
-  background: var(--color-accent-bg); border: 1px solid #e2b3a8;
-  color: var(--color-accent); font-size: 12px;
+  background: var(--color-accent); border: 1px solid #d9664a;
+  color: #fff7ee; font-size: 12px;
 }
-.nav-button:hover { background: #f4d9d1; }
+.nav-button:hover { background: #cc4526; }
 .hero {
-  background: linear-gradient(135deg, #eef4ef 0%, #f4f1e8 60%, #fbeeea 100%);
-  border-bottom: 1px solid var(--color-border);
-  padding: 34px 24px 26px;
+  background: linear-gradient(120deg, #12304f 0%, #1c4268 55%, #1a5548 100%);
+  border-bottom: 3px solid var(--color-accent);
+  padding: 36px 24px 28px;
 }
 .hero-inner { max-width: var(--page-width); margin: 0 auto; }
-.eyebrow { font-size: 11px; letter-spacing: 4px; color: var(--color-accent); }
-.hero h1 { font-family: Georgia, "Songti SC", serif; font-size: 28px; font-weight: 500; margin: 6px 0 6px; color: var(--color-blue); }
-.hero-meta { font-size: 12px; color: var(--color-text-secondary); }
+.eyebrow { font-size: 11px; letter-spacing: 4px; color: #e9b98a; }
+.hero h1 { font-family: Georgia, "Songti SC", serif; font-size: 28px; font-weight: 500; margin: 6px 0 6px; color: #fdf6e6; }
+.hero-meta { font-size: 12px; color: #c8d8d2; }
 .date-picker { position: relative; margin-top: 14px; display: inline-block; }
 .date-trigger {
   display: inline-flex; align-items: center; gap: 10px; font-size: 12px; line-height: 1;
   padding: 8px 14px; border-radius: 999px; cursor: pointer;
-  border: 1px solid var(--color-primary-border); background: #fff; color: var(--color-primary);
+  border: 1px solid #7aa896; background: rgba(255,255,255,.12); color: #fdf6e6;
 }
-.date-trigger:hover { background: var(--color-primary-bg); }
+.date-trigger:hover { background: rgba(255,255,255,.22); }
 .date-caret {
   display: inline-flex; align-items: center; justify-content: center;
   font-size: 12px; line-height: 1; transform: translateY(-1px);
@@ -95,8 +97,9 @@ a { color: inherit; text-decoration: none; }
 .cal-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--color-accent); margin-top: 2px; }
 .main { max-width: var(--page-width); margin: 0 auto; padding: 24px 24px 18px; }
 .card {
-  background: #fffefa; border: 1px solid var(--color-border); border-radius: 10px;
+  background: var(--color-card); border: 1px solid var(--color-border); border-radius: 10px;
   padding: 18px 22px; margin-bottom: 14px;
+  box-shadow: 0 2px 8px rgba(28, 66, 104, .06);
 }
 .focus { border-left: 3px solid var(--color-primary); }
 .adjacent { border-left: 3px solid var(--color-blue); }
@@ -137,7 +140,7 @@ a { color: inherit; text-decoration: none; }
 .source-link:hover { color: #8e3a2e; }
 
 .competitions {
-  background: #fffefa; border-top: 1px solid var(--color-border);
+  background: var(--color-card); border-top: 1px solid var(--color-border);
   border-bottom: 1px solid var(--color-border); padding: 30px 24px 34px;
 }
 .section-inner { max-width: var(--page-width); margin: 0 auto; }
@@ -165,7 +168,7 @@ a { color: inherit; text-decoration: none; }
 .competition-link { display: inline-block; align-self: flex-start; margin-top: auto; padding-top: 12px; font-size: 12px; color: var(--color-accent); }
 .competition-link:hover { color: #8e3a2e; }
 
-.site-footer { background: var(--color-blue); color: rgba(255,255,255,.7); text-align: center; padding: 20px 24px; font-size: 11px; line-height: 1.8; }
+.site-footer { background: var(--color-blue-deep); color: #c6d6d0; text-align: center; padding: 20px 24px; font-size: 11px; line-height: 1.8; }
 .site-footer .sep { color: rgba(255,255,255,.35); }
 .empty { background: #fff; border-radius: 8px; padding: 30px; text-align: center; color: var(--color-text-tertiary); font-size: 13px; }
 @media (max-width: 720px) {

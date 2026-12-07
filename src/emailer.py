@@ -14,55 +14,55 @@ BUCKET_LABEL = {
     "serendipity": "发散推荐",
 }
 BUCKET_COLOR = {
-    "focus": "#2f6f63",
-    "adjacent": "#2b4c70",
-    "serendipity": "#b8503f",
+    "focus": "#1f6b57",
+    "adjacent": "#1c4268",
+    "serendipity": "#b23a20",
 }
-PAGE_BG = "#f4f1e8"
+PAGE_BG = "#ebe3d0"
 
 
 def build_html(digest: dict, pages_url: str) -> str:
     cards = []
     for item in digest["items"]:
         bucket = item.get("bucket", "focus")
-        color = BUCKET_COLOR.get(bucket, "#2f6f63")
+        color = BUCKET_COLOR.get(bucket, "#1f6b57")
         title = html.escape(item.get("title", ""))
         url = html.escape(item.get("url", ""), quote=True)
         reason_lines = [html.escape(line) for line in item.get("reason", "").splitlines()]
         reason_html = "<br>".join(reason_lines)
         tags = "".join(
-            f'<span style="display:inline-block;padding:2px 8px;margin-right:6px;border-radius:999px;background:#eef4ef;color:#2f6f63;font-size:11px;">{html.escape(t)}</span>'
+            f'<span style="display:inline-block;padding:2px 8px;margin-right:6px;border-radius:999px;background:#e3eee6;color:#1f6b57;font-size:11px;">{html.escape(t)}</span>'
             for t in (item.get("matched_terms") or [])[:4]
         )
         cards.append(
             f'''
-            <div style="background:#fffefa;border:1px solid #d9e2dc;border-left:3px solid {color};border-radius:8px;padding:16px 18px;margin:0 0 14px;">
+            <div style="background:#fbf6ea;border:1px solid #c6d5c8;border-left:3px solid {color};border-radius:8px;padding:16px 18px;margin:0 0 14px;">
               <div style="font-size:11px;color:{color};letter-spacing:1px;">{BUCKET_LABEL.get(bucket, '推荐')} · {html.escape(item.get('journal', ''))}</div>
-              <div style="font-family:Georgia,'Songti SC',serif;font-size:16px;line-height:1.5;margin:6px 0 4px;color:#2b4c70;">{title}</div>
-              <div style="font-size:11px;color:#888;margin-bottom:8px;">{html.escape(item.get('published', ''))} · {html.escape('、'.join(item.get('authors', [])[:3]))}</div>
-              <div style="font-size:12px;line-height:1.85;color:#3a4742;">{reason_html}</div>
+              <div style="font-family:Georgia,'Songti SC',serif;font-size:16px;line-height:1.5;margin:6px 0 4px;color:#1c4268;">{title}</div>
+              <div style="font-size:11px;color:#6b756f;margin-bottom:8px;">{html.escape(item.get('published', ''))} · {html.escape('、'.join(item.get('authors', [])[:3]))}</div>
+              <div style="font-size:12px;line-height:1.85;color:#24302c;">{reason_html}</div>
               <div style="margin-top:10px;">{tags}</div>
-              <div style="margin-top:10px;"><a href="{url}" style="color:#b8503f;text-decoration:none;font-size:12px;">查看原文 →</a></div>
+              <div style="margin-top:10px;"><a href="{url}" style="color:#b23a20;text-decoration:none;font-size:12px;">查看原文 →</a></div>
             </div>
             '''
         )
     return f'''
-    <div style="background:{PAGE_BG};padding:20px 0;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft Yahei',sans-serif;color:#2c3532;">
-      <div style="max-width:640px;margin:0 auto;background:#fffefa;border-radius:10px;overflow:hidden;">
-        <div style="padding:18px 22px;border-bottom:1px solid #e8eee9;">
-          <div style="font-size:15px;font-weight:600;color:#2b4c70;">虚拟细胞文献</div>
-          <div style="font-size:11px;color:#888;letter-spacing:2px;margin-top:4px;">让每一篇前沿文献，都被好好读一遍</div>
+    <div style="background:{PAGE_BG};padding:20px 0;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft Yahei',sans-serif;color:#24302c;">
+      <div style="max-width:640px;margin:0 auto;background:#fbf6ea;border-radius:10px;overflow:hidden;">
+        <div style="padding:18px 22px;border-bottom:1px solid #d8e2d5;">
+          <div style="font-size:15px;font-weight:600;color:#1c4268;">虚拟细胞文献</div>
+          <div style="font-size:11px;color:#6b756f;letter-spacing:2px;margin-top:4px;">让每一篇前沿文献，都被好好读一遍</div>
         </div>
         <div style="padding:22px;">
-          <div style="font-size:11px;letter-spacing:3px;color:#b8503f;">DAILY PICKS</div>
-          <div style="font-family:Georgia,'Songti SC',serif;font-size:22px;margin-top:4px;color:#2b4c70;">今日推荐 · {html.escape(digest['date'])}</div>
-          <div style="font-size:11px;color:#888;margin:6px 0 18px;">3 篇当前关注 + 1 篇邻近 + 1 篇发散</div>
+          <div style="font-size:11px;letter-spacing:3px;color:#b23a20;">DAILY PICKS</div>
+          <div style="font-family:Georgia,'Songti SC',serif;font-size:22px;margin-top:4px;color:#1c4268;">今日推荐 · {html.escape(digest['date'])}</div>
+          <div style="font-size:11px;color:#6b756f;margin:6px 0 18px;">3 篇当前关注 + 1 篇邻近 + 1 篇发散</div>
           {''.join(cards)}
           <div style="text-align:center;margin-top:18px;">
-            <a href="{html.escape(pages_url, quote=True)}" style="display:inline-block;padding:9px 18px;background:#2f6f63;color:#fff;border-radius:999px;text-decoration:none;font-size:12px;">去看今日看板 →</a>
+            <a href="{html.escape(pages_url, quote=True)}" style="display:inline-block;padding:9px 18px;background:#1f6b57;color:#fff;border-radius:999px;text-decoration:none;font-size:12px;">去看今日看板 →</a>
           </div>
         </div>
-        <div style="background:#2b4c70;color:#cbd4de;text-align:center;padding:16px;font-size:11px;line-height:1.7;">
+        <div style="background:#1c4268;color:#cbd4de;text-align:center;padding:16px;font-size:11px;line-height:1.7;">
           虚拟细胞文献 · 每天 10:07 与你见面<br>
           数据来自 PubMed / arXiv / bioRxiv / Europe PMC / OpenAlex / medRxiv
         </div>
