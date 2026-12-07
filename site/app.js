@@ -113,10 +113,10 @@
     // 推荐理由：默认展开，可点击收起
     var reason = el("div", "reason", item.reason || "");
     reason.classList.add("visible");
-    var reasonHead = el("div", "toggle-head", "▾ 收起推荐理由");
+    var reasonHead = el("div", "toggle-head", "▾ 推荐理由");
     reasonHead.addEventListener("click", function () {
       var visible = reason.classList.toggle("visible");
-      reasonHead.textContent = visible ? "▾ 收起推荐理由" : "▸ 展开推荐理由";
+      reasonHead.textContent = visible ? "▾ 推荐理由" : "▸ 推荐理由";
     });
     card.appendChild(reasonHead);
     card.appendChild(reason);
@@ -124,10 +124,10 @@
     // 原文摘要：默认折叠，点击展开
     if (item.abstract) {
       var abstract = el("div", "abstract", item.abstract);
-      var abstractHead = el("div", "toggle-head abstract-head", "▸ 看原文摘要");
+      var abstractHead = el("div", "toggle-head abstract-head", "▸ 原文摘要");
       abstractHead.addEventListener("click", function () {
         var visible = abstract.classList.toggle("visible");
-        abstractHead.textContent = visible ? "▾ 收起原文摘要" : "▸ 看原文摘要";
+        abstractHead.textContent = visible ? "▾ 原文摘要" : "▸ 原文摘要";
       });
       card.appendChild(abstractHead);
       card.appendChild(abstract);
