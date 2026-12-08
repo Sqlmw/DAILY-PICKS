@@ -16,7 +16,7 @@ from .collect import collect_all
 from .competitions import fetch_competitions
 from .emailer import send_digest
 from .issue import pages_url, read_interest
-from .reason import build_reason
+from .reason import build_abstract_zh, build_reason
 from .render import render_site, save_digest
 from .scoring import dedupe, interest_terms, score_item, select_picks
 
@@ -42,6 +42,7 @@ def run(dry_run: bool = False) -> int:
     picks = select_picks(items, config, today)
     for item in picks:
         build_reason(item, interest)
+        build_abstract_zh(item)  # 推送时提前翻译摘要，前端只做展示
 
     # 赛事动态每天抓取；失败时回退到 config.json 中的静态配置
     fetched = fetch_competitions()
