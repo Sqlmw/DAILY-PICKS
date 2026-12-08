@@ -19,12 +19,10 @@
     });
   }
 
-  // 把 DOI 里的特殊字符转义成正则字面量，用于高亮
   function escapeReg(s) {
     return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   }
 
-  // 把查询词在文本中标红；DOI 与长串按整串匹配，普通词按词组匹配
   function highlight(text, query) {
     var safe = escapeHtml(text);
     if (!query) return safe;
@@ -44,13 +42,21 @@
 
   function isDoi(q) { return /^10\.\d{4,9}\/\S+$/i.test(q.trim()); }
 
+  // 统一 DOI：去掉 https://doi.org/ 前缀、首尾空白、大小写、结尾标点
+  function normDoi(d) {
+    return String(d || "").trim().toLowerCase()
+      .replace(/^https?:\/\/(dx\.)?doi\.org\//i, "")
+      .replace(/^doi:\s*/i, "")
+      .replace(/[.,;)\]]+$/, "");
+  }
+
   function fetchJson(url, timeout, attempt) {
     attempt = attempt || 0;
     return new Promise(function (resolve, reject) {
       var done = false;
       var timer = setTimeout(function () {
         if (!done) { done = true; reject(new Error("超时")); }
-      }, timeout || 18000);
+      }, timeout || 9000);
       fetch(url, { headers: { "Accept": "application/json" } })
         .then(function (r) {
           if (r.status === 429 && attempt < 1) throw { retry: true };
@@ -64,7 +70,7 @@
           if (e && e.retry) {
             setTimeout(function () {
               fetchJson(url, timeout, attempt + 1).then(resolve, reject);
-            }, 900);
+            }, 500);
           } else {
             reject(e);
           }
@@ -72,44 +78,58 @@
     });
   }
 
-  // Europe PMC：覆盖 PubMed / PMC / 预印本，字段最全
+  // Europe PMC：先用 lite 快速取列表（0.2s），摘要另行按条补，避免 core 全量 20s+
   function searchEuropePmc(q) {
     var query = isDoi(q) ? "DOI:" + q : 'TITLE:"' + q + '" OR "' + q + '"';
     var url = "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=" +
-      encodeURIComponent(query) + "&format=json&pageSize=25&resultType=core";
+      encodeURIComponent(query) + "&format=json&pageSize=12&sort_cited:y";
     return fetchJson(url).then(function (data) {
       return ((data.resultList || {}).result || []).map(function (r) {
-        var ji = r.journalInfo || {};
-        var authors = (r.authorList || {}).author || [];
-        var names = authors.map(function (a) { return a.fullName || ((a.firstName || "") + " " + (a.lastName || "")).trim(); }).filter(Boolean);
+        var names = [];
+        if (r.authorString) names = r.authorString.replace(/\.$/, "").split(/,\s*/).filter(Boolean);
         return {
-          uid: (r.doi || ("epmc:" + r.source + ":" + r.id)).toLowerCase(),
+          uid: normDoi(r.doi) || ("epmc:" + r.source + ":" + r.id),
           title: (r.title || "").replace(/<[^>]+>/g, "").replace(/\.$/, ""),
           authors: names,
           authorString: r.authorString || "",
-          journal: ji.journalTitle || r.journalTitle || "",
+          journal: r.journalTitle || "",
           year: r.pubYear || "",
-          volume: ji.volume || r.journalVolume || "",
-          issue: ji.issue || r.issue || "",
+          volume: r.journalVolume || "",
+          issue: r.issue || "",
           pages: r.pageInfo || "",
-          issn: (ji.journal || {}).issn || (ji.journal || {}).essn || r.journalIssn || "",
-          doi: r.doi || "",
-          abstract: (r.abstractText || "").replace(/<[^>]+>/g, ""),
-          type: ((r.pubTypeList || {}).pubType || []).some(function (t) { return /preprint/i.test(t); }) ? "preprint" : "journal",
-          oa: r.isOpenAccess === "Y",
+          issn: r.journalIssn || "",
+          doi: normDoi(r.doi),
+          abstract: "",
+          type: /preprint/i.test(r.pubType || "") ? "preprint" : "journal",
+          oa: r.isOpenAccess === "Y" || r.inPMC === "Y",
           platform: "Europe PMC",
-          links: buildLinks({
-            doi: r.doi, pmid: r.pmid, pmcid: r.pmcid,
-            url: (r.fullTextUrlList || {}).fullTextUrl
-          })
+          pmid: r.pmid || "",
+          pmcid: r.pmcid || "",
+          links: buildLinks({ doi: r.doi, pmid: r.pmid, pmcid: r.pmcid })
         };
       });
     });
   }
 
-  // OpenAlex：覆盖 arXiv / bioRxiv / medRxiv / 期刊，补上预印本
+  // 按 PMID 批量补 Europe PMC 摘要（core 单条查询很快）
+  function fillEpmcAbstracts(items) {
+    var need = items.filter(function (x) { return !x.abstract && x.pmid; }).slice(0, 10);
+    if (!need.length) return Promise.resolve();
+    var query = need.map(function (x) { return "EXT_ID:" + x.pmid; }).join(" OR ");
+    var url = "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=" +
+      encodeURIComponent(query) + "&format=json&pageSize=10&resultType=core";
+    return fetchJson(url, 9000).then(function (data) {
+      var byPmid = {};
+      (((data.resultList || {}).result) || []).forEach(function (r) {
+        if (r.abstractText) byPmid[String(r.pmid)] = String(r.abstractText).replace(/<[^>]+>/g, "");
+      });
+      need.forEach(function (x) { if (byPmid[String(x.pmid)]) x.abstract = byPmid[String(x.pmid)]; });
+    }).catch(function () { /* 摘要补不到不影响结果 */ });
+  }
+
+  // OpenAlex：覆盖 arXiv / bioRxiv / medRxiv / 期刊
   function searchOpenAlex(q) {
-    var url = "https://api.openalex.org/works?per-page=25&mailto=virtualcell@example.com&";
+    var url = "https://api.openalex.org/works?per-page=15&mailto=virtualcell@example.com&";
     url += isDoi(q) ? "filter=doi:" + encodeURIComponent(q) : "search=" + encodeURIComponent(q);
     return fetchJson(url).then(function (data) {
       return (data.results || []).map(function (w) {
@@ -126,7 +146,7 @@
         var authors = (w.authorships || []).map(function (a) { return (a.author || {}).display_name; }).filter(Boolean);
         var ids = w.ids || {};
         return {
-          uid: (w.doi || ids.openalex || w.id || "").toLowerCase(),
+          uid: normDoi(w.doi) || (ids.openalex || w.id || "").toLowerCase(),
           title: (w.display_name || w.title || ""),
           authors: authors,
           authorString: authors.join(", "),
@@ -136,7 +156,7 @@
           issue: w.biblio && w.biblio.issue || "",
           pages: w.biblio && w.biblio.first_page ? (w.biblio.first_page + (w.biblio.last_page ? "-" + w.biblio.last_page : "")) : "",
           issn: (src.issn_l || ""),
-          doi: w.doi || "",
+          doi: normDoi(w.doi),
           abstract: abstract,
           type: w.type === "preprint" ? "preprint" : "journal",
           oa: !!(w.open_access && w.open_access.is_oa),
@@ -147,13 +167,14 @@
     });
   }
 
-  // Crossref：DOI 权威元数据，补充期刊卷期页与封面
+  // Crossref：DOI 权威元数据；标题查询用 query.bibliographic，限制条数
   function searchCrossref(q) {
     var url;
     if (isDoi(q)) {
       url = "https://api.crossref.org/works/" + encodeURIComponent(q);
     } else {
-      url = "https://api.crossref.org/works?query.bibliographic=" + encodeURIComponent(q) + "&rows=20&select=DOI,title,author,container-title,published,volume,issue,page,ISSN,abstract,type,URL,link";
+      url = "https://api.crossref.org/works?query.bibliographic=" + encodeURIComponent(q) +
+        "&rows=12&select=DOI,title,author,container-title,published,volume,issue,page,ISSN,abstract,type,URL,link";
     }
     return fetchJson(url).then(function (data) {
       var raw = isDoi(q) ? (data.message ? [data.message] : []) : ((data.message || {}).items || []);
@@ -162,7 +183,7 @@
         var dt = m.published && m.published["date-parts"] && m.published["date-parts"][0];
         var abstract = (m.abstract || "").replace(/<[^>]+>/g, "");
         return {
-          uid: (m.DOI || "").toLowerCase(),
+          uid: normDoi(m.DOI),
           title: (m.title || [])[0] || "",
           authors: authors,
           authorString: authors.join(", "),
@@ -172,7 +193,7 @@
           issue: m.issue || "",
           pages: m.page || "",
           issn: (m.ISSN || [])[0] || "",
-          doi: m.DOI || "",
+          doi: normDoi(m.DOI),
           abstract: abstract,
           type: m.type === "posted-content" ? "preprint" : "journal",
           oa: false,
@@ -185,16 +206,15 @@
 
   function buildLinks(x) {
     var links = [];
-    if (x.doi) links.push({ label: "DOI", url: "https://doi.org/" + x.doi });
+    if (x.doi) links.push({ label: "DOI", url: "https://doi.org/" + normDoi(x.doi) });
     if (x.pmid) links.push({ label: "PubMed", url: "https://pubmed.ncbi.nlm.nih.gov/" + x.pmid + "/" });
-    if (x.doi) links.push({ label: "Europe PMC", url: "https://europepmc.org/article/MED/" + encodeURIComponent(x.doi) });
+    if (x.doi) links.push({ label: "Europe PMC", url: "https://europepmc.org/article/MED/" + encodeURIComponent(normDoi(x.doi)) });
     if (x.url) {
       var arr = Array.isArray(x.url) ? x.url : [x.url];
       var target = arr.find(function (u) { return u.url && /pdf/i.test((u.documentStyle || u.site || u.format || "")); }) || arr[0];
       var href = typeof target === "string" ? target : (target && target.url);
       if (href) links.push({ label: "原文", url: href });
     }
-    // 去重
     var seen = {};
     return links.filter(function (l) { if (seen[l.url]) return false; seen[l.url] = 1; return true; });
   }
@@ -203,40 +223,57 @@
     return String(t || "").toLowerCase().replace(/[^a-z0-9\u4e00-\u9fa5]+/g, "");
   }
 
-  // 合并去重：DOI 相同视为同一篇；否则按标题归一化
-  function mergeResults(groups) {
+  // 合并去重：先按 DOI（归一化后），DOI 缺失时按标题；若两者之一命中即合并
+  function createMerger() {
     var map = {};
     var order = [];
-    groups.forEach(function (items) {
-      items.forEach(function (item) {
-        if (!item.title) return;
-        var key = item.doi ? "doi:" + item.doi.toLowerCase() : "title:" + normTitle(item.title);
-        if (!map[key]) {
-          map[key] = Object.assign({}, item);
-          map[key].platforms = [item.platform];
-          order.push(key);
-        } else {
-          var cur = map[key];
-          if (cur.platforms.indexOf(item.platform) < 0) cur.platforms.push(item.platform);
-          // 取更丰富的字段
-          ["title", "journal", "year", "volume", "issue", "pages", "issn", "abstract", "authorString"].forEach(function (f) {
-            if (!cur[f] && item[f]) cur[f] = item[f];
-          });
-          if (item.authors && item.authors.length > cur.authors.length) cur.authors = item.authors;
-          if (item.oa) cur.oa = true;
-          item.links.forEach(function (l) {
-            if (!cur.links.some(function (c) { return c.url === l.url; })) cur.links.push(l);
-          });
-        }
-      });
-    });
-    return order.map(function (k) { return map[k]; });
+    var byDoi = {};
+    var byTitle = {};
+    return {
+      absorb: function (items) {
+        items.forEach(function (item) {
+          if (!item.title) return;
+          var dk = item.doi ? "doi:" + item.doi : "";
+          var tk = "title:" + normTitle(item.title);
+          var key = (dk && byDoi[dk]) || byTitle[tk] || dk || tk;
+          if (!map[key]) {
+            map[key] = Object.assign({}, item);
+            map[key].platforms = item.platforms ? item.platforms.slice() : [item.platform];
+            order.push(key);
+          } else {
+            var cur = map[key];
+            if (item.platforms) {
+              item.platforms.forEach(function (p) { if (cur.platforms.indexOf(p) < 0) cur.platforms.push(p); });
+            } else if (cur.platforms.indexOf(item.platform) < 0) cur.platforms.push(item.platform);
+            ["title", "journal", "year", "volume", "issue", "pages", "issn", "abstract", "authorString"].forEach(function (f) {
+              if (!cur[f] && item[f]) cur[f] = item[f];
+            });
+            if (item.authors && item.authors.length > cur.authors.length) cur.authors = item.authors;
+            if (item.oa) cur.oa = true;
+            item.links.forEach(function (l) {
+              if (!cur.links.some(function (c) { return c.url === l.url; })) cur.links.push(l);
+            });
+          }
+          if (item.doi) byDoi["doi:" + item.doi] = key;
+          byTitle[tk] = key;
+        });
+        return order.map(function (k) { return map[k]; });
+      }
+    };
+  }
+
+  function coverText(item) {
+    var j = item.journal || "";
+    var words = j.replace(/[^A-Za-z\u4e00-\u9fa5\s]/g, " ").trim().split(/\s+/).filter(Boolean);
+    var abbr = words.length >= 2 && words.length <= 5
+      ? words.map(function (w) { return w.charAt(0).toUpperCase(); }).join("")
+      : j.replace(/[^A-Za-z\u4e00-\u9fa5]/g, "").slice(0, 4).toUpperCase();
+    return abbr || item.platform || "文献";
   }
 
   function renderItem(item, query) {
     var article = el("article", "search-item");
 
-    // 复选框：加入收藏
     var check = document.createElement("input");
     check.type = "checkbox";
     check.className = "search-check";
@@ -246,15 +283,14 @@
     });
     article.appendChild(check);
 
-    // 封面占位（没有封面图时用期刊名缩写）
+    // 封面占位：期刊缩写 + 年份 + 卷号，做成期刊封面样式
     var cover = el("div", "search-cover");
-    var coverText = (item.journal || item.platform || "文献").replace(/[^A-Za-z\u4e00-\u9fa5]/g, "").slice(0, 4) || "文献";
-    cover.appendChild(el("span", "", coverText));
+    cover.appendChild(el("span", "cover-abbr", coverText(item)));
+    cover.appendChild(el("span", "cover-meta", [item.year, item.volume ? "Vol." + item.volume : ""].filter(Boolean).join(" · ")));
     article.appendChild(cover);
 
     var body = el("div", "search-body");
 
-    // 标题行：[期刊] + 高亮标题 + 标签
     var titleLine = el("div", "search-title-line");
     titleLine.appendChild(el("span", "search-kind", item.type === "preprint" ? "[预印本]" : "[期刊]"));
     var title = el("a", "search-title");
@@ -267,22 +303,22 @@
     if (item.oa) titleLine.appendChild(el("span", "search-tag oa", "开放获取"));
     body.appendChild(titleLine);
 
-    // 作者行（最多显示 8 位，其余折叠）
     var authors = item.authors && item.authors.length ? item.authors : (item.authorString ? item.authorString.split(/[,;]/).map(function (s) { return s.trim(); }) : []);
     if (authors.length) {
       var authorLine = el("div", "search-line");
       authorLine.appendChild(el("span", "search-label", "作者："));
       var shown = authors.slice(0, 8).join("; ");
-      authorLine.appendChild(el("span", "", shown));
+      var authorText = el("span", "", shown);
+      authorLine.appendChild(authorText);
       if (authors.length > 8) {
         var more = el("button", "search-more", "（更多）");
         more.type = "button";
         more.addEventListener("click", function () {
           if (more.textContent === "（更多）") {
-            authorLine.querySelector("span:nth-of-type(2)").textContent = authors.join("; ");
+            authorText.textContent = authors.join("; ");
             more.textContent = "（收起）";
           } else {
-            authorLine.querySelector("span:nth-of-type(2)").textContent = shown;
+            authorText.textContent = shown;
             more.textContent = "（更多）";
           }
         });
@@ -291,7 +327,6 @@
       body.appendChild(authorLine);
     }
 
-    // 出处行
     var src = [];
     if (item.journal) src.push(item.journal);
     if (item.year) src.push(item.year);
@@ -301,7 +336,6 @@
     if (item.issn) src.push(item.issn);
     if (src.length) body.appendChild(el("div", "search-line", "出处：" + src.join(" ")));
 
-    // 摘要行（截断 + 高亮）
     if (item.abstract) {
       var abs = item.abstract.length > 320 ? item.abstract.slice(0, 320) + "……" : item.abstract;
       var absLine = el("div", "search-line search-abstract");
@@ -312,7 +346,6 @@
       body.appendChild(absLine);
     }
 
-    // 获取行
     if (item.links.length) {
       var getLine = el("div", "search-line search-get");
       getLine.appendChild(el("span", "search-label", "获取："));
@@ -355,25 +388,51 @@
     statusBox.className = "search-status" + (isError ? " error" : "");
   }
 
+  var runToken = 0;
   function run(query) {
     query = (query || "").trim();
     if (!query) { setStatus("请输入 DOI 或文章名称", true); return; }
     input.value = query;
     setStatus("正在检索 " + (isDoi(query) ? "DOI " + query : "「" + query + "」") + " …");
     resultsBox.innerHTML = "";
+    var token = ++runToken;
+    var merger = createMerger();
+    var merged = [];
+
+    // 渐进式：哪个平台先返回就先渲染，不必等最慢的
+    function paint() {
+      if (token !== runToken) return;
+      resultsBox.innerHTML = "";
+      var frag = document.createDocumentFragment();
+      merged.forEach(function (item) { frag.appendChild(renderItem(item, query)); });
+      resultsBox.appendChild(frag);
+      setStatus("找到 " + merged.length + " 篇文献");
+    }
 
     var tasks = [searchEuropePmc(query), searchOpenAlex(query), searchCrossref(query)];
-    Promise.all(tasks.map(function (p) { return p.catch(function () { return []; }); }))
-      .then(function (groups) {
-        var merged = mergeResults(groups);
-        if (!merged.length) {
+    var done = 0;
+    tasks.forEach(function (p) {
+      p.catch(function () { return []; }).then(function (items) {
+        if (token !== runToken) return;
+        merged = merger.absorb(items);
+        paint();
+        done++;
+        if (done === tasks.length && !merged.length) {
           setStatus("没有找到匹配的文献，换个关键词或 DOI 试试", true);
-          return;
         }
-        setStatus("找到 " + merged.length + " 篇文献（已按 DOI / 标题去重）");
-        var frag = document.createDocumentFragment();
-        merged.forEach(function (item) { frag.appendChild(renderItem(item, query)); });
-        resultsBox.appendChild(frag);
+      });
+    });
+
+    // 摘要后台补齐后重绘（不阻塞首屏）
+    Promise.all(tasks.map(function (p) { return p.catch(function () { return []; }); }))
+      .then(function () {
+        if (token !== runToken) return;
+        var before = merged.filter(function (x) { return x.abstract; }).length;
+        return fillEpmcAbstracts(merged).then(function () {
+          if (token !== runToken) return;
+          var after = merged.filter(function (x) { return x.abstract; }).length;
+          if (after > before) paint();
+        });
       });
   }
 
