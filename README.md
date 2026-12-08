@@ -1,10 +1,10 @@
 # 虚拟细胞文献
 
-一个每天 10:00 自动抓取、筛选并推送虚拟细胞领域前沿文献的个人工具。论文数据由 GitHub Actions 生成，邮件负责当日推送，GitHub Pages 负责回顾。
+一个每天 10 点左右自动抓取、筛选并推送虚拟细胞领域前沿文献的个人工具。论文数据由 GitHub Actions 生成，邮件负责当日推送，GitHub Pages 负责回顾。
 
 ## 交付内容
 
-- `.github/workflows/daily.yml`：每天 10:00（Asia/Shanghai）运行，采集、打分、写数据、发邮件、提交结果。
+- `.github/workflows/daily.yml`：每天 10 点左右（Asia/Shanghai）运行，采集、打分、写数据、发邮件、提交结果。
 - `.github/workflows/keepalive.yml`：定期提交，避免公开仓库因长期无活动被 GitHub 禁用定时任务。
 - `.github/ISSUE_TEMPLATE/interest.md`：修改兴趣的 Issue 模板。
 - `config.json`：数据源、检索词、兴趣种子词、评分权重。
@@ -42,7 +42,7 @@
    - `LLM_BASE_URL`（可选）：例如 `https://api.openai.com/v1`
    - `LLM_MODEL`（可选）：例如 `gpt-4o-mini`
 5. 在 QQ 邮箱设置 → 账户中开启 SMTP 服务并生成授权码。
-6. 到 Actions 页面手动运行一次 `daily` 工作流，确认邮件和页面都正常。之后会自动按 10:00 运行。
+6. 到 Actions 页面手动运行一次 `daily` 工作流，确认邮件和页面都正常。之后会自动按 10 点左右运行。
 
 ## 修改兴趣
 
@@ -70,4 +70,4 @@ python -m src.main --dry-run
 
 - 每天固定 5 篇，不提供“再看几篇”重新抓取。
 - 不做 Zotero 联动、本地 PDF 下载、跨设备收藏同步、周报导出。
-- GitHub 定时事件在高负载时可能延迟几分钟，设为 10:00 整点偶尔会晚几分钟到达，属正常现象。
+- GitHub 定时任务设在 10:07 而非整点：整点属高负载时段，计划事件可能被延迟甚至丢弃；10:07 更稳，偶尔晚几分钟到达属正常现象。

@@ -173,7 +173,7 @@
     if (!target) target = digest;
     document.getElementById("heroDate").textContent = target.date;
     document.getElementById("heroMeta").textContent =
-      "每天 10:00 更新 · " + (target.items || []).length + " 篇推荐";
+      "每天 10 点左右更新 · " + (target.items || []).length + " 篇推荐";
     var main = document.getElementById("cards");
     main.innerHTML = "";
     if (!target || !target.items || !target.items.length) {
