@@ -1,68 +1,9 @@
 [
   {
     "date": "2026-12-08",
-    "generated_at": "2026-12-08T11:26:48+00:00",
+    "generated_at": "2026-12-08T08:45:31+00:00",
     "interest": "跨物种迁移、基因网络调控、加药后响应预测；同时保留对邻近方向和跨界方法的关注",
     "items": [
-      {
-        "uid": "pubmed:42858065",
-        "source": "pubmed",
-        "source_id": "42858065",
-        "title": "Single-cell gene networks nominate IKZF1 as an Alzheimer's disease microglial regulator.",
-        "abstract": "BackgroundMicroglia drive neuroinflammation in Alzheimer's disease (AD), yet no approved therapy targets this compartment. Human genome-wide association studies consistently implicate innate immune loci in AD risk, establishing microglial transcriptional programs as therapeutically relevant but pharmacologically underexploited targets.ObjectiveWe sought to identify transcription factors (TFs) governing microglial state transitions computationally and to nominate structurally tractable drug repurposing candidates.MethodsWe applied trajectory inference (PAGA), pseudobulk DESeq2, pySCENIC gene regulatory network (GRN) inference, CellChat, and virtual screening of 1962 approved compounds to 236,002 microglial nuclei from 84 donors (SEA-AD atlas).ResultsIKZF1 was the sole target TF retained under cisTarget v10 motif constraints, with peak regulon activity in LateAD-DAM (pseudotime ρ = + 0.309) and replication in an independent bulk cohort (GSE95587; adjusted p = 0.004). CellChat identified SLIT2→ROBO2 from multiple neuron subtypes (predominantly inhibitory interneurons) as the top predicted pathway to microglia. Tafamidis (→IRF8) and diflunisal (→PPARG) were top virtual screening hits; all evaluated compounds failed the pre-specified selectivity threshold.ConclusionsIKZF1 is prioritized as a candidate late-disease microglial TF, supported by six convergent evidence dimensions including independent bulk replication. Tafamidis and diflunisal are low-confidence repurposing hypotheses requiring experimental validation.",
-        "authors": [
-          "Çağrı Özkurt"
-        ],
-        "journal": "Journal of Alzheimer's disease : JAD",
-        "published": "2026-10-10",
-        "doi": "10.1177/13872877261496918",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/42858065/",
-        "score": 20.5,
-        "matched_terms": [
-          "gene network",
-          "gene regulatory network",
-          "grn",
-          "pharmacological",
-          "regulon",
-          "transcription factor"
-        ],
-        "bucket": "focus",
-        "reason": "研究问题：围绕基因网络、单细胞，针对该任务的关键难点给出新方案。\n模型功能：可评估候选调控关系。\n特点优势：引入拟时序刻画动态过程。",
-        "is_extractive": true,
-        "one_line": "基因网络、单细胞"
-      },
-      {
-        "uid": "pubmed:40936327",
-        "source": "pubmed",
-        "source_id": "40936327",
-        "title": "Gut microbiota shape gene regulatory networks to direct intestinal stem cell differentiation trajectories in Apis mellifera.",
-        "abstract": "Honeybees are key pollinators of flowering plants, and their health is closely associated with gut function. The function is regionally specialized, with nutrient absorption distributed across distinct gut compartments and influenced by the gut microbiota. Here, we constructed a single-nucleus transcriptomic atlas of the honeybee gut under microbiota-free and conventional (CV) conditions and uncovered a microbiota-dependent mechanism regulating intestinal homeostasis. We characterized major intestinal cell types in the honeybee, including intestinal stem cell/enteroblast (ISC/EB), enterocyte (EC), enteroendocrine cell (EE), visceral muscle, and enteric neurons. The cellular data uncovered that regional functional specialization of the intestine is associated with the spatial distribution of EC and EE cell subtypes. Intriguingly, we found that microbiota significantly alter cell composition and gene expression in the ileum, particularly within the ISC/EB population. Relish, a conserved nuclear factor-κB transcription factor in the immune deficiency pathway, was upregulated in the ISC/EB within the ileum of CV bees. The gene regulatory network (GRN) revealed that the Relish regulon is explicitly activated in ISC/EB of CV bees, promoting ISC/EB toward ECs by directly regulating differentiation factors.Our study highlights the cellular and regional complexity of the honeybee gut and demonstrates that region-specific microbiota may modulate GRN in ISC/EBs, thereby shaping epithelial cell composition and maintaining intestinal homeostasis. This work provides a valuable resource for understanding host-microbiota interactions in honeybees and serves as a reference to study gut function, immune regulation, and bee health at single-cell resolution.",
-        "authors": [
-          "Huiling Liu",
-          "Liang Meng",
-          "Jie Ma",
-          "Bingkun Yang",
-          "Hao Wang",
-          "Xinyu Li",
-          "Xiaohuan Mu",
-          "Li Zheng"
-        ],
-        "journal": "Insect science",
-        "published": "2025-09-11",
-        "doi": "10.1111/1744-7917.70157",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/40936327/",
-        "score": 17.0,
-        "matched_terms": [
-          "gene regulatory network",
-          "grn",
-          "regulon",
-          "transcription factor"
-        ],
-        "bucket": "focus",
-        "reason": "研究问题：围绕基因调控网络、调控网络，针对该任务的关键难点给出新方案。",
-        "is_extractive": true,
-        "one_line": "基因调控网络、调控网络"
-      },
       {
         "uid": "arxiv:2611.40324v1",
         "source": "arxiv",
@@ -88,9 +29,10 @@
           "transcription factor"
         ],
         "bucket": "focus",
-        "reason": "研究问题：围绕基因调控网络、调控网络，针对该任务的关键难点给出新方案。\n现状不足：依赖静态表达特征；将调控方向与激活/抑制符号分开建模；候选调控因子局限于预定义清单。\n方法：PSD-GRN，将基因调控网络、调控网络、转录因子纳入统一框架。\n模型功能：可同时支持两类预测任务、识别潜在调控因子、评估候选调控关系。\n特点优势：性能达到当前最优或优于基线；突破预定义清单限制，发现新的调控因子；磁拉普拉斯谱卷积统一编码方向与符号。",
-        "is_extractive": true,
-        "one_line": "PSD-GRN · 基因调控网络、调控网络"
+        "reason": "研究问题：如何完整刻画基因调控关系的存在性、方向与激活/抑制效应，并发现参考网络之外的调控因子。\n现状不足：现有单细胞 GRN 方法依赖静态表达特征，将方向与符号分开建模，候选调控因子受限于预定义转录因子清单，可能漏掉潜在调控者。\n方法：提出 PSD-GRN，按拟时序划分细胞阶段、提取阶段特异表达特征并依次整合基因表征，用磁拉普拉斯谱卷积编码方向与符号。\n模型功能：支持有向边存在性预测与带符号有向调控关系预测，可识别预定义转录因子清单之外的潜在调控源。\n特点优势：从部分观测关系构建先验图，在拟时序框架下统一编码调控方向与激活/抑制效应，突破预定义清单限制。\n关键结果：在单细胞 RNA-seq 基准上达到或优于基线；在特发性肺纤维化案例中发现修复与疾病上皮轨迹上的调控增益、缺失及符号变化，部分结果在独立队列中得到验证。",
+        "is_extractive": false,
+        "one_line": "PSD-GRN · 基因调控网络、调控网络",
+        "abstract_zh": "完整刻画基因调控关系需要确定其是否存在、方向以及激活或抑制作用。现有的单细胞基因调控网络（GRN）推断方法往往依赖静态表达特征，将方向与符号分开建模，并把候选调控因子限制在预定义的转录因子（TF）清单内。不完整的参考网络和转录因子目录可能因此漏掉潜在的调控因子。我们提出 PSD-GRN，一种拟时序增强的带符号有向图学习框架：将细胞划分为连续的拟时序阶段，提取阶段特异性表达特征，并依次整合基因表征。基于部分观测到的调控关系构建先验图，用磁拉普拉斯谱卷积编码调控方向及激活或抑制效应。PSD-GRN 在选定基因集内评估有序基因对，能识别预定义转录因子清单之外的潜在调控来源，同时支持有向边存在性预测和带符号有向调控关系预测。在单细胞 RNA-seq 基准数据集上，PSD-GRN 达到与基线方法相当或更优的性能。在特发性肺纤维化（IPF）案例研究中，PSD-GRN 识别出修复相关与疾病相关上皮轨迹上调控关系的获得、丢失及符号改变，其中部分变化在独立队列中得到重现。这些结果支持其在识别潜在调控因子和轨迹相关调控变化中的应用价值。"
       },
       {
         "uid": "pubmed:42624178",
@@ -115,38 +57,96 @@
           "grn",
           "transcription factor"
         ],
-        "bucket": "adjacent",
-        "reason": "研究问题：围绕多组学、增强子、预后，针对该任务的关键难点给出新方案。\n现状不足：相关机制尚不清楚；预后较差。\n特点优势：引入拟时序刻画动态过程。",
-        "is_extractive": true,
-        "one_line": "多组学、增强子、预后"
+        "bucket": "focus",
+        "reason": "研究问题：高级别浆液性卵巢癌中，协调恶性上皮程序与 CD4⁺ T 细胞状态的增强子-基因网络尚不清楚，需找出连接肿瘤可塑性、T 细胞极化与预后的调控回路。\n现状不足：该病具有基因组不稳定、免疫抑制与不良结局，但增强子-基因网络如何协调恶性上皮与 CD4⁺ T 细胞状态此前未阐明。\n方法：整合 H3K27ac ChIP-seq、Hi-C、单细胞 RNA 测序、空间转录组、TCGA-OV、CD4⁺ T 细胞 eQTL 与药物基因组注释，重建细胞类型特异的增强子-基因调控网络，并用 SCENIC、CellChat、拟时序、空间反卷积和生存模型解析。\n模型功能：识别枢纽转录因子及增强子-基因调控轴，刻画 Th17 细胞的通讯、拟时序与空间定位，并评估其与预后的关联。\n特点优势：把表观遗传、三维染色质接触、单细胞与空间多组学及 eQTL 证据融合到同一调控网络，并用多重免疫荧光在组织层面验证。\n数据规模：90 例原发性 HGSOC 与 10 例非恶性卵巢组织的七色多重免疫荧光。\n关键结果：ELF3、FLI1、KLF4、ZNF250 为共享枢纽转录因子；ELF3 相关增强子-CLDN4 轴获染色质接触与 eQTL 支持；ELF3 与 CLDN4 高表达是独立不良预后因素。",
+        "is_extractive": false,
+        "one_line": "多组学、增强子、预后",
+        "abstract_zh": "高级别浆液性卵巢癌（HGSOC）以基因组不稳定、免疫抑制和不良预后为特征，但协调恶性上皮程序与 CD4⁺ T 细胞状态的增强子—基因网络仍不清楚。我们旨在识别将肿瘤可塑性、CD4⁺ T 细胞极化与 HGSOC 预后联系起来的增强子相关调控回路。研究整合了 H3K27ac ChIP-seq、Hi-C、单细胞 RNA-seq、空间转录组、TCGA-OV 数据、CD4⁺ T 细胞 eQTL 及药物基因组学注释，重建细胞类型特异性的增强子—基因调控网络，并应用基序富集、SCENIC、Louvain 聚类、CellChat、拟时序分析、空间反卷积、GSVA 和生存建模。对 90 例原发性 HGSOC 和 10 例非恶性卵巢组织进行了七色多重免疫荧光。HGSOC 中 H3K27ac 信号重新分布至与免疫和肿瘤细胞程序相关的远端调控区域。单细胞分析鉴定出非整倍体恶性上皮组分和偏向 Treg 的 CD4⁺ T 细胞图谱。整合网络分析突出 ELF3、FLI1、KLF4 和 ZNF250 为共享枢纽转录因子，其中 ELF3 相关的增强子—CLDN4 轴得到染色质接触和 CD4⁺ T 细胞 eQTL 证据支持。eGRN 活跃的 CD4⁺ Th17 细胞表现出通讯模式改变、拟时序定位异常和肿瘤周围优先定位，尤其在 JAK1 高表达的空间样本中与 Treg 和巨噬细胞共定位。多重免疫荧光证实 HGSOC 中 ELF3 和 CLDN4 表达升高，与 Treg 积累正相关、与 Th17 浸润负相关，并与较差总生存期相关。ELF3 高表达和 CLDN4 高表达状态仍是不良预后的独立因素。增强子相关的 ELF3—CLDN4 轴将肿瘤细胞调控可塑性与 CD4⁺ T 细胞免疫抑制及 HGSOC 不良预后联系起来。"
       },
       {
-        "uid": "arxiv:2611.02311v1",
+        "uid": "arxiv:2611.13801v1",
         "source": "arxiv",
-        "source_id": "2611.02311v1",
-        "title": "CytoWave: Perturbation-Centric Pretraining for Single-Cell Response Prediction",
-        "abstract": "Predicting gene expression under perturbations from single-cell data is a fundamental task for modeling cellular responses, with applications in discovering gene function and designing therapeutics. However, existing methods often struggle to generalize across datasets due to differences in experimental protocols, biological contexts, and species. We present \\textbf{CytoWave}, a perturbation-centric pretraining framework for single-cell genetic perturbation response prediction. We leverage large-scale cross-species perturbation datasets unified via orthology and train CytoWave in a two-stage manner. In the first stage, we learn reference control cell states via masked gene expression recovery on unperturbed cells. In the second stage, we pretrain the model to predict perturbed gene expression given control states and perturbation signals, together with a contrastive objective that aligns latent representations of perturbation responses with perturbation signals. We perform strict dataset-held-out evaluation across multiple condition combinations and case studies of pathway activity changes, demonstrating consistent and effective performance of CytoWave in predicting single-cell genetic perturbation responses.",
+        "source_id": "2611.13801v1",
+        "title": "Bridging Graph and Pairwise Learning for Gene Regulatory Network Inference from scRNA-seq Data",
+        "abstract": "Motivation: Gene regulatory networks (GRNs) capture the underlying interactions through which transcription factors (TFs) regulate genes. Based on gene expression data, existing GRN inference approaches generally fall into two categories: graph-based methods, which model the GRN as a whole graph, and pairwise-based methods, which decompose the GRN into individual TF-target gene pairs for modeling. However, each approach exhibits limitations that are precisely the strengths of its counterpart. Graph-based methods tend to overfit due to their reliance on a single training graph, whereas pairwise-based methods benefit from abundant TF-target training pairs. In contrast, pairwise-based methods overlook the global topological structure, which is essential for comprehensively capturing regulatory mechanisms. Results: To address these limitations, we propose scGPL, an end-to-end unified framework that jointly models global regulatory topology and local interactions. scGPL extracts macro-level features from the global regulatory graph and introduces a dynamic, importance-guided subgraph sampling mechanism to capture fine-grained local dependencies. By fusing global representations with subgraph-enhanced local features, our framework bridges the gap between the two paradigms, incorporating essential whole-graph topological dependencies while retaining the data abundance advantage of pairwise methods. Extensive experiments on seven benchmark datasets demonstrate that scGPL consistently achieves state-of-the-art performance, with up to 13.7% improvement over the strongest baseline, validating the effectiveness of our integrative design. Availability and implementation: The source code is maintained on GitHub (https://github.com/talent-hang/scGPL), and the datasets and versioned releases are archived at https://doi.org/10.5281/zenodo.21608485 for reproducibility.",
         "authors": [
-          "Yuwei Miao",
-          "Jingquan Yan",
-          "Hehuan Ma",
-          "Thao M. Dang",
-          "Lin Xu",
-          "Siyuan Zhang",
-          "Junzhou Huang"
+          "Hang Li",
+          "Jiaxin Qi",
+          "Yan Cui",
+          "Yuhua Zheng",
+          "Jianqiang Huang"
         ],
         "journal": "arXiv 预印本",
-        "published": "2026-11-02",
+        "published": "2026-11-10",
         "doi": "",
-        "url": "http://arxiv.org/abs/2611.02311v1",
-        "score": 3.5,
+        "url": "http://arxiv.org/abs/2611.13801v1",
+        "score": 13.5,
         "matched_terms": [
-          "cross-species"
+          "gene regulatory network",
+          "grn",
+          "transcription factor"
+        ],
+        "bucket": "focus",
+        "reason": "研究问题：如何同时利用全局拓扑结构与成对训练样本的优势，更准确地从单细胞 RNA 测序数据推断基因调控网络。\n现状不足：图方法依赖单一训练图易过拟合；成对方法虽训练样本丰富，却忽略了对完整刻画调控机制至关重要的全局拓扑结构。\n方法：提出 scGPL 端到端统一框架，从全局调控图提取宏观特征，并引入动态、重要性引导的子图采样捕捉细粒度局部依赖，再融合两类表征。\n模型功能：联合建模全局调控拓扑与局部 TF-靶基因相互作用，输出基因调控网络推断结果。\n特点优势：融合全局表示与子图增强的局部特征，既保留成对方法的数据量优势，又纳入全图拓扑依赖，弥合两类范式的鸿沟。\n数据规模：在 7 个基准数据集上验证。\n关键结果：性能达到当前最优，相比最强基线最高提升 13.7%。",
+        "is_extractive": false,
+        "one_line": "scGPL · 基因调控网络、调控网络",
+        "abstract_zh": "研究动机：基因调控网络（GRN）刻画了转录因子（TF）调控基因的底层相互作用。基于基因表达数据，现有的 GRN 推断方法大致分为两类：基于图的方法将 GRN 建模为一张完整的图，基于配对的方法则将 GRN 分解为单个 TF—靶基因对进行建模。然而，每种方法的局限恰恰是另一种方法的优势。基于图的方法因依赖单一训练图而容易过拟合，而基于配对的方法则受益于大量 TF—靶基因训练样本；相反，基于配对的方法忽略了全局拓扑结构，而全局拓扑对于全面捕捉调控机制至关重要。结果：为解决这些局限，我们提出 scGPL，一个端到端的统一框架，联合建模全局调控拓扑与局部相互作用。scGPL 从全局调控图中提取宏观层面特征，并引入动态的重要性引导子图采样机制来捕捉细粒度局部依赖。通过融合全局表征与子图增强的局部特征，该框架弥合了两种范式的鸿沟，既纳入了关键的整图拓扑依赖，又保留了配对方法的数据丰富优势。在七个基准数据集上的大量实验表明，scGPL 持续达到最先进性能，相较最强基线最高提升 13.7%，验证了整合设计的有效性。源代码托管于 GitHub（https://github.com/talent-hang/scGPL），数据集和版本化发布归档于 https://doi.org/10.5281/zenodo.21608485 以供复现。"
+      },
+      {
+        "uid": "pubmed:43133999",
+        "source": "pubmed",
+        "source_id": "43133999",
+        "title": "Organ context dominates cell identity across a multi-organ single-cell atlas of grapevine.",
+        "abstract": "How transcriptional programs defining cell identity are maintained or remodeled across organ contexts remains a fundamental question in plant biology, particularly in long-lived perennials. We generated a multi-organ single-nucleus transcriptomic atlas of the dwarf grapevine cultivar Pixie, comprising over 220 000 nuclei from nine organs across vegetative and reproductive development, each sampled in two biological replicates. We annotated 46 distinct cell types and anatomical structures, reconstructed developmental trajectories within selected cell types, and inferred gene regulatory networks at cell-type resolution. Organ identity accounted for 65% of regulon activity variance across the atlas compared with only 17% for cell type, demonstrating that organ context is the dominant driver of transcriptional variation in most shared cell types. Broadly distributed cell types including epidermis and xylem parenchyma underwent extensive organ-specific reprogramming, while companion cells maintained organ-independent regulatory programs across all nine organs, representing the stable end of a continuum of transcriptional plasticity. This finding suggests that companion cell identity is buffered against organ context, consistent with their invariant role in phloem loading. This atlas establishes a reference framework for dissecting gene regulatory network organization across organs in a perennial crop and provides a resource for cell-type-resolved functional genomics in grapevine and other woody perennials.",
+        "authors": [
+          "Maria-Sole Bonarota",
+          "Rosa Figueroa-Balderas",
+          "Noé Cochetel",
+          "Dario Cantu"
+        ],
+        "journal": "The Plant journal : for cell and molecular biology",
+        "published": "2026-12-01",
+        "doi": "10.1111/tpj.71277",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43133999/",
+        "score": 7.8,
+        "matched_terms": [
+          "gene regulatory network",
+          "regulon"
+        ],
+        "bucket": "adjacent",
+        "reason": "研究问题：多年生植物中，决定细胞身份的转录程序在不同器官背景下如何维持或重塑，仍是植物生物学的基本问题。\n现状不足：不同器官背景下细胞身份转录程序的维持与重塑机制尚不清楚，尤其缺乏多年生植物的系统图谱。\n方法：构建矮化葡萄品种 Pixie 的多器官单细胞核转录组图谱，注释细胞类型、重建发育轨迹并在细胞类型分辨率推断基因调控网络。\n模型功能：在细胞类型分辨率上推断调控网络，重建选定细胞类型的发育轨迹，并量化器官背景与细胞类型对转录变异的贡献。\n特点优势：以跨九个器官、两次生物学重复的图谱为参照，揭示不同细胞类型在转录可塑性连续谱上的位置，为多年生作物跨器官 GRN 研究提供资源。\n数据规模：超过 220000 个细胞核，覆盖 9 个器官，注释 46 种细胞类型与解剖结构，每个器官 2 次生物学重复。\n关键结果：器官身份解释 65% 的调节子活性方差，细胞类型仅解释 17%；表皮、木质部薄壁细胞发生广泛器官特异重编程，伴胞则在全部九个器官中保持器官无关的调控程序。",
+        "is_extractive": false,
+        "one_line": "单细胞图谱、单细胞、图谱",
+        "abstract_zh": "定义细胞身份的转录程序如何在不同器官环境中维持或重塑，是植物生物学的一个基本问题，对多年生植物尤其如此。我们构建了矮化葡萄栽培品种 Pixie 的多器官单核转录组图谱，涵盖营养生长和生殖发育阶段九个器官的超过 22 万个细胞核，每个器官均取两个生物学重复。我们注释了 46 种不同的细胞类型和解剖结构，重建了选定细胞类型内的发育轨迹，并推断了细胞类型分辨率的基因调控网络。在整张图谱中，器官身份解释了 65% 的调节子活性方差，而细胞类型仅解释 17%，表明在大多数共享细胞类型中，器官环境是转录变异的主导驱动因素。表皮和木质部薄壁细胞等广泛分布的细胞类型经历了广泛的器官特异性重编程，而伴胞在所有九个器官中维持了与器官无关的调控程序，代表了转录可塑性连续谱中稳定的一端。这一发现提示伴胞身份能够缓冲器官环境的影响，与其在韧皮部装载中恒定不变的作用一致。该图谱为解析多年生作物跨器官的基因调控网络组织提供了参考框架，并为葡萄及其他木本多年生植物的细胞类型分辨率功能基因组学提供了资源。"
+      },
+      {
+        "uid": "openalex:W7242627944",
+        "source": "openalex",
+        "source_id": "W7242627944",
+        "title": "Swertiamarin Suppresses Malignant Phenotypes in Lung Cancer Cell Lines and Tumor Growth in Association with DGKA-Mediated Redox and Lipid Metabolic Regulation",
+        "abstract": "Lung cancer remains a leading cause of cancer-related mortality, with malignant progression representing a major determinant of poor prognosis. Emerging evidence indicates that disruption of lipid metabolism homeostasis critically contributes to metastasis progression. In this study, we identified Swertiamarin (STM), a natural bioactive compound, as a potential suppressor of malignant phenotypes in lung cancer cell lines in association with modulation of lipid-redox homeostasis. Although STM has shown antitumor potential, its pharmacological profile and molecular mechanisms in lung cancer remain largely unexplored. On the basis of previous mass spectrometry analyses, we report that STM significantly suppresses proliferation, migration, and invasion and induces anoikis in H292 lung cancer cells in vitro, effects associated with downregulation of DGKA expression and reduced PA levels in the culture supernatant. In 95D lung cancer cells, STM-induced anoikis was recapitulated and associated with DGKA-mediated redox homeostasis regulation. Mechanistically, STM reduces intracellular NADPH and GSH/GSSG levels, disrupts redox homeostasis, and correlates with anoikis sensitization in conjunction with DGKA downregulation in H292 and 95D cells. In vivo, STM effectively suppresses tumor growth in a subcutaneous syngeneic allograft model, and combined treatment with a DGKA inhibitor shows enhanced therapeutic efficacy. Collectively, our findings identify STM as a promising therapeutic candidate for lung cancer by suppressing malignant phenotypes in the lung cancer cell lines tested and tumor growth in vivo, with these effects associated with modulation of the DGKA-associated lipid-redox regulatory network, with no apparent treatment-related weight loss. These results also suggest that combining STM with a DGKA inhibitor may represent a potential strategy for enhanced antitumor efficacy.",
+        "authors": [
+          "Yixi Zhang",
+          "Yuli Wang",
+          "Luo Yingbin",
+          "Jianhui Tian",
+          "Yuan Fang",
+          "Jianchun Wu",
+          "Yan Li"
+        ],
+        "journal": "ACS Omega",
+        "published": "2026-12-04",
+        "doi": "10.1021/acsomega.6c07230",
+        "url": "https://doi.org/10.1021/acsomega.6c07230",
+        "score": 1.643,
+        "matched_terms": [
+          "pharmacological"
         ],
         "bucket": "serendipity",
-        "reason": "研究问题：围绕扰动、单细胞、预测，针对该任务的关键难点给出新方案。\n现状不足：已有方法仍有改进空间。\n方法：CytoWave，将跨物种、扰动、单细胞纳入统一框架。\n模型功能：可预测基因表达、评估候选调控关系。\n特点优势：具备跨物种或跨细胞系泛化能力。",
-        "is_extractive": true,
-        "one_line": "CytoWave · 扰动、单细胞"
+        "reason": "研究问题：獐牙菜苦苷（STM）在肺癌中的药理特征与分子机制尚未充分探索，需明确其抑制恶性表型的作用机制。\n现状不足：肺癌仍是癌症死亡的主要原因，恶性进展决定不良预后；脂质代谢稳态破坏与转移相关，但 STM 在肺癌中的药理学特征与分子机制此前基本未被探索。\n方法：在 H292 与 95D 肺癌细胞系及皮下同种异体移植瘤模型中，检测 STM 对增殖、迁移、侵袭、失巢凋亡及肿瘤生长的影响，并结合 DGKA 表达、NADPH、GSH/GSSG 与 PA 水平解析机制。\n模型功能：评估天然化合物对肿瘤细胞恶性表型与体内肿瘤生长的抑制作用，并验证 DGKA 抑制剂联用的增效策略。\n特点优势：把脂质代谢与氧化还原稳态纳入同一机制框架，并用 DGKA 抑制剂联用与体内模型交叉验证。\n关键结果：STM 显著抑制 H292 与 95D 细胞增殖、迁移、侵袭并诱导失巢凋亡，降低 DGKA 表达、NADPH 与 GSH/GSSG 水平；体内抑制肿瘤生长且与 DGKA 抑制剂联用增效，未见明显治疗相关体重下降。",
+        "is_extractive": false,
+        "one_line": "肿瘤、癌症",
+        "abstract_zh": "肺癌仍是癌症相关死亡的主要原因，恶性进展是预后不良的决定性因素。新近证据表明，脂质代谢稳态的破坏对转移进展有重要贡献。本研究发现天然生物活性化合物獐牙菜苦苷（STM）可能通过调节脂质—氧化还原稳态抑制肺癌细胞系的恶性表型。尽管 STM 已显示出抗肿瘤潜力，但其在肺癌中的药理学特征和分子机制仍 largely 未被探索。基于既往质谱分析，我们报告 STM 在体外显著抑制 H292 肺癌细胞的增殖、迁移和侵袭并诱导失巢凋亡，这些效应与 DGKA 表达下调和培养上清中 PA 水平降低相关。在 95D 肺癌细胞中，STM 诱导的失巢凋亡得到重现，并与 DGKA 介导的氧化还原稳态调控相关。机制上，STM 降低细胞内 NADPH 和 GSH/GSSG 水平，破坏氧化还原稳态，并与 H292 和 95D 细胞中 DGKA 下调共同导致失巢凋亡敏感性增加。体内实验中，STM 有效抑制皮下同种异体移植瘤模型的肿瘤生长，与 DGKA 抑制剂联合治疗显示出增强的疗效。综上，我们的发现表明 STM 是一种有前景的肺癌治疗候选物：在所测试的肺癌细胞系中抑制恶性表型并在体内抑制肿瘤生长，这些效应与 DGKA 相关脂质—氧化还原调控网络的调节有关，且未见明显治疗相关体重下降。结果还提示，STM 与 DGKA 抑制剂联用可能是增强抗肿瘤疗效的潜在策略。"
       }
     ]
   },
