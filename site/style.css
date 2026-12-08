@@ -66,22 +66,22 @@ a { color: inherit; text-decoration: none; }
 }
 .hero-meta { font-size: 12px; color: var(--color-text-secondary); }
 .calendar-panel {
-  flex: 0 0 340px; width: 340px; padding: 14px 16px; border-radius: 14px;
+  flex: 0 1 520px; width: 520px; padding: 10px 16px 12px; border-radius: 14px;
   background: #fffefa; border: 1px solid var(--color-border);
   box-shadow: 0 8px 24px rgba(43, 76, 112, .10);
 }
-.calendar-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.calendar-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
 .cal-title { font-size: 13px; color: var(--color-blue); font-weight: 600; letter-spacing: 1px; }
 .cal-nav {
-  width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--color-primary-border);
-  background: #fff; color: var(--color-primary); font-size: 16px; line-height: 1; cursor: pointer;
+  width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--color-primary-border);
+  background: #fff; color: var(--color-primary); font-size: 15px; line-height: 1; cursor: pointer;
 }
 .cal-nav:hover { background: var(--color-primary-bg); }
-.cal-weekdays, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
-.cal-weekdays span { text-align: center; font-size: 10px; color: var(--color-text-tertiary); padding: 2px 0; }
+.cal-weekdays, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px 6px; }
+.cal-weekdays span { text-align: center; font-size: 10px; color: var(--color-text-tertiary); padding: 1px 0; }
 .cal-cell {
-  position: relative; aspect-ratio: 1; display: flex; flex-direction: column;
-  align-items: center; justify-content: center; border-radius: 6px;
+  position: relative; height: 26px; display: flex; flex-direction: row;
+  align-items: center; justify-content: center; gap: 5px; border-radius: 6px;
   font-size: 11px; color: var(--color-text-tertiary);
 }
 .cal-empty { background: transparent; }
@@ -89,7 +89,7 @@ a { color: inherit; text-decoration: none; }
 .cal-cell.has-data:hover { background: var(--color-primary-bg); }
 .cal-cell.selected { background: var(--color-primary); color: #fff; }
 .cal-cell.selected .cal-dot { background: #fff; }
-.cal-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--color-accent); margin-top: 2px; }
+.cal-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--color-accent); flex: none; }
 .search-form { display: flex; gap: 8px; margin: 16px 24px 0; }
 .search-input {
   flex: 1; min-width: 0; padding: 10px 15px; font-size: 13px; font-family: inherit;
