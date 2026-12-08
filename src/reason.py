@@ -12,7 +12,10 @@ import re
 
 import requests
 
-SECTIONS = ["研究问题", "方法", "数据规模", "关键结果", "局限"]
+SECTIONS = [
+    "研究问题", "现状不足", "方法", "模型功能", "特点优势",
+    "数据规模", "关键结果", "局限",
+]
 
 TERM_ZH = {
     "cross-species": "跨物种", "cross species": "跨物种", "cross-cell": "跨细胞系",
@@ -38,7 +41,7 @@ TERM_ZH = {
     "cohort": "队列", "cell type": "细胞类型", "cell identity": "细胞身份",
     "organ": "器官", "development": "发育", "patient": "患者", "tissue": "组织",
     "improvement": "提升", "increase": "提高", "gain": "增益", "reduction": "降低",
-    "decrease": "下降", "baseline": "基线", "state-of-the-art": "当前最优",
+    "decrease": "下降", "state-of-the-art": "当前最优",
 }
 
 METHOD_VERBS = r"(?:propose|develop|introduce|present|construct|build|train|design|create|establish)"
@@ -53,6 +56,53 @@ UNIT_ZH = {
     "organs": "个器官", "organ": "个器官", "features": "个特征",
     "screens": "次筛选", "screen": "次筛选", "profiles": "份图谱",
 }
+
+# 摘要英文措辞 → 中文要点。命中即输出对应中文短句，不输出英文原文。
+GAP_RULES = [
+    (r"static expression features", "依赖静态表达特征"),
+    (r"direction and sign separately", "将调控方向与激活/抑制符号分开建模"),
+    (r"restrict\w* candidate regulators to predefined", "候选调控因子局限于预定义清单"),
+    (r"incomplete reference networks and (?:TF|transcription factor) catalogues", "参考网络与转录因子目录不完整"),
+    (r"tend to overfit|prone to overfitting", "依赖单一训练图，易过拟合"),
+    (r"overlook\w* (?:the )?global topological structure", "忽略全局拓扑结构"),
+    (r"remain\w* (?:largely )?(?:unclear|unexplored|unknown)", "相关机制尚不清楚"),
+    (r"each approach exhibits limitations", "两类方法各有局限"),
+    (r"poor (?:outcome|prognosis)", "预后较差"),
+    (r"lack\w* (?:of )?(?:understanding|knowledge|evidence|robustness)", "相关认识或鲁棒性不足"),
+    (r"challeng\w*", "仍存在挑战"),
+    (r"however", "已有方法仍有改进空间"),
+]
+
+FUNCTION_RULES = [
+    (r"support\w* both .{0,70}? and .{0,70}? prediction", "同时支持两类预测任务"),
+    (r"drug response prediction|predict\w* drug response", "预测药物响应"),
+    (r"predict\w* gene expression|expression prediction", "预测基因表达"),
+    (r"predict\w* (?:regulatory|regulator)|\bgrn prediction", "预测调控关系"),
+    (r"infer\w* gene regulatory network|grn inference", "推断基因调控网络"),
+    (r"identify\w* (?:potential |candidate )?regulator", "识别潜在调控因子"),
+    (r"identify\w* (?:biomarker|marker|hub)", "识别关键标志物或枢纽基因"),
+    (r"reconstruct\w* (?:network|trajector|atlas|circuit)", "重建调控网络或发育轨迹"),
+    (r"simulat\w*", "模拟细胞在扰动下的响应"),
+    (r"generat\w* (?:expression|profile|cell)", "生成表达谱或细胞状态"),
+    (r"classif\w*", "完成细胞类型分类"),
+    (r"evaluat\w*", "评估候选调控关系"),
+]
+
+ADVANTAGE_RULES = [
+    (r"end-to-end", "端到端建模，简化流程"),
+    (r"unified framework", "统一框架，兼顾多类信息"),
+    (r"state-of-the-art|superior performance|outperform|comparable or superior", "性能达到当前最优或优于基线"),
+    (r"jointly model|integrative design|fusing global", "联合建模全局与局部信息"),
+    (r"beyond predefined|beyond (?:the )?.{0,20}list", "突破预定义清单限制，发现新的调控因子"),
+    (r"dynamic.{0,25}sampling|importance-guided", "动态重要性采样，聚焦关键局部依赖"),
+    (r"magnetic laplacian", "磁拉普拉斯谱卷积统一编码方向与符号"),
+    (r"pseudotime", "引入拟时序刻画动态过程"),
+    (r"interpretab\w*", "可解释性强"),
+    (r"generaliz\w*|transfer\w*|cross-species", "具备跨物种或跨细胞系泛化能力"),
+    (r"robust", "鲁棒性较好"),
+    (r"efficient|scalab\w*", "计算效率高、可扩展"),
+    (r"without .{0,25}(?:label|prior|fine-tuning)", "无需额外标注或先验信息"),
+]
 
 
 def _clean(text: str) -> str:
@@ -76,10 +126,19 @@ def _call_llm(item: dict, interest_text: str) -> str | None:
     model = os.getenv("LLM_MODEL", "gpt-4o-mini")
     prompt = (
         "你是科研文献助手。只根据下面给出的论文标题和摘要，输出中文 JSON，"
-        "键为：研究问题、方法、数据规模、关键结果、局限。"
+        "键为：研究问题、现状不足、方法、模型功能、特点优势、数据规模、关键结果、局限。\n"
+        "各段要求：\n"
+        "- 研究问题：这篇论文要解决的具体科学或技术问题；\n"
+        "- 现状不足：摘要若指出已有方法/研究的缺陷、空白或局限，必须写出来；没有就省略该键；\n"
+        "- 方法：论文提出的模型/框架名称及其核心做法；\n"
+        "- 模型功能：该模型具体能做什么、支持哪些任务、输出什么结果；\n"
+        "- 特点优势：相比已有方法的独特设计、技术特点与实际优势；\n"
+        "- 数据规模：用到的数据集、细胞/样本/基因等数量；\n"
+        "- 关键结果：具体指标名称及数值；\n"
+        "- 局限：摘要明确提到的本研究局限，没有就省略该键。\n"
         "每段必须具体：写出论文里的模型/方法名称、数据集规模、指标名称及具体数值，"
         "不要写“性能提升”“取得改进”这类空话。"
-        "每段 30-70 字，合计 150-300 字，全部使用中文（专有名词和指标英文缩写可保留）。"
+        "每段 30-70 字，全部使用中文（专有名词和指标英文缩写可保留）。"
         "不得编造摘要中没有的数字或结论；某段找不到依据时不要输出该键，"
         "不要写占位说明，不要写“摘要中提到/显示/报告”，直接陈述事实。"
         "不要输出“与你的关系”或任何解释性文字。\n"
@@ -165,16 +224,12 @@ def _extract_metrics(abstract: str) -> list[str]:
     clean = re.sub(r"https?://\S+|doi[:\s]*\S+", " ", abstract, flags=re.I)
     results: list[str] = []
     patterns = [
-        # "up to 13.7% improvement over the strongest baseline"
         (r"(?:up to )?(\d+(?:\.\d+)?%)\s*(?:of\s*)?(improvement|increase|gain|reduction|decrease)([^.;]{0,70})",
          lambda m: f"性能{TERM_ZH.get(m.group(2).lower(), m.group(2).lower())}达 {m.group(1)}" + (f"（{'、'.join(_zh_terms(m.group(3))[:2])}）" if _zh_terms(m.group(3)) else "")),
-        # "ranked 57% of confirmed enriched hits in the top 10% of genome-wide predictions"
         (r"(\d+(?:\.\d+)?%)\s+of\s+([^.;]{0,60}?)\s+in\s+the\s+top\s+(\d+(?:\.\d+)?%)",
          lambda m: f"{_zh_terms(m.group(2)) and '、'.join(_zh_terms(m.group(2))[:2]) or '命中项'}中 {m.group(1)} 进入前 {m.group(3)}"),
-        # "accounted for 65% of regulon activity variance ... compared with only 17% for cell type"
         (r"(\d+(?:\.\d+)?%)\s+of\s+([^.;]{0,60}?)(?:,|\s+compared)[^.;]{0,40}?(\d+(?:\.\d+)?%)",
          lambda m: f"{_zh_terms(m.group(2)) and '、'.join(_zh_terms(m.group(2))[:2]) or '指标'}占 {m.group(1)}，对比为 {m.group(3)}"),
-        # "AUROC of 0.92" / "Pearson r = 0.85"
         (r"(AUROC|AUPRC|AUC|Pearson r|Spearman r|accuracy|precision|recall|F1)(?:\s+of|\s*=|:)?\s*(\d+\.?\d*)",
          lambda m: f"{m.group(1)} 为 {m.group(2)}"),
     ]
@@ -184,6 +239,17 @@ def _extract_metrics(abstract: str) -> list[str]:
             if value and value not in results:
                 results.append(value)
     return results[:6]
+
+
+def _match_clauses(text: str, rules: list[tuple[str, str]], limit: int = 4) -> list[str]:
+    """按规则把英文摘要里的关键说法转成中文短句，命中多条时去重。"""
+    found: list[str] = []
+    for pattern, zh in rules:
+        if re.search(pattern, text, re.I) and zh not in found:
+            found.append(zh)
+        if len(found) >= limit:
+            break
+    return found
 
 
 def _extractive_reason(item: dict, interest_text: str) -> str:
@@ -203,11 +269,16 @@ def _extractive_reason(item: dict, interest_text: str) -> str:
     subject_terms = _zh_terms(subject)
     if subject_terms:
         focus = "、".join(subject_terms[:3])
-        lines.append(f"研究问题：围绕{focus}展开，针对该任务的关键难点给出新方案。")
+        lines.append(f"研究问题：围绕{focus}，针对该任务的关键难点给出新方案。")
     elif zh_terms:
         lines.append(f"研究问题：聚焦{'、'.join(zh_terms[:3])}。")
     elif title:
         lines.append(f"研究问题：围绕{_clean(title)[:60]}展开。")
+
+    # 现状不足：摘要明确说出现有方法/研究的缺陷时写出
+    gap = _match_clauses(abstract, GAP_RULES, limit=3)
+    if gap:
+        lines.append(f"现状不足：{'；'.join(gap)}。")
 
     # 方法：方法名 + 中文术语描述其做法
     if names:
@@ -219,6 +290,16 @@ def _extractive_reason(item: dict, interest_text: str) -> str:
         else:
             method_line += "。"
         lines.append(method_line)
+
+    # 模型功能：该模型具体能做什么
+    functions = _match_clauses(abstract, FUNCTION_RULES, limit=3)
+    if functions:
+        lines.append(f"模型功能：可{'、'.join(functions)}。")
+
+    # 特点优势：独特设计与相对优势
+    advantages = _match_clauses(abstract, ADVANTAGE_RULES, limit=3)
+    if advantages:
+        lines.append(f"特点优势：{'；'.join(advantages)}。")
 
     # 数据规模：具体数值与单位
     if scales:

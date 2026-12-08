@@ -40,7 +40,7 @@ def build_html(digest: dict, pages_url: str) -> str:
               <div style="font-size:11px;color:{color};letter-spacing:1px;">{BUCKET_LABEL.get(bucket, '推荐')} · {html.escape(item.get('journal', ''))}</div>
               <div style="font-family:Georgia,'Songti SC',serif;font-size:16px;line-height:1.5;margin:6px 0 4px;color:#2b5578;">{title}</div>
               <div style="font-size:11px;color:#78847c;margin-bottom:8px;">{html.escape(item.get('published', ''))} · {html.escape('、'.join(item.get('authors', [])[:3]))}</div>
-              <div style="font-size:12px;line-height:1.85;color:#2c3834;">{reason_html}</div>
+              <div style="font-size:12px;line-height:1.85;color:#2c3834;text-align:justify;text-justify:inter-ideograph;">{reason_html}</div>
               <div style="margin-top:10px;">{tags}</div>
               <div style="margin-top:10px;"><a href="{url}" style="color:#bd5337;text-decoration:none;font-size:12px;">查看原文 →</a></div>
             </div>

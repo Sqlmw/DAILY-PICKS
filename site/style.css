@@ -149,10 +149,19 @@ a { color: inherit; text-decoration: none; }
 }
 .one-line { font-size: 12px; color: var(--color-text-secondary); }
 .toggle-head {
+  display: flex; align-items: center; justify-content: space-between;
   font-size: 11px; color: var(--color-primary); margin-top: 12px;
   cursor: pointer; user-select: none;
 }
 .toggle-head:hover { color: var(--color-accent); }
+.toggle-head .toggle-label { flex: 1; }
+.reason-copy {
+  font-size: 11px; line-height: 1; padding: 4px 10px; border-radius: 999px;
+  border: 1px solid var(--color-primary-border); background: #fff;
+  color: var(--color-primary); cursor: pointer; user-select: none;
+}
+.reason-copy:hover { background: var(--color-primary-bg); }
+.reason-copy.copied { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
 .abstract-head { color: var(--color-text-tertiary); }
 .reason, .abstract {
   display: none; margin-top: 8px; padding: 10px 14px;
@@ -162,6 +171,7 @@ a { color: inherit; text-decoration: none; }
   font-size: 12px; line-height: 1.9; color: #3a4742;
   white-space: pre-line;
 }
+.reason { text-align: justify; text-justify: inter-ideograph; }
 .reason.visible, .abstract.visible { display: block; }
 .abstract {
   border-left-color: #ddd2b4; background: #fbf8ee; color: #5a5446;

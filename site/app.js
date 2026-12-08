@@ -22,6 +22,36 @@
     return node;
   }
 
+  // 复制整段文本：优先用 Clipboard API（需 HTTPS），失败时回退到隐藏 textarea
+  function copyText(text, button) {
+    if (!text) return;
+    function done() {
+      var old = button.textContent;
+      button.textContent = "已复制";
+      button.classList.add("copied");
+      setTimeout(function () {
+        button.textContent = old;
+        button.classList.remove("copied");
+      }, 1600);
+    }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) { /* 复制不可用时静默 */ }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+
   // 收藏悬浮窗：输入框右下角勾=完成收藏（理由可填可不填），叉=取消收藏
   function openFavoriteDialog(item, anchor, onDone) {
     var favs = loadFavorites();
@@ -110,13 +140,23 @@
     card.appendChild(el("h2", "", item.title || ""));
     card.appendChild(el("div", "one-line", item.one_line || ""));
 
-    // 推荐理由：默认展开，可点击收起
+    // 推荐理由：默认展开，可点击收起；右侧按钮整块复制
     var reason = el("div", "reason", item.reason || "");
     reason.classList.add("visible");
-    var reasonHead = el("div", "toggle-head", "▾ 推荐理由");
+    var reasonHead = el("div", "toggle-head");
+    var reasonLabel = el("span", "toggle-label", "▾ 推荐理由");
+    reasonHead.appendChild(reasonLabel);
+    var copyBtn = el("button", "reason-copy", "复制整块");
+    copyBtn.type = "button";
+    copyBtn.title = "复制整段推荐理由";
+    copyBtn.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      copyText(item.reason || "", copyBtn);
+    });
+    reasonHead.appendChild(copyBtn);
     reasonHead.addEventListener("click", function () {
       var visible = reason.classList.toggle("visible");
-      reasonHead.textContent = visible ? "▾ 推荐理由" : "▸ 推荐理由";
+      reasonLabel.textContent = visible ? "▾ 推荐理由" : "▸ 推荐理由";
     });
     card.appendChild(reasonHead);
     card.appendChild(reason);
