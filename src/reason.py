@@ -207,25 +207,52 @@ def _call_llm(item: dict, interest_text: str) -> str | None:
 
 
 def build_abstract_zh(item: dict) -> str | None:
-    """推送时用模型把英文摘要翻译成中文，结果写入 item['abstract_zh']。
+    """兼容旧调用：翻译单条摘要。批量场景请用 build_abstracts_batch。"""
+    abstracts = build_abstracts_batch([item])
+    return item.get("abstract_zh")
 
-    未配置密钥或翻译失败时返回 None，不影响日报其余流程。
+
+def build_abstracts_batch(items: list[dict]) -> int:
+    """批量翻译摘要：一次模型调用翻译全部，显著降低 429 概率。
+
+    结果写入每个 item['abstract_zh']，返回成功翻译的条数。
     """
-    abstract = str(item.get("abstract") or "").strip()
-    if not abstract:
-        return None
+    targets = [it for it in items if str(it.get("abstract") or "").strip()]
+    if not targets:
+        return 0
+    lines = []
+    for idx, item in enumerate(targets, 1):
+        lines.append(f"[{idx}] {item['abstract'].strip()}")
     prompt = (
-        "把下面的英文论文摘要翻译成准确、通顺的中文。"
-        "保留模型名、方法名、数据集名与指标的英文缩写及所有数值；"
-        "只输出译文，不要加标题、解释或任何额外文字。\n\n"
-        f"摘要：{abstract}"
+        "把下面的英文论文摘要逐条翻译成准确、通顺的中文。"
+        "保留模型名、方法名、数据集名与指标的英文缩写及所有数值。\n"
+        "严格按 JSON 数组输出，形如 [\"译文1\", \"译文2\", ...]，"
+        "每个元素对应一条摘要的译文，顺序与输入一致；只输出 JSON，不要其他文字。\n\n"
+        + "\n\n".join(lines)
     )
-    text = _llm_request(prompt, timeout=90)
+    text = _llm_request(prompt, timeout=180)
     if not text:
-        print("[translate] 摘要翻译失败，跳过")
-        return None
-    item["abstract_zh"] = text
-    return text
+        print("[translate] 批量翻译失败，跳过")
+        return 0
+    # 解析 JSON 数组
+    translations: list[str] = []
+    try:
+        match = re.search(r"\[.*\]", text, re.S)
+        data = json.loads(match.group(0) if match else text)
+        if isinstance(data, list):
+            translations = [str(x).strip() for x in data]
+    except Exception as exc:  # noqa: BLE001
+        print(f"[translate] 批量译文解析失败：{exc}")
+        # 退路：按 [\d+] 标记切分
+        parts = re.split(r"\[\d+\]", text)
+        translations = [p.strip() for p in parts if p.strip()]
+    count = 0
+    for idx, item in enumerate(targets):
+        if idx < len(translations) and translations[idx]:
+            item["abstract_zh"] = translations[idx]
+            count += 1
+    print(f"[translate] 批量翻译完成 {count}/{len(targets)} 条")
+    return count
 
 
 def _sentences(text: str) -> list[str]:
