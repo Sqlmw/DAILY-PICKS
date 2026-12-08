@@ -151,7 +151,7 @@
     card.appendChild(reasonHead);
     card.appendChild(reason);
 
-    // 原文摘要：默认折叠，点击展开；右侧「复制」按钮复制摘要全文
+    // 原文摘要：默认折叠；「翻译」按钮展开模式选择（中文 / 中英对照），译文来自推送时预生成
     if (item.abstract) {
       var abstract = el("div", "abstract", item.abstract);
       var abstractHead = el("div", "toggle-head abstract-head");
@@ -159,22 +159,72 @@
       abstractHead.appendChild(abstractLabel);
       var copyBtn = el("button", "text-copy", "复制");
       copyBtn.type = "button";
-      copyBtn.title = "复制原文摘要";
+      copyBtn.title = "复制当前显示的摘要";
       copyBtn.addEventListener("click", function (ev) {
         ev.stopPropagation();
-        copyText(item.abstract || "", copyBtn);
+        copyText(abstract.textContent || "", copyBtn);
       });
       abstractHead.appendChild(copyBtn);
-      var transBtn = window.createTranslateButton({
-        getText: function () { return item.abstract || ""; },
-        setText: function (text) { abstract.textContent = text; }
-      });
-      abstractHead.appendChild(transBtn);
+
+      // 有预生成译文时显示「翻译」按钮
+      var transBtn = null;
+      var modeBar = null;
+      var modeZhBtn = null;
+      var modeBothBtn = null;
+      var transState = { mode: "en" }; // en | zh | both
+      if (item.abstract_zh) {
+        transBtn = el("button", "text-copy", "翻译");
+        transBtn.type = "button";
+        transBtn.title = "显示中文译文";
+        abstractHead.appendChild(transBtn);
+
+        // 两格选择：中文 / 中英对照（上英下中）
+        modeBar = el("div", "trans-mode-bar");
+        modeZhBtn = el("button", "trans-mode", "中文");
+        modeBothBtn = el("button", "trans-mode", "中英对照");
+        modeZhBtn.type = "button";
+        modeBothBtn.type = "button";
+        modeBar.appendChild(modeZhBtn);
+        modeBar.appendChild(modeBothBtn);
+
+        function showMode(mode) {
+          transState.mode = mode;
+          abstract.innerHTML = "";
+          if (mode === "en") {
+            abstract.textContent = item.abstract;
+          } else if (mode === "zh") {
+            abstract.textContent = item.abstract_zh;
+          } else {
+            abstract.appendChild(el("div", "trans-en", item.abstract));
+            abstract.appendChild(el("div", "trans-divider", "中文译文"));
+            abstract.appendChild(el("div", "trans-zh", item.abstract_zh));
+          }
+          abstract.classList.add("visible");
+          abstractLabel.textContent = "▾ 原文摘要";
+          modeZhBtn.classList.toggle("active", mode === "zh");
+          modeBothBtn.classList.toggle("active", mode === "both");
+          modeBar.style.display = mode === "en" ? "none" : "flex";
+        }
+        modeZhBtn.addEventListener("click", function (ev) { ev.stopPropagation(); showMode("zh"); });
+        modeBothBtn.addEventListener("click", function (ev) { ev.stopPropagation(); showMode("both"); });
+        transBtn.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          if (transState.mode === "en") {
+            showMode("zh");           // 点翻译：出现两格选择，默认显示中文
+          } else {
+            showMode("en");           // 再点：收回译文，恢复原文
+            transBtn.textContent = "翻译";
+          }
+          transBtn.textContent = transState.mode === "en" ? "翻译" : "收起译文";
+        });
+      }
+
       abstractHead.addEventListener("click", function () {
         var visible = abstract.classList.toggle("visible");
         abstractLabel.textContent = visible ? "▾ 原文摘要" : "▸ 原文摘要";
       });
       card.appendChild(abstractHead);
+      if (modeBar) card.appendChild(modeBar);
       card.appendChild(abstract);
     }
 
