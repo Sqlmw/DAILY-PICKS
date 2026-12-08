@@ -9,8 +9,51 @@ from __future__ import annotations
 import json
 import os
 import re
+import time
 
 import requests
+
+# 智谱免费模型有 QPS 限制：全局串行 + 间隔，避免连续调用触发 429
+_LAST_LLM_CALL = 0.0
+_LLM_INTERVAL = 2.0  # 秒；两次请求最小间隔
+
+
+def _llm_request(prompt: str, timeout: int = 60) -> str | None:
+    """调用 OpenAI 兼容接口，带限速与 429 指数退避重试。返回文本内容。"""
+    global _LAST_LLM_CALL
+    api_key = os.getenv("LLM_API_KEY")
+    if not api_key:
+        return None
+    # GitHub Actions 未设置的 Secret 传空字符串，必须用 `or` 回退默认值。
+    base_url = (os.getenv("LLM_BASE_URL") or "https://open.bigmodel.cn/api/paas/v4").rstrip("/")
+    model = os.getenv("LLM_MODEL") or "glm-4.7-flash"
+    url = f"{base_url}/chat/completions"
+    headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
+    payload = {"model": model, "messages": [{"role": "user", "content": prompt}], "temperature": 0.2}
+
+    for attempt in range(4):
+        wait = _LLM_INTERVAL - (time.monotonic() - _LAST_LLM_CALL)
+        if wait > 0:
+            time.sleep(wait)
+        try:
+            response = requests.post(url, headers=headers, json=payload, timeout=timeout)
+            _LAST_LLM_CALL = time.monotonic()
+            if response.status_code == 429 and attempt < 3:
+                backoff = 5 * (2 ** attempt)
+                print(f"[llm] 429 限流，{backoff}s 后重试（{attempt + 1}/3）")
+                time.sleep(backoff)
+                continue
+            response.raise_for_status()
+            return str(response.json()["choices"][0]["message"]["content"])
+        except Exception as exc:  # noqa: BLE001
+            _LAST_LLM_CALL = time.monotonic()
+            if attempt < 3:
+                print(f"[llm] 请求失败，重试（{attempt + 1}/3）：{exc}")
+                time.sleep(3 * (attempt + 1))
+                continue
+            print(f"[llm] 请求最终失败：{exc}")
+            return None
+    return None
 
 SECTIONS = [
     "研究问题", "现状不足", "方法", "模型功能", "特点优势",
@@ -119,14 +162,9 @@ def _zh_terms(text: str) -> list[str]:
 
 
 def _call_llm(item: dict, interest_text: str) -> str | None:
-    api_key = os.getenv("LLM_API_KEY")
-    if not api_key:
-        return None
     # 默认用智谱免费模型 GLM-4.7-Flash：中文好、OpenAI 兼容、国内直连。
     # 若填了 LLM_BASE_URL / LLM_MODEL 则以其为准（可换任意 OpenAI 兼容服务）。
-    # 注意：GitHub Actions 未设置的 Secret 会传空字符串，必须用 `or` 回退默认值。
-    base_url = (os.getenv("LLM_BASE_URL") or "https://open.bigmodel.cn/api/paas/v4").rstrip("/")
-    model = os.getenv("LLM_MODEL") or "glm-4.7-flash"
+    # 统一走 _llm_request（限速 + 429 退避重试）。
     prompt = (
         "你是科研文献助手。只根据下面给出的论文标题和摘要，输出中文 JSON，"
         "键为：研究问题、现状不足、方法、模型功能、特点优势、数据规模、关键结果、局限。\n"
@@ -149,19 +187,11 @@ def _call_llm(item: dict, interest_text: str) -> str | None:
         f"标题：{item.get('title', '')}\n"
         f"摘要：{item.get('abstract', '')}\n"
     )
+    content = _llm_request(prompt, timeout=60)
+    if not content:
+        print("[reason] 模型生成失败，改用中文导读")
+        return None
     try:
-        response = requests.post(
-            f"{base_url}/chat/completions",
-            headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
-            json={
-                "model": model,
-                "messages": [{"role": "user", "content": prompt}],
-                "temperature": 0.2,
-            },
-            timeout=40,
-        )
-        response.raise_for_status()
-        content = response.json()["choices"][0]["message"]["content"]
         match = re.search(r"\{.*\}", content, re.S)
         data = json.loads(match.group(0) if match else content)
         lines = []
@@ -172,7 +202,7 @@ def _call_llm(item: dict, interest_text: str) -> str | None:
             lines.append(f"{section}：{part}")
         return "\n".join(lines) if lines else None
     except Exception as exc:  # noqa: BLE001
-        print(f"[reason] 模型生成失败，改用中文导读：{exc}")
+        print(f"[reason] 模型返回解析失败，改用中文导读：{exc}")
         return None
 
 
@@ -184,37 +214,18 @@ def build_abstract_zh(item: dict) -> str | None:
     abstract = str(item.get("abstract") or "").strip()
     if not abstract:
         return None
-    api_key = os.getenv("LLM_API_KEY")
-    if not api_key:
-        return None
-    base_url = (os.getenv("LLM_BASE_URL") or "https://open.bigmodel.cn/api/paas/v4").rstrip("/")
-    model = os.getenv("LLM_MODEL") or "glm-4.7-flash"
     prompt = (
         "把下面的英文论文摘要翻译成准确、通顺的中文。"
         "保留模型名、方法名、数据集名与指标的英文缩写及所有数值；"
         "只输出译文，不要加标题、解释或任何额外文字。\n\n"
         f"摘要：{abstract}"
     )
-    try:
-        response = requests.post(
-            f"{base_url}/chat/completions",
-            headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
-            json={
-                "model": model,
-                "messages": [{"role": "user", "content": prompt}],
-                "temperature": 0.2,
-            },
-            timeout=60,
-        )
-        response.raise_for_status()
-        text = str(response.json()["choices"][0]["message"]["content"]).strip()
-        if not text:
-            return None
-        item["abstract_zh"] = text
-        return text
-    except Exception as exc:  # noqa: BLE001
-        print(f"[translate] 摘要翻译失败，跳过：{exc}")
+    text = _llm_request(prompt, timeout=90)
+    if not text:
+        print("[translate] 摘要翻译失败，跳过")
         return None
+    item["abstract_zh"] = text
+    return text
 
 
 def _sentences(text: str) -> list[str]:
