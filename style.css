@@ -182,6 +182,21 @@ a { color: inherit; text-decoration: none; }
 .text-copy:hover { background: var(--color-primary-bg); }
 .text-copy.copied { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
 .abstract-head { color: var(--color-text-tertiary); }
+/* 摘要翻译模式选择：译文在推送时由模型预生成，前端仅负责展示切换 */
+.trans-mode-bar { display: none; gap: 0; margin-top: 8px; }
+.trans-mode {
+  flex: 1; font-size: 11px; padding: 5px 0; cursor: pointer;
+  border: 1px solid var(--color-primary-border); background: #fff;
+  color: var(--color-primary);
+}
+.trans-mode:first-child { border-radius: 6px 0 0 6px; }
+.trans-mode:last-child { border-radius: 0 6px 6px 0; border-left: none; }
+.trans-mode.active { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+.trans-en, .trans-zh { white-space: pre-line; }
+.trans-divider {
+  font-size: 11px; color: var(--color-text-tertiary); margin: 10px 0 6px;
+  border-top: 1px dashed var(--color-border); padding-top: 8px;
+}
 .reason, .abstract {
   display: none; margin-top: 8px; padding: 10px 14px;
   border-left: 3px solid var(--color-primary-border);
@@ -244,7 +259,6 @@ a { color: inherit; text-decoration: none; }
 .platform-tag.platform-europepmc { border-color: #2d7a66; color: #2d7a66; background: #eef6f2; }
 .platform-tag.platform-openalex { border-color: #5a6ea8; color: #4b5f96; background: #f0f2fa; }
 .platform-tag.platform-crossref { border-color: #b5733a; color: #a3632d; background: #fcf4ec; }
-.search-translate { margin-left: 8px; }
 .search-line { font-size: 12px; color: var(--color-text-secondary); line-height: 1.7; margin-top: 4px; }
 .search-label { color: var(--color-text-tertiary); }
 .search-more { font-size: 12px; color: var(--color-accent); background: none; border: none; cursor: pointer; padding: 0 2px; }
