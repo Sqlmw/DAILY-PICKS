@@ -176,6 +176,47 @@ def _call_llm(item: dict, interest_text: str) -> str | None:
         return None
 
 
+def build_abstract_zh(item: dict) -> str | None:
+    """推送时用模型把英文摘要翻译成中文，结果写入 item['abstract_zh']。
+
+    未配置密钥或翻译失败时返回 None，不影响日报其余流程。
+    """
+    abstract = str(item.get("abstract") or "").strip()
+    if not abstract:
+        return None
+    api_key = os.getenv("LLM_API_KEY")
+    if not api_key:
+        return None
+    base_url = (os.getenv("LLM_BASE_URL") or "https://open.bigmodel.cn/api/paas/v4").rstrip("/")
+    model = os.getenv("LLM_MODEL") or "glm-4.7-flash"
+    prompt = (
+        "把下面的英文论文摘要翻译成准确、通顺的中文。"
+        "保留模型名、方法名、数据集名与指标的英文缩写及所有数值；"
+        "只输出译文，不要加标题、解释或任何额外文字。\n\n"
+        f"摘要：{abstract}"
+    )
+    try:
+        response = requests.post(
+            f"{base_url}/chat/completions",
+            headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+            json={
+                "model": model,
+                "messages": [{"role": "user", "content": prompt}],
+                "temperature": 0.2,
+            },
+            timeout=60,
+        )
+        response.raise_for_status()
+        text = str(response.json()["choices"][0]["message"]["content"]).strip()
+        if not text:
+            return None
+        item["abstract_zh"] = text
+        return text
+    except Exception as exc:  # noqa: BLE001
+        print(f"[translate] 摘要翻译失败，跳过：{exc}")
+        return None
+
+
 def _sentences(text: str) -> list[str]:
     parts = re.split(r"(?<=[.!?])\s+(?=[A-Z])", text)
     return [_clean(p) for p in parts if len(_clean(p)) > 20]
