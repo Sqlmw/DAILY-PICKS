@@ -367,9 +367,6 @@
   history.forEach(function (d) { available[d.date] = d; });
   var calendar = document.getElementById("calGrid");
   var calTitle = document.getElementById("calTitle");
-  var popover = document.getElementById("calendarPopover");
-  var dateTrigger = document.getElementById("dateTrigger");
-  var dateLabel = document.getElementById("dateLabel");
   var today = new Date();
   var view = digest && digest.date
     ? new Date(digest.date + "T00:00:00")
@@ -412,10 +409,9 @@
           cell.addEventListener("click", function (event) {
             event.stopPropagation();
             currentDate = k;
-            dateLabel.textContent = date;
             render(date);
             renderCalendar();
-            closePopover();
+            window.scrollTo({ top: 0, behavior: "smooth" });
           });
         })(key, key);
       }
@@ -423,33 +419,13 @@
     }
   }
 
-  function openPopover() {
-    popover.classList.add("open");
-    dateTrigger.setAttribute("aria-expanded", "true");
-  }
-  function closePopover() {
-    popover.classList.remove("open");
-    dateTrigger.setAttribute("aria-expanded", "false");
-  }
-
-  dateTrigger.addEventListener("click", function (event) {
-    event.stopPropagation();
-    if (popover.classList.contains("open")) closePopover(); else openPopover();
-  });
-  document.getElementById("prevMonth").addEventListener("click", function (event) {
-    event.stopPropagation();
+  document.getElementById("prevMonth").addEventListener("click", function () {
     view = new Date(view.getFullYear(), view.getMonth() - 1, 1);
     renderCalendar();
   });
-  document.getElementById("nextMonth").addEventListener("click", function (event) {
-    event.stopPropagation();
+  document.getElementById("nextMonth").addEventListener("click", function () {
     view = new Date(view.getFullYear(), view.getMonth() + 1, 1);
     renderCalendar();
-  });
-  popover.addEventListener("click", function (event) { event.stopPropagation(); });
-  document.addEventListener("click", closePopover);
-  document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape") closePopover();
   });
 
   renderCalendar();
