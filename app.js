@@ -160,6 +160,7 @@
       var copyBtn = el("button", "text-copy", "复制");
       copyBtn.type = "button";
       copyBtn.title = "复制当前显示的摘要";
+      copyBtn.style.display = "none";
       copyBtn.addEventListener("click", function (ev) {
         ev.stopPropagation();
         copyText(abstract.textContent || "", copyBtn);
@@ -176,6 +177,7 @@
         transBtn = el("button", "text-copy", "翻译");
         transBtn.type = "button";
         transBtn.title = "显示中文译文";
+        transBtn.style.display = "none";
         abstractHead.appendChild(transBtn);
 
         // 两格选择：中文 / 中英对照（上英下中）
@@ -201,6 +203,8 @@
           }
           abstract.classList.add("visible");
           abstractLabel.textContent = "▾ 原文摘要";
+          copyBtn.style.display = "";
+          if (transBtn) transBtn.style.display = "";
           modeZhBtn.classList.toggle("active", mode === "zh");
           modeBothBtn.classList.toggle("active", mode === "both");
           modeBar.style.display = mode === "en" ? "none" : "flex";
@@ -222,6 +226,8 @@
       abstractHead.addEventListener("click", function () {
         var visible = abstract.classList.toggle("visible");
         abstractLabel.textContent = visible ? "▾ 原文摘要" : "▸ 原文摘要";
+        copyBtn.style.display = visible ? "" : "none";
+        if (transBtn) transBtn.style.display = visible ? "" : "none";
       });
       card.appendChild(abstractHead);
       if (modeBar) card.appendChild(modeBar);
