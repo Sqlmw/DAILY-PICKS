@@ -38,9 +38,11 @@
    - `SMTP_PASSWORD`：QQ 邮箱 SMTP 授权码（不是登录密码）
    - `MAIL_TO`：收件邮箱地址
    - `PAGES_URL`（可选）：博客完整地址，例如 `https://你的用户名.github.io/仓库名/`
-   - `LLM_API_KEY`（可选）：OpenAI 兼容接口密钥；不填则使用基于摘要的抽取式理由
-   - `LLM_BASE_URL`（可选）：例如 `https://api.openai.com/v1`
-   - `LLM_MODEL`（可选）：例如 `gpt-4o-mini`
+   - `LLM_API_KEY`（可选，推荐）：大模型接口密钥；不填则使用基于摘要的抽取式理由
+   - `LLM_BASE_URL`（可选）：默认 `https://open.bigmodel.cn/api/paas/v4`（智谱免费模型）；用其他服务时改成对应地址
+   - `LLM_MODEL`（可选）：默认 `glm-4.7-flash`（智谱长期免费）；可换其他 OpenAI 兼容模型
+
+每天只生成 5 条理由，用量很小。推荐用**智谱 GLM-4.7-Flash**：在 [bigmodel.cn](https://bigmodel.cn) 注册并实名认证，创建 API Key 后填入 `LLM_API_KEY`，另外两项保持默认即可，长期免费、无需付费。也可换硅基流动、火山方舟等 OpenAI 兼容服务，只需同时改 `LLM_BASE_URL` 和 `LLM_MODEL`。
 5. 在 QQ 邮箱设置 → 账户中开启 SMTP 服务并生成授权码。
 6. 到 Actions 页面手动运行一次 `daily` 工作流，确认邮件和页面都正常。之后会自动按 10 点左右运行。
 

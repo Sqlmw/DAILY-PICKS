@@ -122,8 +122,11 @@ def _call_llm(item: dict, interest_text: str) -> str | None:
     api_key = os.getenv("LLM_API_KEY")
     if not api_key:
         return None
-    base_url = os.getenv("LLM_BASE_URL", "https://api.openai.com/v1").rstrip("/")
-    model = os.getenv("LLM_MODEL", "gpt-4o-mini")
+    # 默认用智谱免费模型 GLM-4.7-Flash：中文好、OpenAI 兼容、国内直连。
+    # 若填了 LLM_BASE_URL / LLM_MODEL 则以其为准（可换任意 OpenAI 兼容服务）。
+    # 注意：GitHub Actions 未设置的 Secret 会传空字符串，必须用 `or` 回退默认值。
+    base_url = (os.getenv("LLM_BASE_URL") or "https://open.bigmodel.cn/api/paas/v4").rstrip("/")
+    model = os.getenv("LLM_MODEL") or "glm-4.7-flash"
     prompt = (
         "你是科研文献助手。只根据下面给出的论文标题和摘要，输出中文 JSON，"
         "键为：研究问题、现状不足、方法、模型功能、特点优势、数据规模、关键结果、局限。\n"
