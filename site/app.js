@@ -165,6 +165,11 @@
         copyText(item.abstract || "", copyBtn);
       });
       abstractHead.appendChild(copyBtn);
+      var transBtn = window.createTranslateButton({
+        getText: function () { return item.abstract || ""; },
+        setText: function (text) { abstract.textContent = text; }
+      });
+      abstractHead.appendChild(transBtn);
       abstractHead.addEventListener("click", function () {
         var visible = abstract.classList.toggle("visible");
         abstractLabel.textContent = visible ? "▾ 原文摘要" : "▸ 原文摘要";

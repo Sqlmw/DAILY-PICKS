@@ -299,7 +299,12 @@
     title.target = "_blank";
     title.rel = "noopener noreferrer";
     titleLine.appendChild(title);
-    item.platforms.forEach(function (p) { titleLine.appendChild(el("span", "search-tag", p)); });
+    item.platforms.forEach(function (p) {
+      var tag = el("span", "search-tag platform-tag", p);
+      tag.classList.add("platform-" + p.toLowerCase().replace(/[^a-z]/g, ""));
+      tag.title = "来源数据库：" + p;
+      titleLine.appendChild(tag);
+    });
     if (item.oa) titleLine.appendChild(el("span", "search-tag oa", "开放获取"));
     body.appendChild(titleLine);
 
@@ -337,12 +342,28 @@
     if (src.length) body.appendChild(el("div", "search-line", "出处：" + src.join(" ")));
 
     if (item.abstract) {
-      var abs = item.abstract.length > 320 ? item.abstract.slice(0, 320) + "……" : item.abstract;
+      if (!item._transState) item._transState = { translated: false, text: "", translatedText: "" };
       var absLine = el("div", "search-line search-abstract");
       absLine.appendChild(el("span", "search-label", "摘要："));
       var absText = el("span");
-      absText.innerHTML = highlight(abs, query);
+      function setAbsText(text, translated) {
+        if (translated) {
+          absText.textContent = text;
+        } else {
+          var shown = text.length > 320 ? text.slice(0, 320) + "……" : text;
+          absText.innerHTML = highlight(shown, query);
+        }
+      }
+      setAbsText(item._transState.translated && item._transState.translatedText
+        ? item._transState.translatedText : item.abstract, item._transState.translated);
       absLine.appendChild(absText);
+      absLine.appendChild(window.createTranslateButton({
+        state: item._transState,
+        getText: function () { return item.abstract; },
+        setText: setAbsText,
+        className: "text-copy search-translate",
+        onError: function () { setStatus("翻译失败，可能达到免费额度，请稍后再试", true); }
+      }));
       body.appendChild(absLine);
     }
 
