@@ -36,7 +36,7 @@
     <div class="hero-meta" id="heroMeta">每天 10 点左右更新 · 5 篇推荐</div>
     <div class="date-picker" id="archive">
       <button class="date-trigger" id="dateTrigger" aria-expanded="false">
-        <span id="dateLabel">2026-12-08</span><span class="date-caret">⌄</span>
+        <span id="dateLabel">2026-12-08</span><span class="date-caret"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </button>
       <div class="calendar-popover" id="calendarPopover">
         <div class="calendar-head">
@@ -48,6 +48,11 @@
         <div class="cal-grid" id="calGrid"></div>
       </div>
     </div>
+    <form class="search-form" action="search.html" method="get" role="search">
+      <input class="search-input" type="search" name="q" placeholder="输入 DOI 或文章名称检索文献" aria-label="检索文献" required>
+      <button class="search-submit" type="submit">检索</button>
+    </form>
+    <div class="search-hint">支持 DOI / 标题 / 关键词 · 检索 PubMed、arXiv、bioRxiv、Europe PMC、OpenAlex</div>
   </div>
 </section>
 

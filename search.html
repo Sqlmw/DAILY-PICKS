@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!-- 兔子插画由用户提供，用于本项目的个人文献看板。 -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文献检索 · 虚拟细胞文献</title>
+<link rel="icon" type="image/jpeg" href="rabbit.jpg">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2d7a66">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <img class="logo" src="rabbit.jpg" alt="兔子插画">
+    <div class="brand">虚拟细胞文献</div>
+    <div class="slogan">让每一篇前沿文献，都被好好读一遍</div>
+    <nav class="nav">
+      <a href="index.html">今日</a><span class="sep">｜</span>
+      <a href="index.html#competitions">赛事</a><span class="sep">｜</span>
+      <a href="index.html#favorites">收藏</a><span class="sep">｜</span>
+      <a id="interestBtn" class="nav-button" href="#">修改兴趣</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">LITERATURE SEARCH</div>
+    <h1>文献检索</h1>
+    <div class="hero-meta">按 DOI 或文章名称，跨 PubMed / arXiv / bioRxiv / Europe PMC / OpenAlex 检索</div>
+    <form class="search-form" id="searchForm" role="search">
+      <input class="search-input" type="search" name="q" id="searchInput" placeholder="输入 DOI 或文章名称" aria-label="检索文献">
+      <button class="search-submit" type="submit">检索</button>
+    </form>
+    <div class="search-hint">输入完整 DOI（如 10.1021/acs.jmedchem.6c00902）可精确定位；其余按标题与关键词检索</div>
+  </div>
+</section>
+
+<main class="main search-main" id="searchMain">
+  <div id="searchStatus" class="search-status"></div>
+  <div id="searchResults"></div>
+</main>
+
+<footer class="site-footer">
+  <div>虚拟细胞文献 · 文献检索</div>
+  <div>数据来源 PubMed / Europe PMC / OpenAlex / Crossref · 检索结果仅供阅读参考</div>
+</footer>
+
+<script>
+window.__ISSUE_URL__ = "https://github.com/Sqlmw/DAILY-PICKS/issues/new?labels=interest&title=%5B%E5%85%B4%E8%B6%A3%5D%20%E4%BF%AE%E6%94%B9%E5%85%B4%E8%B6%A3&body=%E8%AF%B7%E7%94%A8%E4%B8%80%E4%B8%A4%E5%8F%A5%E8%AF%9D%E5%86%99%E4%B8%8B%E4%BD%A0%E5%BD%93%E5%89%8D%E6%83%B3%E7%9C%8B%E7%9A%84%E7%A0%94%E7%A9%B6%E6%96%B9%E5%90%91%E3%80%82";
+</script>
+<script src="search.js"></script>
+</body>
+</html>

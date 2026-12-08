@@ -48,8 +48,17 @@ def render_site(digest: dict, config: dict, repo: str = "") -> None:
         html_output = html_output.replace(key, value)
 
     (ROOT / "index.html").write_text(html_output, encoding="utf-8")
+
+    # 检索页：用同一份站点标题 / Issue 链接生成
+    search_template = (SITE_SOURCE / "search-template.html").read_text(encoding="utf-8")
+    search_output = search_template
+    for key in ("{{SITE_TITLE}}", "{{ISSUE_URL_JSON}}"):
+        search_output = search_output.replace(key, replacements[key])
+    (ROOT / "search.html").write_text(search_output, encoding="utf-8")
+
     shutil.copyfile(SITE_SOURCE / "style.css", ROOT / "style.css")
     shutil.copyfile(SITE_SOURCE / "app.js", ROOT / "app.js")
+    shutil.copyfile(SITE_SOURCE / "search.js", ROOT / "search.js")
     rabbit = SITE_SOURCE / "rabbit.jpg"
     if rabbit.exists():
         shutil.copyfile(rabbit, ROOT / "rabbit.jpg")
@@ -60,7 +69,7 @@ def render_site(digest: dict, config: dict, repo: str = "") -> None:
     (ROOT / "data.json").write_text(
         json.dumps(history, ensure_ascii=False, indent=2), encoding="utf-8"
     )
-    print(f"[render] 已生成 index.html / style.css / app.js / data.json（{len(history)} 天）")
+    print(f"[render] 已生成 index.html / search.html / style.css / app.js / search.js / data.json（{len(history)} 天）")
 
 
 def save_digest(digest: dict) -> None:
