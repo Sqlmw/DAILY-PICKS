@@ -342,28 +342,12 @@
     if (src.length) body.appendChild(el("div", "search-line", "出处：" + src.join(" ")));
 
     if (item.abstract) {
-      if (!item._transState) item._transState = { translated: false, text: "", translatedText: "" };
+      var abs = item.abstract.length > 320 ? item.abstract.slice(0, 320) + "……" : item.abstract;
       var absLine = el("div", "search-line search-abstract");
       absLine.appendChild(el("span", "search-label", "摘要："));
       var absText = el("span");
-      function setAbsText(text, translated) {
-        if (translated) {
-          absText.textContent = text;
-        } else {
-          var shown = text.length > 320 ? text.slice(0, 320) + "……" : text;
-          absText.innerHTML = highlight(shown, query);
-        }
-      }
-      setAbsText(item._transState.translated && item._transState.translatedText
-        ? item._transState.translatedText : item.abstract, item._transState.translated);
+      absText.innerHTML = highlight(abs, query);
       absLine.appendChild(absText);
-      absLine.appendChild(window.createTranslateButton({
-        state: item._transState,
-        getText: function () { return item.abstract; },
-        setText: setAbsText,
-        className: "text-copy search-translate",
-        onError: function () { setStatus("翻译失败，可能达到免费额度，请稍后再试", true); }
-      }));
       body.appendChild(absLine);
     }
 
