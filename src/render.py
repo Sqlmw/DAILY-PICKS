@@ -59,7 +59,6 @@ def render_site(digest: dict, config: dict, repo: str = "") -> None:
     shutil.copyfile(SITE_SOURCE / "style.css", ROOT / "style.css")
     shutil.copyfile(SITE_SOURCE / "app.js", ROOT / "app.js")
     shutil.copyfile(SITE_SOURCE / "search.js", ROOT / "search.js")
-    shutil.copyfile(SITE_SOURCE / "translate.js", ROOT / "translate.js")
     rabbit = SITE_SOURCE / "rabbit.jpg"
     if rabbit.exists():
         shutil.copyfile(rabbit, ROOT / "rabbit.jpg")
@@ -70,7 +69,7 @@ def render_site(digest: dict, config: dict, repo: str = "") -> None:
     (ROOT / "data.json").write_text(
         json.dumps(history, ensure_ascii=False, indent=2), encoding="utf-8"
     )
-    print(f"[render] 已生成 index.html / search.html / style.css / app.js / search.js / translate.js / data.json（{len(history)} 天）")
+    print(f"[render] 已生成 index.html / search.html / style.css / app.js / search.js / data.json（{len(history)} 天）")
 
 
 def save_digest(digest: dict) -> None:
