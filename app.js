@@ -140,34 +140,34 @@
     card.appendChild(el("h2", "", item.title || ""));
     card.appendChild(el("div", "one-line", item.one_line || ""));
 
-    // 推荐理由：默认展开，可点击收起；右侧按钮整块复制
+    // 推荐理由：默认展开，可点击收起
     var reason = el("div", "reason", item.reason || "");
     reason.classList.add("visible");
-    var reasonHead = el("div", "toggle-head");
-    var reasonLabel = el("span", "toggle-label", "▾ 推荐理由");
-    reasonHead.appendChild(reasonLabel);
-    var copyBtn = el("button", "reason-copy", "复制整块");
-    copyBtn.type = "button";
-    copyBtn.title = "复制整段推荐理由";
-    copyBtn.addEventListener("click", function (ev) {
-      ev.stopPropagation();
-      copyText(item.reason || "", copyBtn);
-    });
-    reasonHead.appendChild(copyBtn);
+    var reasonHead = el("div", "toggle-head", "▾ 推荐理由");
     reasonHead.addEventListener("click", function () {
       var visible = reason.classList.toggle("visible");
-      reasonLabel.textContent = visible ? "▾ 推荐理由" : "▸ 推荐理由";
+      reasonHead.textContent = visible ? "▾ 推荐理由" : "▸ 推荐理由";
     });
     card.appendChild(reasonHead);
     card.appendChild(reason);
 
-    // 原文摘要：默认折叠，点击展开
+    // 原文摘要：默认折叠，点击展开；右侧「复制」按钮复制摘要全文
     if (item.abstract) {
       var abstract = el("div", "abstract", item.abstract);
-      var abstractHead = el("div", "toggle-head abstract-head", "▸ 原文摘要");
+      var abstractHead = el("div", "toggle-head abstract-head");
+      var abstractLabel = el("span", "toggle-label", "▸ 原文摘要");
+      abstractHead.appendChild(abstractLabel);
+      var copyBtn = el("button", "text-copy", "复制");
+      copyBtn.type = "button";
+      copyBtn.title = "复制原文摘要";
+      copyBtn.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        copyText(item.abstract || "", copyBtn);
+      });
+      abstractHead.appendChild(copyBtn);
       abstractHead.addEventListener("click", function () {
         var visible = abstract.classList.toggle("visible");
-        abstractHead.textContent = visible ? "▾ 原文摘要" : "▸ 原文摘要";
+        abstractLabel.textContent = visible ? "▾ 原文摘要" : "▸ 原文摘要";
       });
       card.appendChild(abstractHead);
       card.appendChild(abstract);
