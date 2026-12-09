@@ -433,52 +433,6 @@
     });
   }
 
-  // 手气不错：跨全部历史文献随机抽一篇
-  var luckyBtn = document.getElementById("luckyBtn");
-  var luckyResult = document.getElementById("luckyResult");
-  if (luckyBtn && luckyResult) {
-    luckyBtn.addEventListener("click", function () {
-      var pool = [];
-      history.forEach(function (day) {
-        (day.items || []).forEach(function (item) {
-          pool.push({ item: item, date: day.date });
-        });
-      });
-      if (!pool.length) return;
-      var pick = pool[Math.floor(Math.random() * pool.length)];
-      var maxScore = 0;
-      history.forEach(function (day) {
-        (day.items || []).forEach(function (it) {
-          var s = Number(it.score);
-          if (isFinite(s) && s > maxScore) maxScore = s;
-        });
-      });
-      luckyResult.innerHTML = "";
-      var head = el("div", "lucky-head");
-      head.appendChild(el("span", "", "手气不错 · 从 " + pool.length + " 篇历史推荐里抽到一篇"));
-      var again = el("button", "lucky-again", "再抽一次");
-      again.type = "button";
-      head.appendChild(again);
-      var close = el("button", "lucky-close", "✕");
-      close.type = "button";
-      close.title = "关闭";
-      head.appendChild(close);
-      luckyResult.appendChild(head);
-      var wrap = el("div", "lucky-card");
-      wrap.appendChild(el("div", "lucky-date", "推荐于 " + pick.date));
-      wrap.appendChild(renderCard(pick.item, maxScore));
-      luckyResult.appendChild(wrap);
-      luckyResult.hidden = false;
-      var draw = function () { luckyBtn.click(); };
-      again.addEventListener("click", draw);
-      close.addEventListener("click", function () {
-        luckyResult.hidden = true;
-        luckyResult.innerHTML = "";
-      });
-      luckyResult.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    });
-  }
-
   // 收藏列表
   var favoritesBtn = document.getElementById("favoritesBtn");
   var favoritesSection = document.getElementById("favorites");
