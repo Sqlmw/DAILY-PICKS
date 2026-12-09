@@ -491,9 +491,45 @@
       favGroupsBox.innerHTML = "";
       groups.forEach(function (g) {
         var count = Object.keys(favs).filter(function (k) { return (favs[k].group || DEFAULT_GROUP) === g; }).length;
-        var chip = el("button", "fav-group-chip" + (g === activeGroup ? " active" : ""), g + " (" + count + ")");
-        chip.type = "button";
-        chip.addEventListener("click", function () { activeGroup = g; renderFavorites(); });
+        var chip = el("div", "fav-group-chip" + (g === activeGroup ? " active" : ""));
+        chip.setAttribute("role", "button");
+        chip.tabIndex = 0;
+        chip.appendChild(el("span", "fav-group-name", g + " (" + count + ")"));
+
+        if (g === activeGroup) {
+          var tools = el("span", "fav-group-tools");
+          var rename = el("button", "fav-group-icon rename", "✎");
+          rename.type = "button";
+          rename.title = g === DEFAULT_GROUP ? "默认分组不能重命名" : "重命名分组";
+          rename.disabled = g === DEFAULT_GROUP;
+          rename.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            if (g === DEFAULT_GROUP) { alert("默认分组不能重命名"); return; }
+            openGroupEditor("rename");
+          });
+          var del = el("button", "fav-group-icon delete", "×");
+          del.type = "button";
+          del.title = g === DEFAULT_GROUP ? "默认分组不能删除" : "删除分组";
+          del.disabled = g === DEFAULT_GROUP;
+          del.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            if (g === DEFAULT_GROUP) { alert("默认分组不能删除"); return; }
+            deleteGroup(g);
+          });
+          tools.appendChild(rename);
+          tools.appendChild(del);
+          chip.appendChild(tools);
+        }
+
+        var select = function () {
+          if (activeGroup === g) return;
+          activeGroup = g;
+          renderFavorites();
+        };
+        chip.addEventListener("click", select);
+        chip.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); select(); }
+        });
         favGroupsBox.appendChild(chip);
       });
     }
@@ -558,6 +594,26 @@
     });
   }
 
+  function deleteGroup(name) {
+    if (name === DEFAULT_GROUP) { alert("默认分组不能删除"); return; }
+    var favs = loadFavorites();
+    var affected = Object.keys(favs).filter(function (k) {
+      return (favs[k].group || DEFAULT_GROUP) === name;
+    });
+    var message = affected.length
+      ? "分组「" + name + "」里有 " + affected.length + " 篇收藏。删除后这些收藏会移回默认分组，确定吗？"
+      : "确定删除分组「" + name + "」吗？";
+    if (!window.confirm(message)) return;
+    var groups = loadGroups().filter(function (g) { return g !== name; });
+    if (!groups.length) groups = [DEFAULT_GROUP];
+    affected.forEach(function (k) { favs[k].group = DEFAULT_GROUP; });
+    saveFavorites(favs);
+    saveGroups(groups);
+    activeGroup = DEFAULT_GROUP;
+    renderFavorites();
+    render(document.getElementById("heroDate").textContent);
+  }
+
   function openGroupEditor(mode) {
     groupEditMode = mode;
     if (!favGroupEditor || !favGroupInput) return;
@@ -619,6 +675,30 @@
       if (ev.key === "Escape") closeGroupEditor();
     });
   }
+  function showToday() {
+    if (favoritesSection) favoritesSection.hidden = true;
+    if (cardsSection) cardsSection.hidden = false;
+    if (heroSection) heroSection.hidden = false;
+    var comp = document.getElementById("competitions");
+    if (comp) comp.hidden = false;
+    window.scrollTo(0, 0);
+  }
+  var todayLinks = document.querySelectorAll('a[href="#top"]');
+  for (var i = 0; i < todayLinks.length; i++) {
+    todayLinks[i].addEventListener("click", function (ev) {
+      ev.preventDefault();
+      showToday();
+    });
+  }
+  var compLinks = document.querySelectorAll('a[href="#competitions"]');
+  for (var j = 0; j < compLinks.length; j++) {
+    compLinks[j].addEventListener("click", function (ev) {
+      ev.preventDefault();
+      showToday();
+      var comp = document.getElementById("competitions");
+      if (comp) comp.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
   if (favoritesBtn) {
     favoritesBtn.addEventListener("click", function (ev) {
       ev.preventDefault();
@@ -632,14 +712,7 @@
     });
   }
   if (favoritesClose) {
-    favoritesClose.addEventListener("click", function () {
-      if (favoritesSection) favoritesSection.hidden = true;
-      if (cardsSection) cardsSection.hidden = false;
-      if (heroSection) heroSection.hidden = false;
-      var comp = document.getElementById("competitions");
-      if (comp) comp.hidden = false;
-      window.scrollTo(0, 0);
-    });
+    favoritesClose.addEventListener("click", showToday);
   }
 
   // 日历：有日报的日期显示圆点并可点击，其余留空
