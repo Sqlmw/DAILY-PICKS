@@ -308,6 +308,7 @@
   function renderItem(item, query) {
     var article = el("article", "search-item");
 
+    var favBox = el("div", "search-fav-box");
     var check = document.createElement("input");
     check.type = "checkbox";
     check.className = "search-check";
@@ -315,7 +316,9 @@
     check.addEventListener("change", function () {
       if (check.checked) saveFavorite(item); else removeFavorite(item);
     });
-    article.appendChild(check);
+    favBox.appendChild(check);
+    favBox.appendChild(el("span", "search-fav-label", "收藏"));
+    article.appendChild(favBox);
 
     // 封面占位：期刊缩写 + 年份 + 卷号，做成期刊封面样式
     var cover = el("div", "search-cover");
@@ -410,9 +413,11 @@
   }
   function saveFavorite(item) {
     var favs = loadFavorites();
+    var old = favs[item.uid] || {};
     favs[item.uid] = {
-      title: item.title, url: (item.links[0] && item.links[0].url) || "",
-      reason: "", date: "", saved_at: new Date().toISOString()
+      title: item.title, url: (item.links[0] && item.links[0].url) || old.url || "",
+      reason: old.reason || "", group: old.group || "默认分组",
+      date: old.date || "", saved_at: old.saved_at || new Date().toISOString()
     };
     localStorage.setItem(FAV_KEY, JSON.stringify(favs));
   }

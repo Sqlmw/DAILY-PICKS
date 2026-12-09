@@ -6,13 +6,31 @@
 
   var bucketLabel = { focus: "当前关注", adjacent: "邻近探索", serendipity: "发散推荐" };
 
-  // 收藏：仅保存在本机浏览器，不上传，支持导出备份
+  // 收藏：仅保存在本机浏览器，不上传，按分组管理
   var FAV_KEY = "virtual-cell-favorites";
+  var GROUP_KEY = "virtual-cell-groups";
+  var DEFAULT_GROUP = "默认分组";
   function loadFavorites() {
-    try { return JSON.parse(localStorage.getItem(FAV_KEY) || "{}") || {}; }
-    catch (e) { return {}; }
+    var favs;
+    try { favs = JSON.parse(localStorage.getItem(FAV_KEY) || "{}") || {}; }
+    catch (e) { favs = {}; }
+    var dirty = false;
+    Object.keys(favs).forEach(function (k) {
+      if (!favs[k].group) { favs[k].group = DEFAULT_GROUP; dirty = true; }
+    });
+    if (dirty) saveFavorites(favs);
+    return favs;
   }
   function saveFavorites(favs) { localStorage.setItem(FAV_KEY, JSON.stringify(favs)); }
+  function loadGroups() {
+    var groups;
+    try { groups = JSON.parse(localStorage.getItem(GROUP_KEY) || "[]"); }
+    catch (e) { groups = []; }
+    if (!Array.isArray(groups) || !groups.length) groups = [DEFAULT_GROUP];
+    if (groups.indexOf(DEFAULT_GROUP) < 0) groups.unshift(DEFAULT_GROUP);
+    return groups;
+  }
+  function saveGroups(groups) { localStorage.setItem(GROUP_KEY, JSON.stringify(groups)); }
   function favoriteId(item) { return item.uid || item.doi || item.url || item.title; }
 
   // 已读标记：仅保存在本机浏览器
@@ -116,6 +134,20 @@
     var pop = el("div", "fav-popover");
     pop.appendChild(el("div", "fav-popover-title", "收藏这篇文献"));
 
+    var groupRow = el("div", "fav-group-pick");
+    groupRow.appendChild(el("span", "fav-group-pick-label", "分组："));
+    var groupSel = document.createElement("select");
+    groupSel.className = "fav-move";
+    loadGroups().forEach(function (g) {
+      var opt = document.createElement("option");
+      opt.value = g;
+      opt.textContent = g;
+      groupSel.appendChild(opt);
+    });
+    groupSel.value = existing.group || DEFAULT_GROUP;
+    groupRow.appendChild(groupSel);
+    pop.appendChild(groupRow);
+
     var box = el("div", "fav-input-wrap");
     var input = document.createElement("textarea");
     input.className = "fav-input";
@@ -150,6 +182,7 @@
         title: item.title || "",
         url: item.url || "",
         reason: input.value.trim(),
+        group: groupSel.value || DEFAULT_GROUP,
         date: (history.filter(function (d) { return (d.items || []).some(function (x) { return favoriteId(x) === id; }); })[0] || {}).date || "",
         saved_at: new Date().toISOString(),
       };
@@ -438,21 +471,52 @@
   var favoritesSection = document.getElementById("favorites");
   var favoritesList = document.getElementById("favoritesList");
   var favoritesClose = document.getElementById("favoritesClose");
+  var favGroupsBox = document.getElementById("favGroups");
+  var favSearch = document.getElementById("favSearch");
+  var favGroupEditor = document.getElementById("favGroupEditor");
+  var favGroupInput = document.getElementById("favGroupInput");
   var cardsSection = document.getElementById("cards");
   var heroSection = document.getElementById("top");
+  var activeGroup = DEFAULT_GROUP;
+  var groupEditMode = "";
 
   function renderFavorites() {
     if (!favoritesList) return;
-    favoritesList.innerHTML = "";
     var favs = loadFavorites();
-    var keys = Object.keys(favs).reverse();
+    var groups = loadGroups();
+    if (groups.indexOf(activeGroup) < 0) activeGroup = groups[0];
+    favoritesList.innerHTML = "";
+
+    if (favGroupsBox) {
+      favGroupsBox.innerHTML = "";
+      groups.forEach(function (g) {
+        var count = Object.keys(favs).filter(function (k) { return (favs[k].group || DEFAULT_GROUP) === g; }).length;
+        var chip = el("button", "fav-group-chip" + (g === activeGroup ? " active" : ""), g + " (" + count + ")");
+        chip.type = "button";
+        chip.addEventListener("click", function () { activeGroup = g; renderFavorites(); });
+        favGroupsBox.appendChild(chip);
+      });
+    }
+
+    var query = (favSearch && favSearch.value || "").trim().toLowerCase();
+    var keys = Object.keys(favs).reverse().filter(function (k) {
+      if ((favs[k].group || DEFAULT_GROUP) !== activeGroup) return false;
+      if (!query) return true;
+      var entry = favs[k];
+      return [entry.title, entry.reason, entry.date, entry.url].some(function (v) {
+        return String(v || "").toLowerCase().indexOf(query) >= 0;
+      });
+    });
     if (!keys.length) {
-      favoritesList.appendChild(el("div", "empty", "还没有收藏。点击文献卡片右上角的 ☆ 收藏。"));
+      favoritesList.appendChild(el("div", "empty", query
+        ? "这个分组里没有匹配的收藏。"
+        : "这个分组还没有收藏。点击文献卡片右上角的 ☆ 收藏，或用检索页的勾选框收藏。"));
       return;
     }
     keys.forEach(function (key) {
       var entry = favs[key];
       var card = el("article", "favorite-item");
+      card.appendChild(el("div", "fav-group-tag", entry.group || DEFAULT_GROUP));
       card.appendChild(el("div", "fav-date", entry.date || ""));
       card.appendChild(el("h3", "", entry.title || ""));
       if (entry.reason) card.appendChild(el("div", "fav-reason", "收藏理由：" + entry.reason));
@@ -463,6 +527,23 @@
         link.rel = "noopener noreferrer";
         card.appendChild(link);
       }
+      var moveRow = el("div", "fav-move-row");
+      moveRow.appendChild(el("span", "fav-date", "移动到："));
+      var move = document.createElement("select");
+      move.className = "fav-move";
+      groups.forEach(function (g) {
+        var opt = document.createElement("option");
+        opt.value = g; opt.textContent = g;
+        move.appendChild(opt);
+      });
+      move.value = entry.group || DEFAULT_GROUP;
+      move.addEventListener("change", function () {
+        var current = loadFavorites();
+        if (current[key]) { current[key].group = move.value; saveFavorites(current); }
+        renderFavorites();
+      });
+      moveRow.appendChild(move);
+      card.appendChild(moveRow);
       var remove = el("button", "fav-remove", "取消收藏");
       remove.type = "button";
       remove.addEventListener("click", function () {
@@ -474,6 +555,68 @@
       });
       card.appendChild(remove);
       favoritesList.appendChild(card);
+    });
+  }
+
+  function openGroupEditor(mode) {
+    groupEditMode = mode;
+    if (!favGroupEditor || !favGroupInput) return;
+    favGroupEditor.hidden = false;
+    favGroupInput.value = mode === "rename" ? activeGroup : "";
+    favGroupInput.placeholder = mode === "rename" ? "输入新名称" : "输入分组名称";
+    favGroupInput.focus();
+  }
+  function closeGroupEditor() {
+    groupEditMode = "";
+    if (favGroupEditor) favGroupEditor.hidden = true;
+  }
+  function commitGroup() {
+    if (!favGroupInput) return;
+    var name = favGroupInput.value.trim();
+    if (!name) { favGroupInput.focus(); return; }
+    var groups = loadGroups();
+    if (groupEditMode === "add") {
+      if (groups.indexOf(name) < 0) { groups.push(name); saveGroups(groups); }
+      activeGroup = name;
+    } else if (groupEditMode === "rename") {
+      if (name === activeGroup) { closeGroupEditor(); return; }
+      if (groups.indexOf(name) >= 0) {
+        favGroupInput.value = "";
+        favGroupInput.placeholder = "名称已存在，换一个";
+        return;
+      }
+      groups[groups.indexOf(activeGroup)] = name;
+      saveGroups(groups);
+      var favs = loadFavorites();
+      Object.keys(favs).forEach(function (k) {
+        if ((favs[k].group || DEFAULT_GROUP) === activeGroup) favs[k].group = name;
+      });
+      saveFavorites(favs);
+      activeGroup = name;
+    }
+    closeGroupEditor();
+    renderFavorites();
+  }
+  if (favSearch) favSearch.addEventListener("input", renderFavorites);
+  if (document.getElementById("favGroupAdd")) {
+    document.getElementById("favGroupAdd").addEventListener("click", function () { openGroupEditor("add"); });
+  }
+  if (document.getElementById("favGroupRename")) {
+    document.getElementById("favGroupRename").addEventListener("click", function () {
+      if (activeGroup === DEFAULT_GROUP) { alert("默认分组不能重命名"); return; }
+      openGroupEditor("rename");
+    });
+  }
+  if (document.getElementById("favGroupOk")) {
+    document.getElementById("favGroupOk").addEventListener("click", commitGroup);
+  }
+  if (document.getElementById("favGroupCancel")) {
+    document.getElementById("favGroupCancel").addEventListener("click", closeGroupEditor);
+  }
+  if (favGroupInput) {
+    favGroupInput.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter") { ev.preventDefault(); commitGroup(); }
+      if (ev.key === "Escape") closeGroupEditor();
     });
   }
   if (favoritesBtn) {

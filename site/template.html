@@ -69,6 +69,17 @@
   <div class="section-inner">
     <div class="section-eyebrow">MY FAVORITES</div>
     <h2>我的收藏</h2>
+    <div class="fav-toolbar">
+      <div class="fav-groups" id="favGroups"></div>
+      <input class="fav-search" id="favSearch" type="search" placeholder="搜索收藏：标题 / 理由 / DOI" aria-label="搜索收藏">
+      <button class="fav-tool-btn" id="favGroupAdd" type="button">＋ 新建分组</button>
+      <button class="fav-tool-btn" id="favGroupRename" type="button">重命名</button>
+    </div>
+    <div class="fav-group-editor" id="favGroupEditor" hidden>
+      <input class="fav-group-input" id="favGroupInput" type="text" maxlength="24" aria-label="分组名称">
+      <button class="fav-tool-btn" id="favGroupOk" type="button">确定</button>
+      <button class="fav-tool-btn" id="favGroupCancel" type="button">取消</button>
+    </div>
     <div class="favorites-list" id="favoritesList"></div>
     <button class="favorites-close" id="favoritesClose">返回今日推荐</button>
   </div>

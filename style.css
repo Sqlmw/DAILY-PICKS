@@ -90,14 +90,17 @@ a { color: inherit; text-decoration: none; }
 .cal-cell.selected { background: var(--color-primary); color: #fff; }
 .cal-cell.selected .cal-dot { background: #fff; }
 .cal-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--color-accent); flex: none; }
-.search-form { display: flex; gap: 11px; margin: 16px 24px 0; }
-.search-input {
-  flex: 1; min-width: 0; padding: 13px 20px; font-size: 17px; font-family: inherit;
-  border: 1px solid var(--color-primary-border); border-radius: 999px; background: #fff; color: var(--color-text);
+.search-form {
+  display: flex; align-items: center; gap: 0; margin: 16px 24px 0; padding: 4px;
+  border: 1px solid var(--color-primary-border); border-radius: 999px; background: #fff;
 }
-.search-input:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px var(--color-primary-bg); }
+.search-input {
+  flex: 1; min-width: 0; padding: 9px 18px; font-size: 17px; font-family: inherit;
+  border: none; background: transparent; color: var(--color-text); border-radius: 999px;
+}
+.search-input:focus { outline: none; box-shadow: none; }
 .search-submit {
-  padding: 13px 29px; font-size: 17px; font-family: inherit; border: none; border-radius: 999px;
+  padding: 10px 28px; font-size: 17px; font-family: inherit; border: none; border-radius: 999px;
   background: var(--color-primary); color: #fff; cursor: pointer; white-space: nowrap;
 }
 .search-submit:hover { background: var(--color-primary-hover); }
@@ -273,7 +276,9 @@ a { color: inherit; text-decoration: none; }
   padding: 16px 18px; margin-bottom: 12px;
   box-shadow: 0 2px 8px rgba(28, 66, 104, .05);
 }
-.search-check { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--color-primary); cursor: pointer; flex: none; }
+.search-fav-box { display: flex; flex-direction: column; align-items: center; gap: 2px; flex: none; }
+.search-check { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--color-primary); cursor: pointer; }
+.search-fav-label { font-size: 10px; color: var(--color-text-tertiary); }
 .search-cover {
   width: 64px; min-width: 64px; height: 88px; border-radius: 3px; flex: none;
   background: linear-gradient(160deg, #2f6f5e 0%, #3b6a8f 100%);
@@ -323,6 +328,37 @@ a { color: inherit; text-decoration: none; }
   font-family: Georgia, "Songti SC", serif; font-size: 22px; font-weight: 500;
   color: var(--color-blue); margin: 6px 0 18px;
 }
+.fav-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 14px; }
+.fav-groups { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 260px; }
+.fav-group-chip {
+  font-size: 12px; padding: 5px 13px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--color-border); background: #fff; color: var(--color-text-secondary);
+}
+.fav-group-chip:hover { border-color: var(--color-primary-border); color: var(--color-primary); }
+.fav-group-chip.active { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+.fav-search {
+  flex: 1 1 220px; min-width: 160px; padding: 8px 14px; font-size: 12px; font-family: inherit;
+  border: 1px solid var(--color-border); border-radius: 999px; background: #fff; color: var(--color-text);
+}
+.fav-search:focus { outline: none; border-color: var(--color-primary); }
+.fav-tool-btn {
+  font-size: 12px; padding: 6px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+  border: 1px solid var(--color-primary-border); background: var(--color-primary-bg); color: var(--color-primary);
+}
+.fav-tool-btn:hover { background: var(--color-primary); color: #fff; border-color: var(--color-primary); }
+.fav-group-editor { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 14px; }
+.fav-group-editor[hidden] { display: none; }
+.fav-group-input {
+  padding: 7px 12px; font-size: 13px; font-family: inherit; border: 1px solid var(--color-border);
+  border-radius: 8px; background: #fff; color: var(--color-text);
+}
+.fav-group-input:focus { outline: none; border-color: var(--color-primary); }
+.fav-group-tag { display: inline-block; font-size: 11px; padding: 2px 9px; border-radius: 999px; background: var(--color-primary-bg); color: var(--color-primary); margin-bottom: 6px; }
+.fav-group-pick { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.fav-group-pick-label { font-size: 12px; color: var(--color-text-secondary); }
+.fav-move-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+.fav-move { font-size: 11px; padding: 3px 8px; border: 1px solid var(--color-border); border-radius: 6px; background: #fff; color: var(--color-text-secondary); cursor: pointer; }
+html[data-theme="dark"] .fav-move { background: var(--color-card); color: var(--color-text); }
 .favorites-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
 .favorite-item {
   display: flex; flex-direction: column; background: var(--color-bg);
@@ -383,9 +419,9 @@ a { color: inherit; text-decoration: none; }
   .hero-top { flex-wrap: wrap; gap: 16px; padding-right: 0; }
   .hero-copy { flex: 1 1 100%; }
   .calendar-panel { flex: 1 1 100%; width: 100%; box-sizing: border-box; }
-  .search-form { flex-wrap: wrap; }
-  .search-input { flex: 1 1 100%; font-size: 15px; padding: 11px 16px; }
-  .search-submit { flex: 1 1 0; font-size: 14px; padding: 11px 12px; }
+  .search-form { gap: 0; }
+  .search-input { font-size: 15px; padding: 9px 12px; }
+  .search-submit { font-size: 14px; padding: 10px 16px; }
 }
 
 /* ===== 深色模式 ===== */
@@ -416,7 +452,7 @@ html[data-theme="dark"] .hero {
 html[data-theme="dark"] .calendar-panel,
 html[data-theme="dark"] .fav-popover,
 html[data-theme="dark"] .fav-star,
-html[data-theme="dark"] .search-input,
+html[data-theme="dark"] .search-form,
 html[data-theme="dark"] .text-copy,
 html[data-theme="dark"] .trans-mode,
 html[data-theme="dark"] .favorites-close,
@@ -433,6 +469,9 @@ html[data-theme="dark"] .reason {
 html[data-theme="dark"] .abstract {
   background: #2a271f; color: #ddd4bc; border-left-color: #6b5e3e;
 }
+html[data-theme="dark"] .fav-group-chip,
+html[data-theme="dark"] .fav-search,
+html[data-theme="dark"] .fav-group-input { background: var(--color-card); color: var(--color-text); }
 html[data-theme="dark"] .fav-cancel:hover { color: #f0a98e; }
 html[data-theme="dark"] .source-link:hover,
 html[data-theme="dark"] .search-get-link:hover { color: var(--color-accent); }
