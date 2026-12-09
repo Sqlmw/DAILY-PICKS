@@ -36,6 +36,12 @@
   }
   function saveGroups(groups) { localStorage.setItem(GROUP_KEY, JSON.stringify(groups)); }
   function favoriteId(item) { return item.uid || item.doi || item.url || item.title; }
+  function formatSavedDate(value) {
+    if (!value) return "";
+    var d = new Date(value);
+    if (isNaN(d.getTime())) return String(value).slice(0, 10);
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
 
   // 已读标记：仅保存在本机浏览器
   var READ_KEY = "virtual-cell-read";
@@ -187,6 +193,8 @@
         url: item.url || "",
         reason: input.value.trim(),
         group: groupSel.value || firstGroup(),
+        journal: item.journal || "",
+        published: item.published || "",
         date: (history.filter(function (d) { return (d.items || []).some(function (x) { return favoriteId(x) === id; }); })[0] || {}).date || "",
         saved_at: new Date().toISOString(),
       };
@@ -228,7 +236,6 @@
     star.type = "button";
     star.title = isFav ? "取消收藏" : "收藏";
     star.setAttribute("aria-label", star.title);
-    top.appendChild(star);
     star.addEventListener("click", function (ev) {
       ev.stopPropagation();
       if (isFav) {
@@ -255,6 +262,7 @@
       render(document.getElementById("heroDate").textContent);
     });
     top.appendChild(readBtn);
+    top.appendChild(star); // 收藏星标固定在卡片最右侧
     card.appendChild(top);
 
     if (isRead) card.classList.add("is-read");
@@ -565,8 +573,35 @@
     keys.forEach(function (key) {
       var entry = favs[key];
       var card = el("article", "favorite-item");
-      card.appendChild(el("div", "fav-group-tag", entry.group || firstGroup()));
-      card.appendChild(el("div", "fav-date", entry.date || ""));
+
+      // 右上角收藏星标：已收藏状态，点击即取消收藏
+      var star = el("button", "fav-star fav-item-star saved", "★");
+      star.type = "button";
+      star.title = "取消收藏";
+      star.setAttribute("aria-label", "取消收藏");
+      star.addEventListener("click", function () {
+        var current = loadFavorites();
+        delete current[key];
+        saveFavorites(current);
+        renderFavorites();
+        var hd = document.getElementById("heroDate");
+        if (hd) render(hd.textContent);
+      });
+      card.appendChild(star);
+
+      // 标题上方：期刊与发表日期（老收藏从历史记录里补）
+      var metaItem = null;
+      history.some(function (day) {
+        return (day.items || []).some(function (x) {
+          if (favoriteId(x) === key) { metaItem = x; return true; }
+          return false;
+        });
+      });
+      var journal = entry.journal || (metaItem && metaItem.journal) || "";
+      var published = entry.published || (metaItem && metaItem.published) || "";
+      var metaText = [journal, published].filter(Boolean).join(" · ");
+      if (metaText) card.appendChild(el("div", "fav-date", metaText));
+
       card.appendChild(el("h3", "", entry.title || ""));
       if (entry.reason) card.appendChild(el("div", "fav-reason", "收藏理由：" + entry.reason));
       if (entry.url) {
@@ -576,6 +611,7 @@
         link.rel = "noopener noreferrer";
         card.appendChild(link);
       }
+      var footer = el("div", "fav-card-footer");
       var moveRow = el("div", "fav-move-row");
       moveRow.appendChild(el("span", "fav-date", "移动到："));
       var move = document.createElement("select");
@@ -592,17 +628,10 @@
         renderFavorites();
       });
       moveRow.appendChild(move);
-      card.appendChild(moveRow);
-      var remove = el("button", "fav-remove", "取消收藏");
-      remove.type = "button";
-      remove.addEventListener("click", function () {
-        var current = loadFavorites();
-        delete current[key];
-        saveFavorites(current);
-        renderFavorites();
-        render(document.getElementById("heroDate").textContent);
-      });
-      card.appendChild(remove);
+      footer.appendChild(moveRow);
+      // 右下角：收藏时间
+      footer.appendChild(el("span", "fav-saved-at", "收藏于：" + formatSavedDate(entry.saved_at || entry.date)));
+      card.appendChild(footer);
       favoritesList.appendChild(card);
     });
   }

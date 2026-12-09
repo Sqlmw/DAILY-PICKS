@@ -424,6 +424,8 @@
     favs[item.uid] = {
       title: item.title, url: (item.links[0] && item.links[0].url) || old.url || "",
       reason: old.reason || "", group: old.group || firstGroup(),
+      journal: item.journal || old.journal || "",
+      published: item.published || item.year || old.published || "",
       date: old.date || "", saved_at: old.saved_at || new Date().toISOString()
     };
     localStorage.setItem(FAV_KEY, JSON.stringify(favs));
