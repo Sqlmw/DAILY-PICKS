@@ -47,14 +47,14 @@ def render_site(digest: dict, config: dict, repo: str = "") -> None:
     for key, value in replacements.items():
         html_output = html_output.replace(key, value)
 
-    (ROOT / "index.html").write_text(html_output, encoding="utf-8")
+    (ROOT / "index.html").write_text(html_output, encoding="utf-8", newline="\n")
 
     # 检索页：用同一份站点标题 / Issue 链接生成
     search_template = (SITE_SOURCE / "search-template.html").read_text(encoding="utf-8")
     search_output = search_template
     for key in ("{{SITE_TITLE}}", "{{ISSUE_URL_JSON}}"):
         search_output = search_output.replace(key, replacements[key])
-    (ROOT / "search.html").write_text(search_output, encoding="utf-8")
+    (ROOT / "search.html").write_text(search_output, encoding="utf-8", newline="\n")
 
     shutil.copyfile(SITE_SOURCE / "style.css", ROOT / "style.css")
     shutil.copyfile(SITE_SOURCE / "app.js", ROOT / "app.js")
@@ -67,7 +67,7 @@ def render_site(digest: dict, config: dict, repo: str = "") -> None:
         if source.exists():
             shutil.copyfile(source, ROOT / name)
     (ROOT / "data.json").write_text(
-        json.dumps(history, ensure_ascii=False, indent=2), encoding="utf-8"
+        json.dumps(history, ensure_ascii=False, indent=2), encoding="utf-8", newline="\n"
     )
     print(f"[render] 已生成 index.html / search.html / style.css / app.js / search.js / data.json（{len(history)} 天）")
 
@@ -75,5 +75,5 @@ def render_site(digest: dict, config: dict, repo: str = "") -> None:
 def save_digest(digest: dict) -> None:
     target = ROOT / "data" / f"{digest['date']}.json"
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(json.dumps(digest, ensure_ascii=False, indent=2), encoding="utf-8")
+    target.write_text(json.dumps(digest, ensure_ascii=False, indent=2), encoding="utf-8", newline="\n")
     print(f"[render] 已保存 {target.name}")
