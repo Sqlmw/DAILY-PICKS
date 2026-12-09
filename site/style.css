@@ -218,25 +218,28 @@ a { color: inherit; text-decoration: none; }
 }
 .read-mark:hover { color: var(--color-primary); border-color: var(--color-primary-border); }
 .read-mark.read { color: var(--color-primary); border-color: var(--color-primary-border); background: var(--color-primary-bg); }
-/* 已读书页卷脚：右下角折起一角 */
+/* 已读书页卷脚：SVG 渐变折角（投影 + 纸面 + 折痕） */
 .card.is-read::after {
   content: "";
   position: absolute;
   right: 0; bottom: 0;
-  border-style: solid;
-  border-width: 0 0 26px 26px;
-  border-color: transparent transparent var(--color-primary-bg) transparent;
-  border-bottom-right-radius: 10px;
+  width: 46px; height: 46px;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46'%3E%3Cdefs%3E%3ClinearGradient id='paper' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23a9cbb9'/%3E%3Cstop offset='0.55' stop-color='%23ecf4ee'/%3E%3Cstop offset='1' stop-color='%23ffffff'/%3E%3C/linearGradient%3E%3ClinearGradient id='shade' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232c3834' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%232c3834' stop-opacity='0.28'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M46 0 L46 46 L0 46 Z' fill='url(%23shade)'/%3E%3Cpath d='M46 0 L46 46 L0 46 Z' fill='url(%23paper)'/%3E%3Cpath d='M46 0 L46 46 L0 46 Z' fill='none' stroke='%23ffffff' stroke-opacity='0.7' stroke-width='1'/%3E%3Cpath d='M0 46 L46 0' stroke='%233a4742' stroke-opacity='0.22' stroke-width='1.2' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 46px 46px;
 }
+/* 底层投影：让折角有浮起感 */
 .card.is-read::before {
   content: "";
   position: absolute;
-  right: 0; bottom: 0;
-  width: 0; height: 0;
-  border-style: solid;
-  border-width: 26px 0 0 26px;
-  border-color: rgba(28, 66, 104, .18) transparent transparent transparent;
-  z-index: 1;
+  right: 4px; bottom: 4px;
+  width: 40px; height: 40px;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M40 0 L40 40 L0 40 Z' fill='%232c3834' fill-opacity='0.18'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 40px 40px;
+  transform: translate(2px, -2px);
 }
 
 /* 结构化推荐理由 */
@@ -437,5 +440,10 @@ html[data-theme="dark"] .platform-tag.platform-openalex { background: #26304a; c
 html[data-theme="dark"] .platform-tag.platform-crossref { background: #3a2c1e; color: #e0a86a; border-color: #a3632d; }
 html[data-theme="dark"] .competition.closed .competition-status { background: #26313e; color: var(--color-blue); }
 html[data-theme="dark"] .match-fill { background: var(--color-primary); }
-html[data-theme="dark"] .card.is-read::before { border-top-color: rgba(0, 0, 0, .45); }
+html[data-theme="dark"] .card.is-read::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46'%3E%3Cdefs%3E%3ClinearGradient id='paper' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%233a6f60'/%3E%3Cstop offset='0.55' stop-color='%232c4039'/%3E%3Cstop offset='1' stop-color='%23455a52'/%3E%3C/linearGradient%3E%3ClinearGradient id='shade' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23000000' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23000000' stop-opacity='0.5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M46 0 L46 46 L0 46 Z' fill='url(%23shade)'/%3E%3Cpath d='M46 0 L46 46 L0 46 Z' fill='url(%23paper)'/%3E%3Cpath d='M46 0 L46 46 L0 46 Z' fill='none' stroke='%236f8c81' stroke-opacity='0.6' stroke-width='1'/%3E%3Cpath d='M0 46 L46 0' stroke='%23000000' stroke-opacity='0.45' stroke-width='1.2' fill='none'/%3E%3C/svg%3E");
+}
+html[data-theme="dark"] .card.is-read::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M40 0 L40 40 L0 40 Z' fill='%23000000' fill-opacity='0.4'/%3E%3C/svg%3E");
+}
 html[data-theme="dark"] .site-footer { background: #101c29; }
