@@ -42,6 +42,34 @@
     if (isNaN(d.getTime())) return String(value).slice(0, 10);
     return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   }
+  function formatViewTime(value) {
+    if (!value) return "";
+    var d = new Date(value);
+    if (isNaN(d.getTime())) return "";
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0") +
+      " " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+  }
+
+  // 浏览历史：点击「查看原文」时记录，仅保存在本机浏览器
+  var VIEW_KEY = "virtual-cell-view-history";
+  function loadViewHistory() {
+    try {
+      var arr = JSON.parse(localStorage.getItem(VIEW_KEY) || "[]");
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function recordView(item) {
+    var id = favoriteId(item);
+    if (!id) return;
+    var arr = loadViewHistory().filter(function (x) { return x.id !== id; });
+    arr.unshift({
+      id: id, title: item.title || "", url: item.url || "",
+      journal: item.journal || "", published: item.published || "",
+      doi: item.doi || "", at: new Date().toISOString()
+    });
+    if (arr.length > 100) arr = arr.slice(0, 100);
+    try { localStorage.setItem(VIEW_KEY, JSON.stringify(arr)); } catch (e) { /* 忽略 */ }
+  }
 
   // 已读标记：仅保存在本机浏览器
   var READ_KEY = "virtual-cell-read";
@@ -392,6 +420,7 @@
     link.href = item.url || "#";
     link.target = "_blank";
     link.rel = "noopener noreferrer";
+    link.addEventListener("click", function () { recordView(item); });
     actions.appendChild(link);
 
     if (item.doi) {
@@ -790,6 +819,8 @@
   window.addEventListener("resize", closeGroupEditor);
   function showToday() {
     if (favoritesSection) favoritesSection.hidden = true;
+    var historySection = document.getElementById("viewHistory");
+    if (historySection) historySection.hidden = true;
     if (cardsSection) cardsSection.hidden = false;
     if (heroSection) heroSection.hidden = false;
     var comp = document.getElementById("competitions");
@@ -812,21 +843,98 @@
       if (comp) comp.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   }
+  function showOnlySection(section) {
+    if (favoritesSection) favoritesSection.hidden = section !== "favorites";
+    var historySection = document.getElementById("viewHistory");
+    if (historySection) historySection.hidden = section !== "history";
+    if (cardsSection) cardsSection.hidden = !!section;
+    if (heroSection) heroSection.hidden = !!section;
+    var comp = document.getElementById("competitions");
+    if (comp) comp.hidden = !!section;
+    window.scrollTo(0, 0);
+  }
   if (favoritesBtn) {
     favoritesBtn.addEventListener("click", function (ev) {
       ev.preventDefault();
-      if (favoritesSection) favoritesSection.hidden = false;
-      if (cardsSection) cardsSection.hidden = true;
-      if (heroSection) heroSection.hidden = true;
-      var comp = document.getElementById("competitions");
-      if (comp) comp.hidden = true;
+      showOnlySection("favorites");
       renderFavorites();
-      window.scrollTo(0, 0);
     });
   }
   if (favoritesClose) {
     favoritesClose.addEventListener("click", showToday);
   }
+
+  // 浏览历史列表
+  var viewHistoryBtn = document.getElementById("viewHistoryBtn");
+  var viewHistoryList = document.getElementById("viewHistoryList");
+  var viewHistoryClose = document.getElementById("viewHistoryClose");
+  function renderViewHistory() {
+    if (!viewHistoryList) return;
+    viewHistoryList.innerHTML = "";
+    var arr = loadViewHistory();
+    if (!arr.length) {
+      viewHistoryList.appendChild(el("div", "empty", "还没有浏览记录。点击文献的「查看原文」后会出现在这里。"));
+      return;
+    }
+    var favs = loadFavorites();
+    arr.forEach(function (entry) {
+      var card = el("article", "favorite-item view-history-item");
+      var star = el("button", "fav-star fav-item-star" + (favs[entry.id] ? " saved" : ""), favs[entry.id] ? "★" : "☆");
+      star.type = "button";
+      star.title = favs[entry.id] ? "取消收藏" : "收藏";
+      star.setAttribute("aria-label", star.title);
+      star.addEventListener("click", function () {
+        var current = loadFavorites();
+        if (current[entry.id]) delete current[entry.id];
+        else {
+          var srcItem = null;
+          history.some(function (day) {
+            return (day.items || []).some(function (x) { if (favoriteId(x) === entry.id) { srcItem = x; return true; } return false; });
+          });
+          current[entry.id] = {
+            title: entry.title, url: entry.url, reason: "", group: firstGroup(),
+            journal: entry.journal, published: entry.published,
+            date: "", saved_at: new Date().toISOString()
+          };
+          if (srcItem) {
+            current[entry.id].journal = srcItem.journal || entry.journal;
+            current[entry.id].published = srcItem.published || entry.published;
+          }
+        }
+        saveFavorites(current);
+        renderViewHistory();
+      });
+      card.appendChild(star);
+      var metaText = [entry.journal, entry.published].filter(Boolean).join(" · ");
+      if (metaText) card.appendChild(el("div", "fav-date", metaText));
+      card.appendChild(el("h3", "", entry.title || ""));
+      if (entry.url) {
+        var link = el("a", "source-link", "查看原文 →");
+        link.href = entry.url; link.target = "_blank"; link.rel = "noopener noreferrer";
+        link.addEventListener("click", function () { recordView(entry); });
+        card.appendChild(link);
+      }
+      var footer = el("div", "fav-card-footer");
+      footer.appendChild(el("span", "fav-saved-at", "浏览于：" + formatViewTime(entry.at)));
+      card.appendChild(footer);
+      viewHistoryList.appendChild(card);
+    });
+  }
+  if (viewHistoryBtn) {
+    viewHistoryBtn.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      showOnlySection("history");
+      renderViewHistory();
+    });
+  }
+  if (viewHistoryClose) viewHistoryClose.addEventListener("click", showToday);
+  function openFromHash() {
+    var h = window.location.hash || "";
+    if (h === "#viewHistory") { showOnlySection("history"); renderViewHistory(); }
+    else if (h === "#favorites") { showOnlySection("favorites"); renderFavorites(); }
+  }
+  window.addEventListener("hashchange", openFromHash);
+  openFromHash();
 
   // 日历：有日报的日期显示圆点并可点击，其余留空
   var available = {};

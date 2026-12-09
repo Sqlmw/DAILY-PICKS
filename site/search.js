@@ -22,6 +22,28 @@
     if (arr.length > 10) arr = arr.slice(0, 10);
     try { localStorage.setItem(SEARCH_HISTORY_KEY, JSON.stringify(arr)); } catch (e) { /* 忽略 */ }
   }
+  // 浏览历史：点击原文链接时记录，与首页共用同一份本地记录
+  var VIEW_KEY = "virtual-cell-view-history";
+  function loadViewHistory() {
+    try {
+      var arr = JSON.parse(localStorage.getItem(VIEW_KEY) || "[]");
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function recordView(item) {
+    var id = item.uid || item.doi || (item.links[0] && item.links[0].url) || item.title;
+    if (!id) return;
+    var arr = loadViewHistory().filter(function (x) { return x.id !== id; });
+    arr.unshift({
+      id: id, title: item.title || "",
+      url: (item.links[0] && item.links[0].url) || "",
+      journal: item.journal || "", published: item.published || item.year || "",
+      doi: item.doi || "", at: new Date().toISOString()
+    });
+    if (arr.length > 100) arr = arr.slice(0, 100);
+    try { localStorage.setItem(VIEW_KEY, JSON.stringify(arr)); } catch (e) { /* 忽略 */ }
+  }
+
   var historyBox = document.getElementById("searchHistory");
   function renderSearchHistory() {
     if (!historyBox) return;
@@ -445,6 +467,7 @@
         a.href = l.url;
         a.target = "_blank";
         a.rel = "noopener noreferrer";
+        a.addEventListener("click", function () { recordView(item); });
         getLine.appendChild(a);
       });
       body.appendChild(getLine);
