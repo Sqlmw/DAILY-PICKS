@@ -408,15 +408,22 @@
   }
 
   var FAV_KEY = "virtual-cell-favorites";
+  var GROUP_KEY = "virtual-cell-groups";
   function loadFavorites() {
     try { return JSON.parse(localStorage.getItem(FAV_KEY) || "{}") || {}; } catch (e) { return {}; }
+  }
+  function firstGroup() {
+    var groups;
+    try { groups = JSON.parse(localStorage.getItem(GROUP_KEY) || "[]"); } catch (e) { groups = []; }
+    if (!Array.isArray(groups) || !groups.length) return "默认分组";
+    return groups[0];
   }
   function saveFavorite(item) {
     var favs = loadFavorites();
     var old = favs[item.uid] || {};
     favs[item.uid] = {
       title: item.title, url: (item.links[0] && item.links[0].url) || old.url || "",
-      reason: old.reason || "", group: old.group || "默认分组",
+      reason: old.reason || "", group: old.group || firstGroup(),
       date: old.date || "", saved_at: old.saved_at || new Date().toISOString()
     };
     localStorage.setItem(FAV_KEY, JSON.stringify(favs));

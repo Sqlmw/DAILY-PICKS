@@ -15,8 +15,9 @@
     try { favs = JSON.parse(localStorage.getItem(FAV_KEY) || "{}") || {}; }
     catch (e) { favs = {}; }
     var dirty = false;
+    var fallback = firstGroup();
     Object.keys(favs).forEach(function (k) {
-      if (!favs[k].group) { favs[k].group = DEFAULT_GROUP; dirty = true; }
+      if (!favs[k].group) { favs[k].group = fallback; dirty = true; }
     });
     if (dirty) saveFavorites(favs);
     return favs;
@@ -27,8 +28,11 @@
     try { groups = JSON.parse(localStorage.getItem(GROUP_KEY) || "[]"); }
     catch (e) { groups = []; }
     if (!Array.isArray(groups) || !groups.length) groups = [DEFAULT_GROUP];
-    if (groups.indexOf(DEFAULT_GROUP) < 0) groups.unshift(DEFAULT_GROUP);
     return groups;
+  }
+  function firstGroup() {
+    var groups = loadGroups();
+    return groups[0] || DEFAULT_GROUP;
   }
   function saveGroups(groups) { localStorage.setItem(GROUP_KEY, JSON.stringify(groups)); }
   function favoriteId(item) { return item.uid || item.doi || item.url || item.title; }
@@ -144,7 +148,7 @@
       opt.textContent = g;
       groupSel.appendChild(opt);
     });
-    groupSel.value = existing.group || DEFAULT_GROUP;
+    groupSel.value = existing.group || firstGroup();
     groupRow.appendChild(groupSel);
     pop.appendChild(groupRow);
 
@@ -182,7 +186,7 @@
         title: item.title || "",
         url: item.url || "",
         reason: input.value.trim(),
-        group: groupSel.value || DEFAULT_GROUP,
+        group: groupSel.value || firstGroup(),
         date: (history.filter(function (d) { return (d.items || []).some(function (x) { return favoriteId(x) === id; }); })[0] || {}).date || "",
         saved_at: new Date().toISOString(),
       };
@@ -477,7 +481,7 @@
   var favGroupInput = document.getElementById("favGroupInput");
   var cardsSection = document.getElementById("cards");
   var heroSection = document.getElementById("top");
-  var activeGroup = DEFAULT_GROUP;
+  var activeGroup = firstGroup();
   var groupEditMode = "";
 
   function renderFavorites() {
@@ -490,7 +494,7 @@
     if (favGroupsBox) {
       favGroupsBox.innerHTML = "";
       groups.forEach(function (g) {
-        var count = Object.keys(favs).filter(function (k) { return (favs[k].group || DEFAULT_GROUP) === g; }).length;
+        var count = Object.keys(favs).filter(function (k) { return (favs[k].group || firstGroup()) === g; }).length;
         var chip = el("div", "fav-group-chip" + (g === activeGroup ? " active" : ""));
         chip.setAttribute("role", "button");
         chip.tabIndex = 0;
@@ -500,20 +504,19 @@
           var tools = el("span", "fav-group-tools");
           var rename = el("button", "fav-group-icon rename", "✎");
           rename.type = "button";
-          rename.title = g === DEFAULT_GROUP ? "默认分组不能重命名" : "重命名分组";
-          rename.disabled = g === DEFAULT_GROUP;
+          rename.title = "重命名分组";
           rename.addEventListener("click", function (ev) {
             ev.stopPropagation();
-            if (g === DEFAULT_GROUP) { alert("默认分组不能重命名"); return; }
             openGroupEditor("rename");
           });
           var del = el("button", "fav-group-icon delete", "×");
           del.type = "button";
-          del.title = g === DEFAULT_GROUP ? "默认分组不能删除" : "删除分组";
-          del.disabled = g === DEFAULT_GROUP;
+          var isFirst = g === firstGroup();
+          del.title = isFirst ? "最后一个分组不能删除" : "删除分组";
+          del.disabled = isFirst;
           del.addEventListener("click", function (ev) {
             ev.stopPropagation();
-            if (g === DEFAULT_GROUP) { alert("默认分组不能删除"); return; }
+            if (isFirst) { alert("最后一个分组不能删除"); return; }
             deleteGroup(g);
           });
           tools.appendChild(rename);
@@ -532,11 +535,21 @@
         });
         favGroupsBox.appendChild(chip);
       });
+      var addChip = el("div", "fav-group-chip fav-group-add", "＋");
+      addChip.setAttribute("role", "button");
+      addChip.tabIndex = 0;
+      addChip.title = "新建分组";
+      var addGroup = function () { openGroupEditor("add"); };
+      addChip.addEventListener("click", addGroup);
+      addChip.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); addGroup(); }
+      });
+      favGroupsBox.appendChild(addChip);
     }
 
     var query = (favSearch && favSearch.value || "").trim().toLowerCase();
     var keys = Object.keys(favs).reverse().filter(function (k) {
-      if ((favs[k].group || DEFAULT_GROUP) !== activeGroup) return false;
+      if ((favs[k].group || firstGroup()) !== activeGroup) return false;
       if (!query) return true;
       var entry = favs[k];
       return [entry.title, entry.reason, entry.date, entry.url].some(function (v) {
@@ -552,7 +565,7 @@
     keys.forEach(function (key) {
       var entry = favs[key];
       var card = el("article", "favorite-item");
-      card.appendChild(el("div", "fav-group-tag", entry.group || DEFAULT_GROUP));
+      card.appendChild(el("div", "fav-group-tag", entry.group || firstGroup()));
       card.appendChild(el("div", "fav-date", entry.date || ""));
       card.appendChild(el("h3", "", entry.title || ""));
       if (entry.reason) card.appendChild(el("div", "fav-reason", "收藏理由：" + entry.reason));
@@ -572,7 +585,7 @@
         opt.value = g; opt.textContent = g;
         move.appendChild(opt);
       });
-      move.value = entry.group || DEFAULT_GROUP;
+      move.value = entry.group || firstGroup();
       move.addEventListener("change", function () {
         var current = loadFavorites();
         if (current[key]) { current[key].group = move.value; saveFavorites(current); }
@@ -595,21 +608,22 @@
   }
 
   function deleteGroup(name) {
-    if (name === DEFAULT_GROUP) { alert("默认分组不能删除"); return; }
+    var target = firstGroup();
+    if (name === target) { alert("最后一个分组不能删除"); return; }
     var favs = loadFavorites();
     var affected = Object.keys(favs).filter(function (k) {
-      return (favs[k].group || DEFAULT_GROUP) === name;
+      return (favs[k].group || target) === name;
     });
     var message = affected.length
-      ? "分组「" + name + "」里有 " + affected.length + " 篇收藏。删除后这些收藏会移回默认分组，确定吗？"
+      ? "分组「" + name + "」里有 " + affected.length + " 篇收藏。删除后这些收藏会移回「" + target + "」，确定吗？"
       : "确定删除分组「" + name + "」吗？";
     if (!window.confirm(message)) return;
     var groups = loadGroups().filter(function (g) { return g !== name; });
-    if (!groups.length) groups = [DEFAULT_GROUP];
-    affected.forEach(function (k) { favs[k].group = DEFAULT_GROUP; });
+    if (!groups.length) groups = [target];
+    affected.forEach(function (k) { favs[k].group = target; });
     saveFavorites(favs);
     saveGroups(groups);
-    activeGroup = DEFAULT_GROUP;
+    activeGroup = target;
     renderFavorites();
     render(document.getElementById("heroDate").textContent);
   }
@@ -641,11 +655,12 @@
         favGroupInput.placeholder = "名称已存在，换一个";
         return;
       }
-      groups[groups.indexOf(activeGroup)] = name;
+      var oldName = activeGroup;
+      groups[groups.indexOf(oldName)] = name;
       saveGroups(groups);
       var favs = loadFavorites();
       Object.keys(favs).forEach(function (k) {
-        if ((favs[k].group || DEFAULT_GROUP) === activeGroup) favs[k].group = name;
+        if (!favs[k].group || favs[k].group === oldName) favs[k].group = name;
       });
       saveFavorites(favs);
       activeGroup = name;
@@ -654,15 +669,6 @@
     renderFavorites();
   }
   if (favSearch) favSearch.addEventListener("input", renderFavorites);
-  if (document.getElementById("favGroupAdd")) {
-    document.getElementById("favGroupAdd").addEventListener("click", function () { openGroupEditor("add"); });
-  }
-  if (document.getElementById("favGroupRename")) {
-    document.getElementById("favGroupRename").addEventListener("click", function () {
-      if (activeGroup === DEFAULT_GROUP) { alert("默认分组不能重命名"); return; }
-      openGroupEditor("rename");
-    });
-  }
   if (document.getElementById("favGroupOk")) {
     document.getElementById("favGroupOk").addEventListener("click", commitGroup);
   }
