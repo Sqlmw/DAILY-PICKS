@@ -265,7 +265,7 @@
       saveRead(marks);
       render(document.getElementById("heroDate").textContent);
     });
-    top.appendChild(statusBtn);
+    top.insertBefore(statusBtn, top.firstChild); // 分类 + 已读标签固定在最左侧
     top.appendChild(star); // 收藏星标固定在卡片最右侧
     card.appendChild(top);
 
