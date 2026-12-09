@@ -515,6 +515,11 @@ html[data-theme="dark"] .fav-move { background: var(--color-card); color: var(--
   .hero h1 { font-size: 22px; }
   .main { padding: 16px 12px 18px; }
   .card { padding: 15px 16px; }
+  .card-top { padding-right: 34px; }
+  .card-top > .fav-star {
+    position: absolute; top: 12px; right: 14px; margin-left: 0;
+    width: 26px; height: 26px; font-size: 17px;
+  }
   .card h2 { font-size: 15px; }
   .competitions { padding: 24px 12px 26px; }
   .competition-list { grid-template-columns: 1fr; }
