@@ -15,6 +15,27 @@
   function saveFavorites(favs) { localStorage.setItem(FAV_KEY, JSON.stringify(favs)); }
   function favoriteId(item) { return item.uid || item.doi || item.url || item.title; }
 
+  // 已读标记：仅保存在本机浏览器
+  var READ_KEY = "virtual-cell-read";
+  function loadRead() {
+    try { return JSON.parse(localStorage.getItem(READ_KEY) || "{}") || {}; }
+    catch (e) { return {}; }
+  }
+  function saveRead(marks) { localStorage.setItem(READ_KEY, JSON.stringify(marks)); }
+
+  // 深色模式：本地偏好优先，否则跟随系统
+  var THEME_KEY = "virtual-cell-theme";
+  function initTheme() {
+    var saved = null;
+    try { saved = localStorage.getItem(THEME_KEY); } catch (e) { /* 忽略 */ }
+    if (saved === "dark" || saved === "light") {
+      document.documentElement.setAttribute("data-theme", saved);
+    } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  }
+  initTheme();
+
   function el(tag, className, text) {
     var node = document.createElement(tag);
     if (className) node.className = className;
@@ -50,6 +71,58 @@
     } else {
       fallback();
     }
+  }
+
+  // 把「标签：内容」逐行的推荐理由解析成结构化段落
+  var REASON_ORDER = ["研究问题", "现状不足", "方法", "模型功能", "特点优势", "数据规模", "关键结果", "局限"];
+  function parseReason(text) {
+    var rows = [];
+    String(text || "").split(/\n+/).forEach(function (line) {
+      var m = line.match(/^([^：:]{2,10})[：:]\s*(.+)$/);
+      if (m) rows.push({ label: m[1].trim(), text: m[2].trim() });
+    });
+    if (!rows.length) return null;
+    rows.sort(function (a, b) {
+      var ia = REASON_ORDER.indexOf(a.label), ib = REASON_ORDER.indexOf(b.label);
+      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+    });
+    return rows;
+  }
+
+  // 匹配度：按命中兴趣词的分数换算成 0-100，榜单内相对归一
+  function matchPercent(item, maxScore) {
+    var s = Number(item.score);
+    if (!isFinite(s) || s <= 0 || !maxScore) return null;
+    return Math.max(1, Math.min(100, Math.round((s / maxScore) * 100)));
+  }
+
+  // 生成参考文献引用格式
+  function authorsCite(item) {
+    var a = item.authors || [];
+    if (!a.length) return "Anon";
+    if (a.length === 1) return a[0];
+    return a[0] + " 等";
+  }
+  function yearOf(item) {
+    var m = String(item.published || "").match(/(19|20)\d{2}/);
+    return m ? m[0] : "n.d.";
+  }
+  function buildBibtex(item) {
+    var key = authorsCite(item).split(/\s+/)[0].replace(/[^A-Za-z]/g, "") + yearOf(item);
+    var fields = [
+      "  title = {" + (item.title || "") + "}",
+      "  author = {" + (item.authors || []).join(" and ") + "}",
+      "  journal = {" + (item.journal || "") + "}",
+      "  year = {" + yearOf(item) + "}",
+    ];
+    if (item.doi) fields.push("  doi = {" + item.doi + "}");
+    if (item.url) fields.push("  url = {" + item.url + "}");
+    return "@article{" + key + ",\n" + fields.join(",\n") + "\n}";
+  }
+  function buildApa(item) {
+    var authors = (item.authors || []).join(", ");
+    return (authors || "Anon") + " (" + yearOf(item) + "). " + (item.title || "") +
+      ". " + (item.journal || "") + (item.doi ? ". https://doi.org/" + item.doi : "") + ".";
   }
 
   // 收藏悬浮窗：输入框右下角勾=完成收藏（理由可填可不填），叉=取消收藏
@@ -108,15 +181,29 @@
     input.focus();
   }
 
-  function renderCard(item) {
+  function renderCard(item, maxScore) {
     var card = el("article", "card " + (item.bucket || "focus"));
     var favs = loadFavorites();
     var id = favoriteId(item);
     var isFav = !!favs[id];
+    var isRead = !!loadRead()[id];
 
     var top = el("div", "card-top");
     top.appendChild(el("span", "badge", bucketLabel[item.bucket] || "推荐"));
     top.appendChild(el("span", "meta", (item.journal || "") + " · " + (item.published || "")));
+    var pct = matchPercent(item, maxScore);
+    if (pct !== null) {
+      var match = el("span", "match-badge");
+      match.title = "与你的兴趣匹配度（命中：" + (item.matched_terms || []).slice(0, 6).join("、") + "）";
+      match.appendChild(el("span", "", "匹配 "));
+      var bar = el("span", "match-bar");
+      var fill = el("span", "match-fill");
+      fill.style.width = pct + "%";
+      bar.appendChild(fill);
+      match.appendChild(bar);
+      match.appendChild(el("span", "match-num", pct + "%"));
+      top.appendChild(match);
+    }
     var star = el("button", "fav-star" + (isFav ? " saved" : ""), isFav ? "★" : "☆");
     star.type = "button";
     star.title = isFav ? "取消收藏" : "收藏";
@@ -135,14 +222,39 @@
         render(document.getElementById("heroDate").textContent);
       });
     });
+    top.appendChild(star);
+
+    var readBtn = el("button", "read-mark" + (isRead ? " read" : ""), isRead ? "✓ 已读" : "○ 未读");
+    readBtn.type = "button";
+    readBtn.title = isRead ? "标记为未读" : "标记为已读";
+    readBtn.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      var marks = loadRead();
+      if (marks[id]) delete marks[id]; else marks[id] = { at: new Date().toISOString() };
+      saveRead(marks);
+      render(document.getElementById("heroDate").textContent);
+    });
+    top.appendChild(readBtn);
     card.appendChild(top);
+
+    if (isRead) card.classList.add("is-read");
 
     card.appendChild(el("h2", "", item.title || ""));
     card.appendChild(el("div", "one-line", item.one_line || ""));
 
-    // 推荐理由：默认展开，可点击收起
-    var reason = el("div", "reason", item.reason || "");
-    reason.classList.add("visible");
+    // 推荐理由：默认展开，可点击收起；按「标签：内容」结构化分段
+    var reason = el("div", "reason visible");
+    var rows = parseReason(item.reason);
+    if (rows) {
+      rows.forEach(function (row) {
+        var line = el("div", "reason-row");
+        line.appendChild(el("span", "reason-label", row.label));
+        line.appendChild(el("span", "reason-text", row.text));
+        reason.appendChild(line);
+      });
+    } else {
+      reason.textContent = item.reason || "";
+    }
     var reasonHead = el("div", "toggle-head", "▾ 推荐理由");
     reasonHead.addEventListener("click", function () {
       var visible = reason.classList.toggle("visible");
@@ -236,15 +348,30 @@
 
     var tags = el("div", "tags");
     (item.matched_terms || []).slice(0, 4).forEach(function (term) {
-      tags.appendChild(el("span", "tag", term));
+      var tag = el("a", "tag", "#" + term);
+      tag.href = "search.html?q=" + encodeURIComponent(term);
+      tag.title = "检索此关键词";
+      tags.appendChild(tag);
     });
     card.appendChild(tags);
 
+    var actions = el("div", "card-actions");
     var link = el("a", "source-link", "查看原文 →");
     link.href = item.url || "#";
     link.target = "_blank";
     link.rel = "noopener noreferrer";
-    card.appendChild(link);
+    actions.appendChild(link);
+
+    var citeBtn = el("button", "cite-btn", "复制 BibTeX");
+    citeBtn.type = "button";
+    citeBtn.addEventListener("click", function () { copyText(buildBibtex(item), citeBtn); });
+    actions.appendChild(citeBtn);
+
+    var apaBtn = el("button", "cite-btn", "复制 APA");
+    apaBtn.type = "button";
+    apaBtn.addEventListener("click", function () { copyText(buildApa(item), apaBtn); });
+    actions.appendChild(apaBtn);
+    card.appendChild(actions);
     return card;
   }
 
@@ -281,7 +408,12 @@
       main.appendChild(el("div", "empty", "这一天还没有推荐数据。"));
       return;
     }
-    target.items.forEach(function (item) { main.appendChild(renderCard(item)); });
+    var maxScore = 0;
+    target.items.forEach(function (item) {
+      var s = Number(item.score);
+      if (isFinite(s) && s > maxScore) maxScore = s;
+    });
+    target.items.forEach(function (item) { main.appendChild(renderCard(item, maxScore)); });
   }
 
   var competitionList = document.getElementById("competitionList");
@@ -295,6 +427,30 @@
 
   var interestBtn = document.getElementById("interestBtn");
   if (interestBtn) interestBtn.href = issueUrl;
+
+  // 深色模式切换
+  var themeBtn = document.getElementById("themeBtn");
+  function syncThemeBtn() {
+    if (!themeBtn) return;
+    var isDark = document.documentElement.getAttribute("data-theme") === "dark" ||
+      (!document.documentElement.getAttribute("data-theme") &&
+        window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    themeBtn.textContent = isDark ? "☀ 浅色" : "☾ 深色";
+    themeBtn.title = isDark ? "切换到浅色模式" : "切换到深色模式";
+  }
+  syncThemeBtn();
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      var isDark = document.documentElement.getAttribute("data-theme") === "dark" ||
+        (!document.documentElement.getAttribute("data-theme") &&
+          window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      var next = isDark ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem(THEME_KEY, next); } catch (e) { /* 忽略 */ }
+      syncThemeBtn();
+    });
+  }
 
   // 收藏列表
   var favoritesBtn = document.getElementById("favoritesBtn");
