@@ -540,9 +540,9 @@
       addChip.tabIndex = 0;
       addChip.title = "新建分组";
       var addGroup = function () { openGroupEditor("add"); };
-      addChip.addEventListener("click", addGroup);
+      addChip.addEventListener("click", function (ev) { ev.stopPropagation(); addGroup(); });
       addChip.addEventListener("keydown", function (ev) {
-        if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); addGroup(); }
+        if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); ev.stopPropagation(); addGroup(); }
       });
       favGroupsBox.appendChild(addChip);
     }
@@ -631,6 +631,14 @@
   function openGroupEditor(mode) {
     groupEditMode = mode;
     if (!favGroupEditor || !favGroupInput) return;
+    var anchor = favGroupsBox && favGroupsBox.querySelector(".fav-group-chip.active");
+    if (!anchor && favGroupsBox) anchor = favGroupsBox.querySelector(".fav-group-add");
+    if (anchor) {
+      var rect = anchor.getBoundingClientRect();
+      var left = Math.max(8, Math.min(rect.left, window.innerWidth - 320));
+      favGroupEditor.style.left = left + "px";
+      favGroupEditor.style.top = (rect.bottom + 6) + "px";
+    }
     favGroupEditor.hidden = false;
     favGroupInput.value = mode === "rename" ? activeGroup : "";
     favGroupInput.placeholder = mode === "rename" ? "输入新名称" : "输入分组名称";
@@ -669,6 +677,13 @@
     renderFavorites();
   }
   if (favSearch) favSearch.addEventListener("input", renderFavorites);
+  var favSearchBtn = document.getElementById("favSearchBtn");
+  if (favSearchBtn) {
+    favSearchBtn.addEventListener("click", function () {
+      if (favSearch) favSearch.blur();
+      renderFavorites();
+    });
+  }
   if (document.getElementById("favGroupOk")) {
     document.getElementById("favGroupOk").addEventListener("click", commitGroup);
   }
@@ -681,6 +696,13 @@
       if (ev.key === "Escape") closeGroupEditor();
     });
   }
+  document.addEventListener("click", function (ev) {
+    if (!favGroupEditor || favGroupEditor.hidden) return;
+    if (favGroupEditor.contains(ev.target)) return;
+    if (ev.target.closest && ev.target.closest(".fav-group-chip")) return;
+    closeGroupEditor();
+  });
+  window.addEventListener("resize", closeGroupEditor);
   function showToday() {
     if (favoritesSection) favoritesSection.hidden = true;
     if (cardsSection) cardsSection.hidden = false;
