@@ -873,7 +873,7 @@
     viewHistoryList.innerHTML = "";
     var arr = loadViewHistory();
     if (!arr.length) {
-      viewHistoryList.appendChild(el("div", "empty", "还没有浏览记录。点击文献的「查看原文」后会出现在这里。"));
+      viewHistoryList.appendChild(el("div", "empty", "还没有历史记录。点击文献的「查看原文」后会出现在这里。"));
       return;
     }
     var favs = loadFavorites();
@@ -908,13 +908,13 @@
       var metaText = [entry.journal, entry.published].filter(Boolean).join(" · ");
       if (metaText) card.appendChild(el("div", "fav-date", metaText));
       card.appendChild(el("h3", "", entry.title || ""));
+      var footer = el("div", "fav-card-footer");
       if (entry.url) {
         var link = el("a", "source-link", "查看原文 →");
         link.href = entry.url; link.target = "_blank"; link.rel = "noopener noreferrer";
         link.addEventListener("click", function () { recordView(entry); });
-        card.appendChild(link);
+        footer.appendChild(link);
       }
-      var footer = el("div", "fav-card-footer");
       footer.appendChild(el("span", "fav-saved-at", "浏览于：" + formatViewTime(entry.at)));
       card.appendChild(footer);
       viewHistoryList.appendChild(card);
