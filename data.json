@@ -1,5 +1,150 @@
 [
   {
+    "date": "2026-12-09",
+    "generated_at": "2026-12-09T09:24:30+00:00",
+    "interest": "跨物种迁移、基因网络调控、加药后响应预测；同时保留对邻近方向和跨界方法的关注",
+    "items": [
+      {
+        "uid": "pubmed:42858065",
+        "source": "pubmed",
+        "source_id": "42858065",
+        "title": "Single-cell gene networks nominate IKZF1 as an Alzheimer's disease microglial regulator.",
+        "abstract": "BackgroundMicroglia drive neuroinflammation in Alzheimer's disease (AD), yet no approved therapy targets this compartment. Human genome-wide association studies consistently implicate innate immune loci in AD risk, establishing microglial transcriptional programs as therapeutically relevant but pharmacologically underexploited targets.ObjectiveWe sought to identify transcription factors (TFs) governing microglial state transitions computationally and to nominate structurally tractable drug repurposing candidates.MethodsWe applied trajectory inference (PAGA), pseudobulk DESeq2, pySCENIC gene regulatory network (GRN) inference, CellChat, and virtual screening of 1962 approved compounds to 236,002 microglial nuclei from 84 donors (SEA-AD atlas).ResultsIKZF1 was the sole target TF retained under cisTarget v10 motif constraints, with peak regulon activity in LateAD-DAM (pseudotime ρ = + 0.309) and replication in an independent bulk cohort (GSE95587; adjusted p = 0.004). CellChat identified SLIT2→ROBO2 from multiple neuron subtypes (predominantly inhibitory interneurons) as the top predicted pathway to microglia. Tafamidis (→IRF8) and diflunisal (→PPARG) were top virtual screening hits; all evaluated compounds failed the pre-specified selectivity threshold.ConclusionsIKZF1 is prioritized as a candidate late-disease microglial TF, supported by six convergent evidence dimensions including independent bulk replication. Tafamidis and diflunisal are low-confidence repurposing hypotheses requiring experimental validation.",
+        "authors": [
+          "Çağrı Özkurt"
+        ],
+        "journal": "Journal of Alzheimer's disease : JAD",
+        "published": "2026-10-10",
+        "doi": "10.1177/13872877261496918",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42858065/",
+        "score": 20.5,
+        "matched_terms": [
+          "gene network",
+          "gene regulatory network",
+          "grn",
+          "pharmacological",
+          "regulon",
+          "transcription factor"
+        ],
+        "bucket": "focus",
+        "reason": "研究问题：识别调节小胶质细胞状态转换的转录因子，并提名可成药的重定位候选药物。\n现状不足：小胶质细胞转录程序是治疗靶点但药物开发不足。\n方法：采用PAGA轨迹推断、pySCENIC基因调控网络、CellChat及1962种已批准化合物的虚拟筛选。\n模型功能：识别转录因子，提名药物重定位候选，预测神经元至小胶质细胞信号通路。\n特点优势：结合多维度证据，并在独立批量队列中验证，支持IKZF1为候选调节因子。\n数据规模：使用236,002个小胶质细胞核，来自84名供体的SEA-AD图谱。\n关键结果：IKZF1在LateAD-DAM中活性峰值ρ=+0.309，GSE95587调整后p=0.004，SLIT2→ROBO2为顶级通路。\n局限：所有评估化合物均未通过预定义的选择性阈值，需实验验证。",
+        "is_extractive": false,
+        "one_line": "基因网络、单细胞"
+      },
+      {
+        "uid": "pubmed:40936327",
+        "source": "pubmed",
+        "source_id": "40936327",
+        "title": "Gut microbiota shape gene regulatory networks to direct intestinal stem cell differentiation trajectories in Apis mellifera.",
+        "abstract": "Honeybees are key pollinators of flowering plants, and their health is closely associated with gut function. The function is regionally specialized, with nutrient absorption distributed across distinct gut compartments and influenced by the gut microbiota. Here, we constructed a single-nucleus transcriptomic atlas of the honeybee gut under microbiota-free and conventional (CV) conditions and uncovered a microbiota-dependent mechanism regulating intestinal homeostasis. We characterized major intestinal cell types in the honeybee, including intestinal stem cell/enteroblast (ISC/EB), enterocyte (EC), enteroendocrine cell (EE), visceral muscle, and enteric neurons. The cellular data uncovered that regional functional specialization of the intestine is associated with the spatial distribution of EC and EE cell subtypes. Intriguingly, we found that microbiota significantly alter cell composition and gene expression in the ileum, particularly within the ISC/EB population. Relish, a conserved nuclear factor-κB transcription factor in the immune deficiency pathway, was upregulated in the ISC/EB within the ileum of CV bees. The gene regulatory network (GRN) revealed that the Relish regulon is explicitly activated in ISC/EB of CV bees, promoting ISC/EB toward ECs by directly regulating differentiation factors.Our study highlights the cellular and regional complexity of the honeybee gut and demonstrates that region-specific microbiota may modulate GRN in ISC/EBs, thereby shaping epithelial cell composition and maintaining intestinal homeostasis. This work provides a valuable resource for understanding host-microbiota interactions in honeybees and serves as a reference to study gut function, immune regulation, and bee health at single-cell resolution.",
+        "authors": [
+          "Huiling Liu",
+          "Liang Meng",
+          "Jie Ma",
+          "Bingkun Yang",
+          "Hao Wang",
+          "Xinyu Li",
+          "Xiaohuan Mu",
+          "Li Zheng"
+        ],
+        "journal": "Insect science",
+        "published": "2025-09-11",
+        "doi": "10.1111/1744-7917.70157",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40936327/",
+        "score": 17.0,
+        "matched_terms": [
+          "gene regulatory network",
+          "grn",
+          "regulon",
+          "transcription factor"
+        ],
+        "bucket": "focus",
+        "reason": "研究问题：围绕基因调控网络、调控网络，针对该任务的关键难点给出新方案。",
+        "is_extractive": true,
+        "one_line": "基因调控网络、调控网络"
+      },
+      {
+        "uid": "pubmed:42624178",
+        "source": "pubmed",
+        "source_id": "42624178",
+        "title": "Integrative multi-omics analysis identifies an enhancer-driven ELF3-CLDN4 regulatory axis that shapes an immunosuppressive microenvironment and predicts prognosis in high-grade serous ovarian cancer.",
+        "abstract": "High-grade serous ovarian cancer (HGSOC) is marked by genomic instability, immune suppression, and poor outcome, yet enhancer-gene networks coordinating malignant epithelial programs and CD4⁺ T-cell states remain unclear. We aimed to identify enhancer-associated regulatory circuits linking tumor plasticity, CD4⁺ T-cell polarization, and prognosis in HGSOC. We integrated H3K27ac ChIP-seq, Hi-C, single-cell RNA-seq, spatial transcriptomics, TCGA-OV data, CD4⁺ T-cell eQTLs, and pharmacogenomic annotations to reconstruct cell-type-specific enhancer-gene regulatory networks. Motif enrichment, SCENIC, Louvain clustering, CellChat, pseudotime analysis, spatial deconvolution, GSVA, and survival modeling were applied. Seven-color multiplex immunofluorescence was performed in 90 primary HGSOC and 10 non-malignant ovarian tissues. HGSOC showed redistribution of H3K27ac signals toward distal regulatory regions linked to immune and tumor-cell programs. Single-cell profiling identified an aneuploid malignant epithelial compartment and a Treg-skewed CD4⁺ T-cell landscape. Integrated network analysis highlighted ELF3, FLI1, KLF4, and ZNF250 as shared hub transcription factors. Among these, an ELF3-associated enhancer-CLDN4 axis was supported by chromatin contacts and CD4⁺ T-cell eQTL evidence. eGRN-active CD4⁺ Th17 cells showed altered communication patterns, aberrant pseudotime positioning, and preferential peritumoral localization, particularly in JAK1-high spatial samples, where they co-localized with Tregs and macrophages. Multiplex immunofluorescence confirmed elevated ELF3 and CLDN4 expression in HGSOC, positive associations with Treg accumulation, inverse associations with Th17 infiltration, and correlations with poor overall survival. ELF3-high and CLDN4-high status remained independent adverse prognostic factors. An enhancer-associated ELF3-CLDN4 axis links tumor-cell regulatory plasticity with CD4⁺ T-cell immunosuppression and adverse prognosis in HGSOC.",
+        "authors": [
+          "Pingping Xu",
+          "Kun Wang",
+          "Suyan Shen",
+          "Zuofei Song"
+        ],
+        "journal": "Gene",
+        "published": "2026-08-20",
+        "doi": "10.1016/j.gene.2026.150360",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42624178/",
+        "score": 14.8,
+        "matched_terms": [
+          "gene network",
+          "gene regulatory network",
+          "grn",
+          "transcription factor"
+        ],
+        "bucket": "focus",
+        "reason": "研究问题：围绕多组学、增强子、预后，针对该任务的关键难点给出新方案。\n现状不足：相关机制尚不清楚；预后较差。\n特点优势：引入拟时序刻画动态过程。",
+        "is_extractive": true,
+        "one_line": "多组学、增强子、预后"
+      },
+      {
+        "uid": "pubmed:43133999",
+        "source": "pubmed",
+        "source_id": "43133999",
+        "title": "Organ context dominates cell identity across a multi-organ single-cell atlas of grapevine.",
+        "abstract": "How transcriptional programs defining cell identity are maintained or remodeled across organ contexts remains a fundamental question in plant biology, particularly in long-lived perennials. We generated a multi-organ single-nucleus transcriptomic atlas of the dwarf grapevine cultivar Pixie, comprising over 220 000 nuclei from nine organs across vegetative and reproductive development, each sampled in two biological replicates. We annotated 46 distinct cell types and anatomical structures, reconstructed developmental trajectories within selected cell types, and inferred gene regulatory networks at cell-type resolution. Organ identity accounted for 65% of regulon activity variance across the atlas compared with only 17% for cell type, demonstrating that organ context is the dominant driver of transcriptional variation in most shared cell types. Broadly distributed cell types including epidermis and xylem parenchyma underwent extensive organ-specific reprogramming, while companion cells maintained organ-independent regulatory programs across all nine organs, representing the stable end of a continuum of transcriptional plasticity. This finding suggests that companion cell identity is buffered against organ context, consistent with their invariant role in phloem loading. This atlas establishes a reference framework for dissecting gene regulatory network organization across organs in a perennial crop and provides a resource for cell-type-resolved functional genomics in grapevine and other woody perennials.",
+        "authors": [
+          "Maria-Sole Bonarota",
+          "Rosa Figueroa-Balderas",
+          "Noé Cochetel",
+          "Dario Cantu"
+        ],
+        "journal": "The Plant journal : for cell and molecular biology",
+        "published": "2026-12-01",
+        "doi": "10.1111/tpj.71277",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43133999/",
+        "score": 7.8,
+        "matched_terms": [
+          "gene regulatory network",
+          "regulon"
+        ],
+        "bucket": "adjacent",
+        "reason": "研究问题：围绕单细胞图谱、单细胞、图谱，针对该任务的关键难点给出新方案。\n模型功能：可推断基因调控网络。\n数据规模：220000 个细胞核。\n关键结果：调节子、图谱占 65%，对比为 17%。",
+        "is_extractive": true,
+        "one_line": "单细胞图谱、单细胞、图谱"
+      },
+      {
+        "uid": "pubmed:42546633",
+        "source": "pubmed",
+        "source_id": "42546633",
+        "title": "Gene regulatory network approach to decipher key transcriptional dynamics driving differentiation of induced pluripotent stem cells to neural lineage.",
+        "abstract": "Stem cell based approaches are increasingly studied as models for understanding neurodegenerative diseases. Despite progress, a unified mechanistic understanding of human iPSCs to neural commitment remains incomplete, due to variability in methodologies and experimental conditions, highlighting the need for a more standardized mechanistic framework. This study investigates the transcriptional landscape and regulatory mechanisms underlying the differentiation of induced pluripotent stem cells (iPSCs) towards neural commitment using three orthogonal methodologies across four scRNA seq datasets. In brief, each dataset was processed through a standard Seurat pipeline followed by identification of differentially expressed genes (DEGs) via the Wilcoxon rank-sum test. The significant transcription factors (TFs) were cross validated against the human TF catalogue and ranked accordingly. We identified 15 TFs up-regulated across datasets, and 54 TFs upregulated in three out of four datasets. Among these, ASCL1 emerged as the top candidate. The downregulation of LIN28A and SOX2 is consistent with silencing of the pluripotency network. The second part of the study involved the construction of a co -expression network through a consensus of the four datasets. The network yielded 24 co-expression modules which prioritised hub transcription factors of neural commitment. Module trait correlations were computed with WGCNA, identifying NCAM1 module as top hub. RTN regulon interference and master regulator analysis was applied as a third analysis method. The intersection resulted in identification of LCOR, MEIS3 and EBF1 as the top intramodular hub genes regulators. Current study offers a comprehensive map of key transcriptional dynamics and regulatory nodes involved in iPSC-to-NSC differentiation. This study offers insights into neural development and identifies prioritised candidates for experimental follow-up.",
+        "authors": [
+          "Ayushi Gupta",
+          "Sangeeta Singh"
+        ],
+        "journal": "Computational biology and chemistry",
+        "published": "2026-07-29",
+        "doi": "10.1016/j.compbiolchem.2026.109284",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42546633/",
+        "score": 12.5,
+        "matched_terms": [
+          "gene regulatory network",
+          "regulon",
+          "transcription factor"
+        ],
+        "bucket": "serendipity",
+        "reason": "研究问题：iPSC向神经分化机制理解不完整，需标准化框架以解析关键转录动力学。\n现状不足：方法学和实验条件差异导致对iPSC至神经分化机制理解不完整。\n方法：使用Seurat流程、Wilcoxon检验、WGCNA和RTN regulon干扰及主调节因子分析。\n模型功能：识别关键转录因子、共表达模块及枢纽基因，构建调控图谱。\n特点优势：多数据集共识构建与多方法交叉验证，确保结果稳健。\n数据规模：4个scRNA-seq数据集。\n关键结果：识别15个跨数据集上调TFs，54个在3/4数据集上调；发现ASCL1、NCAM1模块及LCOR/MEIS3/EBF1。",
+        "is_extractive": false,
+        "one_line": "基因调控网络、调控网络"
+      }
+    ]
+  },
+  {
     "date": "2026-12-08",
     "generated_at": "2026-12-08T08:45:31+00:00",
     "interest": "跨物种迁移、基因网络调控、加药后响应预测；同时保留对邻近方向和跨界方法的关注",
