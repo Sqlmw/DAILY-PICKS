@@ -75,54 +75,37 @@
 
   // 把「标签：内容」逐行的推荐理由解析成结构化段落
   var REASON_ORDER = ["研究问题", "现状不足", "方法", "模型功能", "特点优势", "数据规模", "关键结果", "局限"];
+  var REASON_LABEL = { "方法": "研究方法" };
   function parseReason(text) {
     var rows = [];
     String(text || "").split(/\n+/).forEach(function (line) {
       var m = line.match(/^([^：:]{2,10})[：:]\s*(.+)$/);
-      if (m) rows.push({ label: m[1].trim(), text: m[2].trim() });
+      if (m) {
+        var key = m[1].trim();
+        rows.push({ label: REASON_LABEL[key] || key, sortKey: key, text: m[2].trim() });
+      }
     });
     if (!rows.length) return null;
     rows.sort(function (a, b) {
-      var ia = REASON_ORDER.indexOf(a.label), ib = REASON_ORDER.indexOf(b.label);
+      var ia = REASON_ORDER.indexOf(a.sortKey), ib = REASON_ORDER.indexOf(b.sortKey);
       return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
     });
     return rows;
   }
 
-  // 匹配度：按命中兴趣词的分数换算成 0-100，榜单内相对归一
+  // 匹配度：按推荐类型分档（当前关注 > 邻近探索 > 发散推荐），档内按分数相对位置微调。
+  // 原始 score 含新鲜度加成，且发散推荐为随机抽样，直接用它归一会出现倒挂。
+  var MATCH_BAND = {
+    focus: [88, 99],
+    adjacent: [64, 84],
+    serendipity: [34, 60]
+  };
   function matchPercent(item, maxScore) {
     var s = Number(item.score);
     if (!isFinite(s) || s <= 0 || !maxScore) return null;
-    return Math.max(1, Math.min(100, Math.round((s / maxScore) * 100)));
-  }
-
-  // 生成参考文献引用格式
-  function authorsCite(item) {
-    var a = item.authors || [];
-    if (!a.length) return "Anon";
-    if (a.length === 1) return a[0];
-    return a[0] + " 等";
-  }
-  function yearOf(item) {
-    var m = String(item.published || "").match(/(19|20)\d{2}/);
-    return m ? m[0] : "n.d.";
-  }
-  function buildBibtex(item) {
-    var key = authorsCite(item).split(/\s+/)[0].replace(/[^A-Za-z]/g, "") + yearOf(item);
-    var fields = [
-      "  title = {" + (item.title || "") + "}",
-      "  author = {" + (item.authors || []).join(" and ") + "}",
-      "  journal = {" + (item.journal || "") + "}",
-      "  year = {" + yearOf(item) + "}",
-    ];
-    if (item.doi) fields.push("  doi = {" + item.doi + "}");
-    if (item.url) fields.push("  url = {" + item.url + "}");
-    return "@article{" + key + ",\n" + fields.join(",\n") + "\n}";
-  }
-  function buildApa(item) {
-    var authors = (item.authors || []).join(", ");
-    return (authors || "Anon") + " (" + yearOf(item) + "). " + (item.title || "") +
-      ". " + (item.journal || "") + (item.doi ? ". https://doi.org/" + item.doi : "") + ".";
+    var band = MATCH_BAND[item.bucket] || [30, 95];
+    var ratio = Math.max(0, Math.min(1, s / maxScore));
+    return Math.round(band[0] + (band[1] - band[0]) * ratio);
   }
 
   // 收藏悬浮窗：输入框右下角勾=完成收藏（理由可填可不填），叉=取消收藏
@@ -362,15 +345,13 @@
     link.rel = "noopener noreferrer";
     actions.appendChild(link);
 
-    var citeBtn = el("button", "cite-btn", "复制 BibTeX");
-    citeBtn.type = "button";
-    citeBtn.addEventListener("click", function () { copyText(buildBibtex(item), citeBtn); });
-    actions.appendChild(citeBtn);
-
-    var apaBtn = el("button", "cite-btn", "复制 APA");
-    apaBtn.type = "button";
-    apaBtn.addEventListener("click", function () { copyText(buildApa(item), apaBtn); });
-    actions.appendChild(apaBtn);
+    if (item.doi) {
+      var doiBtn = el("button", "cite-btn", "复制 DOI");
+      doiBtn.type = "button";
+      doiBtn.title = "复制 DOI：" + item.doi;
+      doiBtn.addEventListener("click", function () { copyText(item.doi, doiBtn); });
+      actions.appendChild(doiBtn);
+    }
     card.appendChild(actions);
     return card;
   }
