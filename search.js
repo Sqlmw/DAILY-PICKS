@@ -6,6 +6,54 @@
   var issueBtn = document.getElementById("interestBtn");
   if (issueBtn && window.__ISSUE_URL__) issueBtn.href = window.__ISSUE_URL__;
 
+  // 检索历史：与首页共用同一份本地记录
+  var SEARCH_HISTORY_KEY = "virtual-cell-search-history";
+  function loadSearchHistory() {
+    try {
+      var arr = JSON.parse(localStorage.getItem(SEARCH_HISTORY_KEY) || "[]");
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function saveSearchHistory(q) {
+    q = String(q || "").trim();
+    if (!q) return;
+    var arr = loadSearchHistory().filter(function (x) { return x !== q; });
+    arr.unshift(q);
+    if (arr.length > 10) arr = arr.slice(0, 10);
+    try { localStorage.setItem(SEARCH_HISTORY_KEY, JSON.stringify(arr)); } catch (e) { /* 忽略 */ }
+  }
+  var historyBox = document.getElementById("searchHistory");
+  function renderSearchHistory() {
+    if (!historyBox) return;
+    var arr = loadSearchHistory();
+    historyBox.innerHTML = "";
+    historyBox.hidden = !arr.length;
+    if (!arr.length) return;
+    var label = document.createElement("span");
+    label.className = "search-history-label";
+    label.textContent = "搜索历史";
+    historyBox.appendChild(label);
+    arr.forEach(function (q) {
+      var chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "search-history-chip";
+      chip.textContent = q;
+      chip.title = "重新检索：" + q;
+      chip.addEventListener("click", function () { input.value = q; run(q); });
+      historyBox.appendChild(chip);
+    });
+    var clear = document.createElement("button");
+    clear.type = "button";
+    clear.className = "search-history-clear";
+    clear.textContent = "清空";
+    clear.title = "清空搜索历史";
+    clear.addEventListener("click", function () {
+      try { localStorage.removeItem(SEARCH_HISTORY_KEY); } catch (e) { /* 忽略 */ }
+      renderSearchHistory();
+    });
+    historyBox.appendChild(clear);
+  }
+
   // 深色模式：与首页共用同一份本地偏好
   var THEME_KEY = "virtual-cell-theme";
   function initTheme() {
@@ -446,6 +494,8 @@
     query = (query || "").trim();
     if (!query) { setStatus("请输入 DOI 或文章名称", true); return; }
     input.value = query;
+    saveSearchHistory(query);
+    renderSearchHistory();
     setStatus("正在检索 " + (isDoi(query) ? "DOI " + query : "「" + query + "」") + " …");
     resultsBox.innerHTML = "";
     var token = ++runToken;
@@ -505,4 +555,5 @@
 
   var initial = new URLSearchParams(location.search).get("q") || "";
   if (initial) { input.value = initial; run(initial); }
+  renderSearchHistory();
 })();

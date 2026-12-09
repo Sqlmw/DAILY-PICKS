@@ -217,7 +217,6 @@
     var isRead = !!loadRead()[id];
 
     var top = el("div", "card-top");
-    top.appendChild(el("span", "badge", bucketLabel[item.bucket] || "推荐"));
     top.appendChild(el("span", "meta", (item.journal || "") + " · " + (item.published || "")));
     var pct = matchPercent(item, maxScore);
     if (pct !== null) {
@@ -251,17 +250,22 @@
     });
     top.appendChild(star);
 
-    var readBtn = el("button", "read-mark" + (isRead ? " read" : ""), isRead ? "✓ 已读" : "○ 未读");
-    readBtn.type = "button";
-    readBtn.title = isRead ? "标记为未读" : "标记为已读";
-    readBtn.addEventListener("click", function (ev) {
+    // 分类徽章 + 已读状态合并：点击切换已读/未读，已读时整块实心
+    var bucket = item.bucket || "focus";
+    var statusBtn = el("button", "bucket-mark " + bucket + (isRead ? " read" : ""));
+    statusBtn.type = "button";
+    statusBtn.title = isRead ? "标记为未读" : "标记为已读";
+    statusBtn.appendChild(el("span", "bucket-name", bucketLabel[bucket] || "推荐"));
+    statusBtn.appendChild(el("span", "dot-sep", "·"));
+    statusBtn.appendChild(el("span", "read-name", isRead ? "已读" : "未读"));
+    statusBtn.addEventListener("click", function (ev) {
       ev.stopPropagation();
       var marks = loadRead();
       if (marks[id]) delete marks[id]; else marks[id] = { at: new Date().toISOString() };
       saveRead(marks);
       render(document.getElementById("heroDate").textContent);
     });
-    top.appendChild(readBtn);
+    top.appendChild(statusBtn);
     top.appendChild(star); // 收藏星标固定在卡片最右侧
     card.appendChild(top);
 
@@ -453,6 +457,58 @@
 
   var interestBtn = document.getElementById("interestBtn");
   if (interestBtn) interestBtn.href = issueUrl;
+
+  // 检索历史：首页与检索页共用同一份本地记录
+  var SEARCH_HISTORY_KEY = "virtual-cell-search-history";
+  function loadSearchHistory() {
+    try {
+      var arr = JSON.parse(localStorage.getItem(SEARCH_HISTORY_KEY) || "[]");
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function saveSearchHistory(q) {
+    q = String(q || "").trim();
+    if (!q) return;
+    var arr = loadSearchHistory().filter(function (x) { return x !== q; });
+    arr.unshift(q);
+    if (arr.length > 10) arr = arr.slice(0, 10);
+    try { localStorage.setItem(SEARCH_HISTORY_KEY, JSON.stringify(arr)); } catch (e) { /* 忽略 */ }
+  }
+  var searchHistoryBox = document.getElementById("searchHistory");
+  var searchFormEl = document.querySelector(".search-form");
+  var searchInputEl = searchFormEl && searchFormEl.querySelector(".search-input");
+  function renderSearchHistory() {
+    if (!searchHistoryBox) return;
+    var arr = loadSearchHistory();
+    searchHistoryBox.innerHTML = "";
+    searchHistoryBox.hidden = !arr.length;
+    if (!arr.length) return;
+    searchHistoryBox.appendChild(el("span", "search-history-label", "搜索历史"));
+    arr.forEach(function (q) {
+      var chip = el("button", "search-history-chip", q);
+      chip.type = "button";
+      chip.title = "重新检索：" + q;
+      chip.addEventListener("click", function () {
+        if (searchInputEl) searchInputEl.value = q;
+        window.location.href = "search.html?q=" + encodeURIComponent(q);
+      });
+      searchHistoryBox.appendChild(chip);
+    });
+    var clear = el("button", "search-history-clear", "清空");
+    clear.type = "button";
+    clear.title = "清空搜索历史";
+    clear.addEventListener("click", function () {
+      try { localStorage.removeItem(SEARCH_HISTORY_KEY); } catch (e) { /* 忽略 */ }
+      renderSearchHistory();
+    });
+    searchHistoryBox.appendChild(clear);
+  }
+  if (searchFormEl) {
+    searchFormEl.addEventListener("submit", function () {
+      if (searchInputEl) saveSearchHistory(searchInputEl.value);
+    });
+  }
+  renderSearchHistory();
 
   // 深色模式切换
   var themeBtn = document.getElementById("themeBtn");

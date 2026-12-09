@@ -117,6 +117,25 @@ a { color: inherit; text-decoration: none; }
   background: var(--color-primary); color: #fff; cursor: pointer; white-space: nowrap;
 }
 .search-submit:hover { background: var(--color-primary-hover); }
+.search-history {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  margin: 10px 24px 0;
+}
+.search-history[hidden] { display: none; }
+.search-history-label { font-size: 11px; color: var(--color-text-tertiary); white-space: nowrap; }
+.search-history-chip {
+  max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: 11px; font-family: inherit; padding: 4px 12px; border-radius: 999px;
+  border: 1px solid var(--color-border); background: var(--color-card);
+  color: var(--color-text-secondary); cursor: pointer;
+}
+.search-history-chip:hover { border-color: var(--color-primary-border); color: var(--color-primary); }
+.search-history-clear {
+  font-size: 11px; font-family: inherit; padding: 4px 10px; border-radius: 999px;
+  border: 1px solid transparent; background: transparent;
+  color: var(--color-text-tertiary); cursor: pointer;
+}
+.search-history-clear:hover { color: var(--color-accent); border-color: var(--color-accent); }
 .search-hint { font-size: 11px; color: var(--color-text-tertiary); margin-top: 8px; }
 .main { max-width: var(--page-width); margin: 0 auto; padding: 24px 24px 18px; }
 .card {
@@ -133,6 +152,21 @@ a { color: inherit; text-decoration: none; }
 .focus .badge { color: var(--color-primary); }
 .adjacent .badge { color: var(--color-blue); }
 .serendipity .badge { color: var(--color-accent); }
+/* 分类徽章 + 已读状态合并标签 */
+.bucket-mark {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; font-family: inherit; padding: 3px 10px; border-radius: 999px;
+  border: 1px solid currentColor; background: transparent;
+  cursor: pointer; white-space: nowrap;
+}
+.focus .bucket-mark { color: var(--color-primary); }
+.adjacent .bucket-mark { color: var(--color-blue); }
+.serendipity .bucket-mark { color: var(--color-accent); }
+.dot-sep { opacity: .6; }
+.bucket-mark.read.focus { background: var(--color-primary); color: #fff; border-color: var(--color-primary); }
+.bucket-mark.read.adjacent { background: var(--color-blue); color: #fff; border-color: var(--color-blue); }
+.bucket-mark.read.serendipity { background: var(--color-accent); color: #fff; border-color: var(--color-accent); }
+.bucket-mark:hover { opacity: .82; }
 .meta { font-size: 11px; color: var(--color-text-tertiary); }
 .fav-star {
   margin-left: auto; width: 28px; height: 28px; border-radius: 50%;
