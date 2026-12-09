@@ -331,7 +331,7 @@
 
     var tags = el("div", "tags");
     (item.matched_terms || []).slice(0, 4).forEach(function (term) {
-      var tag = el("a", "tag", "#" + term);
+      var tag = el("a", "tag", term);
       tag.href = "search.html?q=" + encodeURIComponent(term);
       tag.title = "检索此关键词";
       tags.appendChild(tag);
