@@ -17,10 +17,54 @@ from .competitions import fetch_competitions
 from .emailer import send_digest
 from .issue import pages_url, read_interest
 from .reason import build_abstracts_batch, build_reason
-from .render import render_site, save_digest
-from .scoring import dedupe, interest_terms, score_item, select_picks
+from .render import load_history, render_site, save_digest
+from .scoring import dedupe, interest_terms, normalize_title, score_item, select_picks
 
 ROOT = Path(__file__).resolve().parent.parent
+
+
+def item_keys(item: dict) -> set[str]:
+    """一篇文献的多重标识：DOI、uid、归一化标题，任一命中即视为同一篇。"""
+    keys: set[str] = set()
+    doi = (item.get("doi") or "").strip().lower()
+    if doi:
+        keys.add(f"doi:{doi}")
+    uid = (item.get("uid") or "").strip()
+    if uid:
+        keys.add(f"uid:{uid}")
+    title_key = normalize_title(item.get("title", ""))
+    if title_key:
+        keys.add(f"title:{title_key}")
+    return keys
+
+
+def history_key_dates(history_days: list[dict]) -> dict[str, str]:
+    """历史标识 -> 最早推荐日期（兜底时按最久未推荐补回）。"""
+    result: dict[str, str] = {}
+    for day in history_days:
+        date = day.get("date", "")
+        if not date:
+            continue
+        for item in day.get("items", []):
+            for key in item_keys(item):
+                prev = result.get(key)
+                if prev is None or date < prev:
+                    result[key] = date
+    return result
+
+
+def filter_recommended(items: list[dict], key_dates: dict[str, str]) -> tuple[list[dict], list[dict]]:
+    """把候选分成（历史未推荐、历史已推荐）；已推荐项标注 _last_recommended。"""
+    fresh: list[dict] = []
+    repeated: list[dict] = []
+    for item in items:
+        hits = [key_dates[k] for k in item_keys(item) if k in key_dates]
+        if hits:
+            item["_last_recommended"] = min(hits)
+            repeated.append(item)
+        else:
+            fresh.append(item)
+    return fresh, repeated
 
 
 def run(dry_run: bool = False) -> int:
@@ -39,7 +83,28 @@ def run(dry_run: bool = False) -> int:
     for item in items:
         score_item(item, explicit, base, adjacent, negative, weights, today)
 
-    picks = select_picks(items, config, today)
+    # 历史去重：排除过去推荐过的文献，避免连续多天推同一批
+    key_dates = history_key_dates(load_history())
+    fresh, repeated = filter_recommended(items, key_dates)
+    print(f"[main] 候选 {len(items)} 篇，其中历史已推荐 {len(repeated)} 篇，可用 {len(fresh)} 篇")
+    picks = select_picks(fresh, config, today)
+
+    # 兜底：可用候选不足时，按「最久未推荐」补回，保证每天仍有 daily_picks 篇
+    wanted = config["daily_picks"]
+    if len(picks) < wanted:
+        repeated.sort(key=lambda x: x.get("_last_recommended", ""))
+        chosen_ids = {p["uid"] for p in picks}
+        bucket_order = {"focus": 0, "adjacent": 1, "serendipity": 2}
+        for item in repeated:
+            if item["uid"] in chosen_ids:
+                continue
+            item["bucket"] = "focus"
+            picks.append(item)
+            chosen_ids.add(item["uid"])
+            if len(picks) >= wanted:
+                break
+        picks.sort(key=lambda x: bucket_order.get(x.get("bucket"), 3))
+        print(f"[main] 可用候选不足，按最久未推荐补回，最终 {len(picks)} 篇")
     for item in picks:
         build_reason(item, interest)
     # 推送时批量翻译摘要（一次模型调用），前端只做展示

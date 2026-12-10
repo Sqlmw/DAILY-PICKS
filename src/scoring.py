@@ -13,15 +13,45 @@ def normalize_title(title: str) -> str:
     return re.sub(r"[^a-z0-9\u4e00-\u9fff]+", "", title.lower())
 
 
+def series_key(item: dict) -> str:
+    """近似同系列判重键：第一作者 + 标题首个方法名（去掉 +/* 等后缀）。
+
+    用于识别 FlowGRN / FlowGRN+ 这类同作者同系列的重复投稿；
+    返回空串表示无法判定（不会误伤）。
+    """
+    authors = item.get("authors") or []
+    if not authors:
+        return ""
+    first_author = re.sub(r"[^a-z0-9]", "", str(authors[0]).lower())
+    if not first_author:
+        return ""
+    title = (item.get("title") or "").strip()
+    if not title:
+        return ""
+    # 取冒号前的方法名，或标题第一个单词；去掉 + 等版本后缀
+    head = title.split(":", 1)[0] if ":" in title else title.split()[0]
+    head = re.sub(r"[^a-z0-9]", "", head.lower())
+    if len(head) < 4:
+        return ""
+    return f"{first_author}|{head}"
+
+
 def dedupe(items: list[dict]) -> list[dict]:
     seen: set[str] = set()
+    seen_series: set[str] = set()
     result: list[dict] = []
     for item in items:
         doi = item.get("doi", "").strip().lower()
         key = f"doi:{doi}" if doi else item.get("uid") or f"title:{normalize_title(item.get('title', ''))}"
         if key in seen:
             continue
+        sk = series_key(item)
+        # 同一作者的同一方法名系列只保留最先出现的一篇
+        if sk and sk in seen_series:
+            continue
         seen.add(key)
+        if sk:
+            seen_series.add(sk)
         result.append(item)
     return result
 
