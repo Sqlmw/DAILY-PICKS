@@ -561,7 +561,7 @@ html[data-theme="dark"] .fav-move { background: var(--color-card); color: var(--
   .slogan { display: none; }
   .nav { width: 100%; margin-left: 0; font-size: 12px; }
   .sep { margin: 0 8px; }
-  .hero { padding: 24px 16px 20px; }
+  .hero { padding: 24px 12px 20px; }
   .hero h1 { font-size: 22px; }
   .main { padding: 16px 12px 18px; }
   .card { padding: 15px 16px; }
@@ -576,7 +576,8 @@ html[data-theme="dark"] .fav-move { background: var(--color-card); color: var(--
   .hero-top { flex-wrap: wrap; gap: 16px; padding-right: 0; }
   .hero-copy { flex: 1 1 100%; }
   .calendar-panel { flex: 1 1 100%; width: 100%; box-sizing: border-box; }
-  .search-form { gap: 0; }
+  .search-form { gap: 0; margin: 16px 0 0; }
+  .search-history { margin: 10px 0 0; }
   .search-input { font-size: 15px; padding: 11px 16px; }
   .search-submit { font-size: 14px; padding: 11px 20px; }
 }
