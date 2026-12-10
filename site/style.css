@@ -87,20 +87,10 @@ a { color: inherit; text-decoration: none; }
 }
 .cal-empty { background: transparent; }
 .cal-cell.has-data { cursor: pointer; color: var(--color-primary); font-weight: 600; }
-.cal-cell.heat-1 { background: #d7eade; color: #2d5c4a; }
-.cal-cell.heat-2 { background: #a8d4bb; color: #1c4637; }
-.cal-cell.heat-3 { background: #6fb394; color: #fff; }
-.cal-cell.heat-4 { background: #3f8a6d; color: #fff; }
-.cal-cell.has-data:hover { box-shadow: inset 0 0 0 2px var(--color-primary); }
-.cal-cell.selected { background: var(--color-primary); color: #fff; box-shadow: none; }
+.cal-cell.has-data:hover { background: var(--color-primary-bg); }
+.cal-cell.selected { background: var(--color-primary); color: #fff; }
 .cal-cell.selected .cal-dot { background: #fff; }
 .cal-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--color-accent); flex: none; }
-.cal-legend { display: flex; align-items: center; justify-content: flex-end; gap: 4px; margin-top: 8px; font-size: 10px; color: var(--color-text-tertiary); }
-.cal-legend-box { width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--color-border-soft); }
-.cal-legend-box.heat-1 { background: #d7eade; }
-.cal-legend-box.heat-2 { background: #a8d4bb; }
-.cal-legend-box.heat-3 { background: #6fb394; }
-.cal-legend-box.heat-4 { background: #3f8a6d; }
 .search-form {
   display: flex; align-items: stretch; gap: 0; margin: 16px 24px 0;
   border: 1px solid var(--color-primary-border); border-radius: 999px; background: #fff;
@@ -594,15 +584,7 @@ html[data-theme="dark"] .cal-cell.selected,
 html[data-theme="dark"] .cal-cell.selected .cal-dot,
 html[data-theme="dark"] .text-copy.copied,
 html[data-theme="dark"] .trans-mode.active { color: var(--color-card); }
-html[data-theme="dark"] .cal-cell.heat-1 { background: #254b3e; color: #bfe3d2; }
-html[data-theme="dark"] .cal-cell.heat-2 { background: #356b56; color: #e0f5ea; }
-html[data-theme="dark"] .cal-cell.heat-3 { background: #4f9879; color: #fff; }
-html[data-theme="dark"] .cal-cell.heat-4 { background: #6cc3a0; color: #10201b; }
-html[data-theme="dark"] .cal-cell.selected { background: var(--color-primary); color: var(--color-card); box-shadow: none; }
-html[data-theme="dark"] .cal-legend-box.heat-1 { background: #254b3e; }
-html[data-theme="dark"] .cal-legend-box.heat-2 { background: #356b56; }
-html[data-theme="dark"] .cal-legend-box.heat-3 { background: #4f9879; }
-html[data-theme="dark"] .cal-legend-box.heat-4 { background: #6cc3a0; }
+html[data-theme="dark"] .cal-cell.selected { background: var(--color-primary); }
 html[data-theme="dark"] .reason {
   background: #1c2b26; color: var(--color-text); border-left-color: var(--color-primary-border);
 }

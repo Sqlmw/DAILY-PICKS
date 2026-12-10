@@ -292,7 +292,6 @@
       if (marks[id]) delete marks[id]; else marks[id] = { at: new Date().toISOString() };
       saveRead(marks);
       render(document.getElementById("heroDate").textContent);
-      if (typeof renderCalendar === "function") renderCalendar();
     });
     top.insertBefore(statusBtn, top.firstChild); // 分类 + 已读标签固定在最左侧
     top.appendChild(star); // 收藏星标固定在卡片最右侧
@@ -964,7 +963,6 @@
     calTitle.textContent = y + " 年 " + (m + 1) + " 月";
     calendar.innerHTML = "";
 
-    var marks = loadRead();
     var firstDay = new Date(y, m, 1).getDay(); // 0=周日
     var offset = (firstDay + 6) % 7; // 周一为第一列
     var daysInMonth = new Date(y, m + 1, 0).getDate();
@@ -979,13 +977,8 @@
       var cell = el("div", "cal-cell" + (hasData ? " has-data" : "") + (key === currentDate ? " selected" : ""));
       cell.appendChild(el("span", "cal-day", String(i)));
       if (hasData) {
-        var items = available[key].items || [];
-        var read = items.filter(function (it) { return !!marks[favoriteId(it)]; }).length;
-        var ratio = items.length ? read / items.length : 0;
-        var level = read === 0 ? 0 : ratio >= 1 ? 4 : ratio >= .66 ? 3 : ratio >= .34 ? 2 : 1;
-        if (level) cell.classList.add("heat-" + level);
         cell.appendChild(el("span", "cal-dot"));
-        cell.title = key + " · " + items.length + " 篇推荐 · 已读 " + read + " 篇";
+        cell.title = key + " · " + (available[key].items || []).length + " 篇推荐";
         (function (date, k) {
           cell.addEventListener("click", function (event) {
             event.stopPropagation();
