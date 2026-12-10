@@ -512,15 +512,81 @@
     statusBox.className = "search-status" + (isError ? " error" : "");
   }
 
+  // 检索结果筛选与排序
+  var resultToolbar = document.getElementById("resultToolbar");
+  var filterYear = document.getElementById("filterYear");
+  var filterSource = document.getElementById("filterSource");
+  var sortBy = document.getElementById("sortBy");
+  var resultCount = document.getElementById("resultCount");
+  var currentQuery = "";
+  var currentResults = [];
+  function fillFilterOptions(items) {
+    if (!filterYear || !filterSource) return;
+    var years = {}, sources = {};
+    items.forEach(function (it) {
+      var y = String(it.year || (it.published || "").slice(0, 4) || "").trim();
+      if (y) years[y] = 1;
+      (it.platforms || []).forEach(function (p) { sources[p] = 1; });
+    });
+    function fill(sel, keys, label) {
+      var keep = sel.value;
+      sel.innerHTML = '<option value="">全部' + label + '</option>';
+      keys.sort().reverse().forEach(function (k) {
+        var opt = document.createElement("option");
+        opt.value = k; opt.textContent = k;
+        sel.appendChild(opt);
+      });
+      sel.value = keys.indexOf(keep) >= 0 ? keep : "";
+    }
+    fill(filterYear, Object.keys(years), "年份");
+    fill(filterSource, Object.keys(sources), "来源");
+  }
+  function renderResults(items) {
+    resultsBox.innerHTML = "";
+    var frag = document.createDocumentFragment();
+    items.forEach(function (item) { frag.appendChild(renderItem(item, currentQuery)); });
+    resultsBox.appendChild(frag);
+    if (resultCount) resultCount.textContent = "显示 " + items.length + " 篇";
+    setStatus("找到 " + currentResults.length + " 篇文献" +
+      (items.length !== currentResults.length ? "，当前显示 " + items.length + " 篇" : ""));
+  }
+  function applyFilters() {
+    var y = filterYear ? filterYear.value : "";
+    var src = filterSource ? filterSource.value : "";
+    var sort = sortBy ? sortBy.value : "relevance";
+    var list = currentResults.filter(function (it) {
+      var iy = String(it.year || (it.published || "").slice(0, 4) || "").trim();
+      if (y && iy !== y) return false;
+      if (src && (it.platforms || []).indexOf(src) < 0) return false;
+      return true;
+    });
+    if (sort === "newest" || sort === "oldest") {
+      list.sort(function (a, b) {
+        var ya = Number(String(a.year || (a.published || "").slice(0, 4)).replace(/\D/g, "")) || 0;
+        var yb = Number(String(b.year || (b.published || "").slice(0, 4)).replace(/\D/g, "")) || 0;
+        return sort === "newest" ? yb - ya : ya - yb;
+      });
+    }
+    renderResults(list);
+  }
+  if (resultToolbar) {
+    [filterYear, filterSource, sortBy].forEach(function (sel) {
+      if (sel) sel.addEventListener("change", applyFilters);
+    });
+  }
+
   var runToken = 0;
   function run(query) {
     query = (query || "").trim();
     if (!query) { setStatus("请输入 DOI 或文章名称", true); return; }
     input.value = query;
+    currentQuery = query;
     saveSearchHistory(query);
     renderSearchHistory();
     setStatus("正在检索 " + (isDoi(query) ? "DOI " + query : "「" + query + "」") + " …");
     resultsBox.innerHTML = "";
+    if (resultToolbar) resultToolbar.hidden = true;
+    currentResults = [];
     var token = ++runToken;
     var merger = createMerger();
     var merged = [];
@@ -528,11 +594,10 @@
     // 渐进式：哪个平台先返回就先渲染，不必等最慢的
     function paint() {
       if (token !== runToken) return;
-      resultsBox.innerHTML = "";
-      var frag = document.createDocumentFragment();
-      merged.forEach(function (item) { frag.appendChild(renderItem(item, query)); });
-      resultsBox.appendChild(frag);
-      setStatus("找到 " + merged.length + " 篇文献");
+      currentResults = merged;
+      fillFilterOptions(merged);
+      if (resultToolbar) resultToolbar.hidden = !merged.length;
+      applyFilters();
     }
 
     var tasks = [searchEuropePmc(query), searchOpenAlex(query), searchCrossref(query)];

@@ -563,6 +563,68 @@
     });
   }
 
+  // 阅读进度：总量统计 + 每日已读热力图
+  var statsTrigger = document.getElementById("statsTrigger");
+  var statsPanel = document.getElementById("statsPanel");
+  var statsSummary = document.getElementById("statsSummary");
+  var statsHeatmap = document.getElementById("statsHeatmap");
+  function renderStats() {
+    if (!statsPanel || !statsSummary || !statsHeatmap) return;
+    var marks = loadRead(), favs = loadFavorites(), views = loadViewHistory();
+    var total = 0, readCount = 0;
+    var days = [];
+    history.forEach(function (day) {
+      var items = day.items || [];
+      var read = items.filter(function (it) { return !!marks[favoriteId(it)]; }).length;
+      total += items.length; readCount += read;
+      days.push({ date: day.date, total: items.length, read: read });
+    });
+    var pct = total ? Math.round(readCount / total * 100) : 0;
+    statsSummary.innerHTML = "";
+    [
+      ["累计推荐", total + " 篇"],
+      ["已读", readCount + " 篇（" + pct + "%）"],
+      ["收藏", Object.keys(favs).length + " 篇"],
+      ["浏览历史", views.length + " 篇"]
+    ].forEach(function (pair) {
+      var box = el("div", "stats-cell");
+      box.appendChild(el("div", "stats-num", pair[1]));
+      box.appendChild(el("div", "stats-key", pair[0]));
+      statsSummary.appendChild(box);
+    });
+    statsHeatmap.innerHTML = "";
+    if (!days.length) {
+      statsHeatmap.appendChild(el("div", "empty", "暂无推荐数据。"));
+      return;
+    }
+    days.forEach(function (d) {
+      var ratio = d.total ? d.read / d.total : 0;
+      var level = d.read === 0 ? 0 : ratio >= 1 ? 4 : ratio >= .66 ? 3 : ratio >= .34 ? 2 : 1;
+      var cell = el("div", "heat-cell level-" + level);
+      cell.title = d.date + "：" + d.read + " / " + d.total + " 篇已读";
+      cell.appendChild(el("span", "heat-day", d.date.slice(5)));
+      cell.appendChild(el("span", "heat-num", d.read + "/" + d.total));
+      statsHeatmap.appendChild(cell);
+    });
+  }
+  if (statsTrigger) {
+    statsTrigger.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      statsPanel.hidden = !statsPanel.hidden;
+      statsTrigger.textContent = statsPanel.hidden ? "阅读进度 ▸" : "阅读进度 ▾";
+      if (!statsPanel.hidden) renderStats();
+    });
+  }
+  if (statsPanel) {
+    statsPanel.addEventListener("click", function (ev) { ev.stopPropagation(); });
+    document.addEventListener("click", function () {
+      if (statsPanel && !statsPanel.hidden) {
+        statsPanel.hidden = true;
+        if (statsTrigger) statsTrigger.textContent = "阅读进度 ▸";
+      }
+    });
+  }
+
   // 收藏列表
   var favoritesBtn = document.getElementById("favoritesBtn");
   var favoritesSection = document.getElementById("favorites");

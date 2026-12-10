@@ -42,6 +42,22 @@
 
 <main class="main search-main" id="searchMain">
   <div id="searchStatus" class="search-status"></div>
+  <div class="result-toolbar" id="resultToolbar" hidden>
+    <label class="result-filter">年份
+      <select id="filterYear"><option value="">全部</option></select>
+    </label>
+    <label class="result-filter">来源
+      <select id="filterSource"><option value="">全部</option></select>
+    </label>
+    <label class="result-filter">排序
+      <select id="sortBy">
+        <option value="relevance">相关度</option>
+        <option value="newest">发表时间（新→旧）</option>
+        <option value="oldest">发表时间（旧→新）</option>
+      </select>
+    </label>
+    <span class="result-count" id="resultCount"></span>
+  </div>
   <div id="searchResults"></div>
 </main>
 
