@@ -1,140 +1,137 @@
 [
   {
     "date": "2026-12-11",
-    "generated_at": "2026-12-11T02:35:28+00:00",
+    "generated_at": "2026-12-11T13:54:15+00:00",
     "interest": "跨物种迁移、基因网络调控、加药后响应预测；同时保留对邻近方向和跨界方法的关注",
     "items": [
       {
-        "uid": "arxiv:2608.10407v1",
+        "uid": "arxiv:2611.20172v1",
         "source": "arxiv",
-        "source_id": "2608.10407v1",
-        "title": "FlowGRN+: Improving Gene Regulatory Network Inference by Spline Fitting and Manifold Projection in Conditional Flow Matching (Technical Report)",
-        "abstract": "Gene regulatory networks (GRNs) are fundamental in understanding cellular dynamics and underlying mechanisms during development and disease. Although scRNA-seq technologies have enabled the collection of vast numbers of gene expression profiles at single-cell resolution, inferring GRNs from scRNA-seq data remains a significant challenge due to high dimensionality and dropout. Recently, FlowGRN has shown promising results in reconstructing cell trajectories and inferring GRNs by applying conditional flow matching (CFM) to learn the cell dynamics. However, FlowGRN still faces limitations in the temporal coherence of reconstructed dynamics and relies on human inspection, which hinders downstream applications and reproducibility. In this paper, we propose FlowGRN+, an improved version of FlowGRN that integrates spline fitting into the CFM framework to generate more stable reference trajectories for training, thereby improving the temporal coherence of the learned dynamics. To address overshooting in spline fitting, we further introduce a projection scheme that projects spline tangents onto the local tangent space of the data manifold. We evaluate FlowGRN+ on the BEELINE benchmark and show improved trajectory smoothness with a competitive GRN inference performance. FlowGRN+ provides a practical framework for reconstructing cell trajectories and inferring GRNs from scRNA-seq data, and the insights from this work may also be useful for other CFM-based models of cellular dynamics.",
+        "source_id": "2611.20172v1",
+        "title": "From the possible to the optimal: differentiable optimization of gene regulatory networks",
+        "abstract": "Understanding the space of ``the actual and the possible'' regulatory architectures capable of realizing biological functions is one of the major challenges in biology. Optimization-based approaches can rationalize regulatory mechanisms from functional objectives and constraints, but their computational cost has limited them to finding individual solutions. Here, we introduce \\texttt{jaxgrn}, a framework that combines differentiable programming with stochastic simulations of gene regulatory networks (GRNs) to optimize thousands of networks end-to-end on GPUs. Using morphogen-driven embryonic patterning as a case study, we optimize networks for domain formation and positional information, while varying constraints on input noise, boundary precision and scaling with system size. While recovering known archetypes for scaling, we find that varying the constraints organizes optimal solutions into qualitatively distinct regimes. When optimizing domain formation, we observe phenotypic convergence across a continuum of regulatory architectures, ranging from input-driven to feedback-driven networks. When optimizing positional information, solutions are initially phenotypically diverse despite moderate variation in regulatory architecture; imposing scaling drives both phenotypic and regulatory convergence of the optimized networks onto a few recurring regulatory architectures. Our systematic approach opens the door for variational systems biology in which changing functional constraints reshape the landscape of possible phenotypes and regulatory architectures.",
         "authors": [
-          "Tsz Pan Tong",
-          "Jun Pang"
+          "Leah Friedman",
+          "Gašper Tkačik",
+          "Thomas Gregor",
+          "Paul François"
         ],
         "journal": "arXiv 预印本",
-        "published": "2026-08-11",
+        "published": "2026-11-15",
         "doi": "",
-        "url": "http://arxiv.org/abs/2608.10407v1",
-        "score": 13.0,
-        "matched_terms": [
-          "gene regulatory network",
-          "grn"
-        ],
-        "bucket": "focus",
-        "reason": "研究问题：围绕基因调控网络、调控网络，针对该任务的关键难点给出新方案。\n现状不足：仍存在挑战；已有方法仍有改进空间。\n方法：FlowGRN+、FlowGRN，将基因调控网络、调控网络、单细胞纳入统一框架。\n模型功能：可推断基因调控网络、评估候选调控关系。",
-        "is_extractive": true,
-        "one_line": "FlowGRN+ · 基因调控网络、调控网络"
-      },
-      {
-        "uid": "pubmed:42933499",
-        "source": "pubmed",
-        "source_id": "42933499",
-        "title": "Phylogenomics, spatiotemporal transcriptional dynamics and Cis-regulatory architecture underlying the Portulaca oleracea antioxidant network under extreme salinity.",
-        "abstract": "Global soil salinization severely threatens agricultural productivity. Portulaca oleracea L., an extreme xerohalophyte, displays exceptional salinity tolerance, yet the transcriptional architecture coordinating its antioxidant defenses across organs and developmental stages remains unresolved. In this study, multi-tissue high-throughput RNA-Seq, quantitative real-time PCR (qRT-PCR) validation, comparative phylogenomics across 154 plant genomes, and condition-specific gene regulatory network (GRN) modeling were integrated to characterize 436 antioxidant loci in P. oleracea. Under chronic hypersalinity (12 d), mature plants exhibited marked regulatory asymmetry: roots mounted a multi-tiered frontline defense driven by Fe/Mn-SOD (SOD2), cytosolic glutaredoxin 3 (50.24-fold induction), and class III peroxidases (PRX), whereas leaves suppressed multiple baseline peroxidase transcripts while selectively upregulating a putative secretory PRX (110.24-fold induction). Comparing developmental stages and stress durations revealed that juvenile leaves mounted a pronounced activation of glutathione-dependent pathways (GPX/GR) during acute osmotic stress, whereas adult foliage subjected to chronic salinity displayed a streamlined network consistent with catalase (CAT) post-transcriptional stabilization hypotheses and an upregulated glycine, serine, and threonine metabolic axis. GRN modeling predicted seven stress-specific candidate hub transcription factors (spanning the B3, LBD, C3H, AP2/ERF, and bHLH families), and promoter motif analysis identified a proximal GCC-rich element within salt-inducible CAT paralogs corresponding to putative AP2/ERF-binding sites. Together, these findings elucidate the organ-specific division of labor and cis-regulatory landscape underlying halotolerance in P. oleracea, providing prioritized candidate targets for engineering climate-resilient crops.",
-        "authors": [
-          "Thalliton Luiz Carvalho da Silva",
-          "Thalita Massaro Malheiros Ferreira",
-          "Letícia Fonseca Barbosa",
-          "Ítalo de Oliveira Braga",
-          "André Pereira Leão",
-          "Wellington Rangel Dos Santos",
-          "Roberto Coiti Togawa",
-          "Natália Florêncio Martins"
-        ],
-        "journal": "Plant science : an international journal of experimental plant biology",
-        "published": "2026-10-27",
-        "doi": "10.1016/j.plantsci.2026.113556",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/42933499/",
-        "score": 10.5,
-        "matched_terms": [
-          "gene regulatory network",
-          "grn",
-          "transcription factor"
-        ],
-        "bucket": "focus",
-        "reason": "研究问题：聚焦基因调控网络、调控网络、转录因子。",
-        "is_extractive": true,
-        "one_line": "当前关注方向"
-      },
-      {
-        "uid": "pubmed:42705917",
-        "source": "pubmed",
-        "source_id": "42705917",
-        "title": "The study of evolvability in gene regulatory networks.",
-        "abstract": "Evolvability refers to the capacity of biological systems to generate heritable and adaptive phenotypic variation. Theoretical work has identified general principles linking gene regulatory network (GRN) architecture, including modularity and connectivity, to the generation of such variation, whereas empirical studies have uncovered its molecular basis in specific systems. Despite these advances, the two approaches have largely developed in parallel, with direct tests of theoretically derived hypotheses remaining rare. Recent advances in single-cell omics techniques, GRN inference, and experimental perturbation methods now provide opportunities for a closer link between theory and empirical research on evolvability. Here, we synthesise the main advances on this topic and outline potentially fruitful avenues for investigating how network structure and developmental dynamics shape evolvability across systems.",
-        "authors": [
-          "Alger Jorritsma",
-          "Aaron Kiggen",
-          "Steven Van Belleghem",
-          "Pieter van den Berg"
-        ],
-        "journal": "Trends in genetics : TIG",
-        "published": "2026-09-07",
-        "doi": "10.1016/j.tig.2026.08.004",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/42705917/",
+        "url": "http://arxiv.org/abs/2611.20172v1",
         "score": 10.0,
         "matched_terms": [
           "gene regulatory network",
           "grn"
         ],
         "bucket": "focus",
-        "reason": "研究问题：围绕基因调控网络、调控网络，针对该任务的关键难点给出新方案。\n模型功能：可推断基因调控网络。",
+        "reason": "研究问题：围绕基因调控网络、调控网络，针对该任务的关键难点给出新方案。\n现状不足：仍存在挑战。\n模型功能：可模拟细胞在扰动下的响应。\n特点优势：端到端建模，简化流程。",
         "is_extractive": true,
-        "one_line": "基因调控网络、调控网络"
+        "one_line": "基因调控网络、调控网络",
+        "abstract_zh": "理解能够实现生物功能的“实际与可能”调控架构的空间，是生物学的主要挑战之一。基于优化的方法可以从功能目标和约束中合理化调控机制，但其计算成本限制了它们只能找到单个解。在这里，我们介绍了 \texttt{jaxgrn}，一个结合了可微分编程与基因调控网络（GRNs）随机模拟的框架，用于在 GPU 上端到端地优化数千个网络。以形态素驱动的胚胎模式形成为例，我们优化了网络以实现域形成和位置信息，同时改变了关于输入噪声、边界精度和随系统大小缩放的约束。在恢复已知的缩放原型的同时，我们发现改变约束将最优解组织成定性上不同的区域。在优化域形成时，我们观察到跨一系列调控架构的表型收敛，从输入驱动到反馈驱动的网络。在优化位置信息时，尽管调控架构有适度变化，解决方案最初在表型上是多样的；施加缩放驱动优化网络的表型和调控收敛到少数几个重复出现的调控架构。我们系统的方法为变分系统生物学打开了大门，即改变功能约束重塑可能表型和调控架构的景观。"
       },
       {
-        "uid": "pubmed:42927791",
-        "source": "pubmed",
-        "source_id": "42927791",
-        "title": "Direction-aware graph attention modeling and co-expression integration reveal novel core regulators of shared drought and salinity stress responses in rice leaves.",
-        "abstract": "Although differential expression analysis has identified numerous drought- and salinity-responsive genes in rice, it cannot resolve the directional, transcription factor (TF)-driven regulatory architecture underlying responses across independent drought and salinity datasets. To address this, we applied TF-Anchored Directed SiGaResNet, a signed, direction-aware graph attention residual network with a TF-anchored edge-retention rule and permutation-based validation, to RNA-seq profiles from 92 rice leaf samples (51 stress, 41 control) derived from independent drought and salinity studies. Unlike conventional correlation- or co-expression-based approaches, the framework constrains regulatory inference around TF nodes while learning directed, signed relationships through supervised graph representation learning. Differential expression analysis identified 719 genes (405 upregulated, 314 downregulated), with induced transcripts enriched in stress-response and hormone-signaling processes and repressed transcripts dominated by photosynthesis- and secondary-metabolism-related processes. The framework showed strong cross-validated classification performance (MCC = 0.78 ± 0.17; AUC = 0.95 ± 0.05). The resulting directed gene regulatory network comprised 137 nodes and 163 edges and exhibited a sparse, modular architecture (modularity = 0.77; 15 communities), with TFs significantly enriched among regulatory source nodes (P < 0.001). Hub regulators were distributed across multiple TF families, predominantly bZIP, MYB-related, and NAC. Eighteen of thirty-two prioritized TF-encoding genes were independently corroborated within stress-associated WGCNA modules, and four comparatively uncharacterized candidates (Os07g0176200, Os05g0569300, Os03g0231000, and Os02g0187700) received convergent computational support from promoter cis-element enrichment, protein functional-association topology, and leave-one-out cross-validation classification. Quantitative real-time PCR further confirmed stress-responsive expression of all four candidates under separate drought and salinity treatments, supporting their prioritization as putative candidate regulators. These findings indicate that direction- and sign-aware graph attention modeling can integrate transcriptomic information from independent drought and salinity studies to identify biologically coherent, TF-centered regulatory patterns and prioritize candidate regulators for further functional investigation, without establishing causal regulatory mechanisms.",
-        "authors": [
-          "Mahdieh Safarzadeh",
-          "Masoud Tohidfar"
-        ],
-        "journal": "Plant science : an international journal of experimental plant biology",
-        "published": "2026-10-25",
-        "doi": "10.1016/j.plantsci.2026.113551",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/42927791/",
-        "score": 7.8,
-        "matched_terms": [
-          "gene regulatory network",
-          "transcription factor"
-        ],
-        "bucket": "adjacent",
-        "reason": "研究问题：聚焦基因调控网络、调控网络、转录因子。\n模型功能：可完成细胞类型分类。\n数据规模：719 个基因。\n关键结果：AUC 为 0.95。",
-        "is_extractive": true,
-        "one_line": "邻近探索方向"
-      },
-      {
-        "uid": "arxiv:2611.02335v2",
+        "uid": "arxiv:2610.06042v1",
         "source": "arxiv",
-        "source_id": "2611.02335v2",
-        "title": "Attribution-based diagnostics for single-cell foundation models",
-        "abstract": "Single-cell RNA foundation models (scFMs) are increasingly used for in-silico biological discovery, yet predictive performance alone does not reveal whether their decisions rely on biologically meaningful signals or model-specific shortcuts. We systematically investigate post-hoc attribution of downstream predictions across two tasks: cell-type annotation using pretrained Cell2Sentence and scGPT models, and perturbation prediction using scGPT+STATE in a controlled setting. For cell annotation, we use attribution to assess whether predictions rely on established marker genes and how their relevance varies with model architecture, expression rank, and the surrounding cellular context. For perturbation prediction, we compare attribution patterns with known regulatory ground-truth in a synthetic setting to assess what they reveal about the model's learned computations. Across these tasks, attribution reveals biological feature use, contextual interactions, contributions from different input pathways, learning progression, associations with prediction quality, and potential pitfalls that are not fully captured by standard performance metrics. Experiments with complete and limited regulatory knowledge further demonstrate that conclusions drawn from attribution depend strongly on the choice of biological reference, baseline, and null model. Together, these findings highlight the value of attribution as a flexible post-hoc diagnostic for understanding model behavior, identifying potential issues, and informing the development of scFMs.",
+        "source_id": "2610.06042v1",
+        "title": "GO-Based Clustering for Learning Cluster-Level Causal Gene Regulatory Networks",
+        "abstract": "Discovery of causal relationships in high-dimensional Gene Regulatory Networks (GRN) is computationally challenging and often difficult to interpret due to dense connections. Therefore, grouping genes together into functional modules can improve tractability and biological interpretability. However, existing cluster level causal discovery methods assume access to a predefined admissible partitions, requiring the graph over clusters to be acyclic. Constructing such partitions is therefore challenging. In this work, we introduce GO-based Clustering for Causal Discovery (GO4CD), an algorithm that uses Gene Ontology (GO) to construct biologically meaningful gene partitions at multiple levels of granularity, while favoring those more likely to be admissible for causal discovery. GO4CD groups together genes participating in a shared biological process, and propagates gene annotations through the ontology hierarchy to achieve different granularity of partitions. Furthermore, we integrate GO4CD with Causal Learning over Clusters (CLOC) algorithm and evaluate recovery of true Markov equivalence class both with an oracle of conditional independencies and on simulated gene expression data using multivariate conditional independence tests. We evaluate GO4CD on multiple E.coli regulatory subnetworks and find that it is inadmissible in 18.1% of the cases, compared with 65.3-82.3% for the semantic-similarity baselines. Our results indicate that GO4CD is substantially better suited to learning causal GRNs defined over biologically meaningful gene clusters.",
         "authors": [
-          "Farnoush Rezaei Jafari",
-          "Tristan Lazard",
-          "Kenza Bouzid",
-          "Shruthi Bannur",
-          "Jeremiah Wander",
-          "Ashley Mae Conard",
-          "Stephanie Hyland",
-          "Lorin Crawford"
+          "Azlaan Mustafa Samad",
+          "Wei Zhang",
+          "Adèle H Ribeiro"
         ],
         "journal": "arXiv 预印本",
-        "published": "2026-11-02",
+        "published": "2026-10-05",
         "doi": "",
-        "url": "http://arxiv.org/abs/2611.02335v2",
-        "score": 0.8,
-        "matched_terms": [],
-        "bucket": "serendipity",
-        "reason": "研究问题：围绕基础模型、单细胞，针对该任务的关键难点给出新方案。",
+        "url": "http://arxiv.org/abs/2610.06042v1",
+        "score": 10.0,
+        "matched_terms": [
+          "gene regulatory network",
+          "grn"
+        ],
+        "bucket": "focus",
+        "reason": "研究问题：高维基因调控网络中因果关系的发现具有计算挑战性且难以解释，需将基因分组为功能模块以提高可处理性和可解释性。\n现状不足：现有聚类级因果发现方法假设访问预定义可接受分区并要求聚类图无环，构建此类分区极具挑战性。\n方法：提出GO-based Clustering for Causal Discovery (GO4CD) 算法，利用GO构建生物有意义基因分区，并通过本体层次结构传播基因注释。\n模型功能：集成GO4CD与CLOC算法，在条件独立性Oracle和模拟基因表达数据上评估真实马尔可夫等价类的恢复情况。\n特点优势：GO4CD将参与共享生物过程的基因分组，通过本体层次结构传播注释，倾向于构建更可能是因果发现可接受的分区。\n数据规模：在多个 *E. coli* 调控子网络上进行评估，使用多元条件独立性测试。\n关键结果：GO4CD在18.1%的情况下不可接受，而语义相似性基线为65.3-82.3%。",
+        "is_extractive": false,
+        "one_line": "基因调控网络、调控网络",
+        "abstract_zh": "在高维基因调控网络（GRN）中发现因果关系在计算上具有挑战性，且由于连接密集，往往难以解释。因此，将基因分组到功能模块中可以提高可处理性和生物学可解释性。然而，现有的聚类级因果发现方法假设可以访问预定义的可接受划分，要求聚类图是无环的。因此，构建这样的划分具有挑战性。在这项工作中，我们介绍了基于 GO 的因果发现聚类（GO4CD），这是一种使用基因本体论（GO）在多个粒度级别构建生物学上有意义的基因划分的算法，同时倾向于那些更有可能被因果发现接受的划分。GO4CD 将参与共同生物过程的基因分组，并通过本体层次结构传播基因注释以实现不同粒度的划分。此外，我们将 GO4CD 与聚类因果学习（CLOC）算法集成，并使用条件独立性的神谕以及使用多元条件独立性测试在模拟基因表达数据上评估真实马尔可夫等价类的恢复情况。我们在多个 E.coli 调控子网络上评估了 GO4CD，发现它在 18.1% 的情况下是不可接受的，而语义相似性基线为 65.3-82.3%。我们的结果表明，GO4CD 更适合学习定义在生物学上有意义的基因簇上的因果 GRN。"
+      },
+      {
+        "uid": "arxiv:2611.14559v1",
+        "source": "arxiv",
+        "source_id": "2611.14559v1",
+        "title": "Predicting transcriptional interactions with GrnPFN",
+        "abstract": "Combinatorial therapies offer opportunities to improve treatment efficacy and overcome therapeutic resistance, but their rational design requires understanding how combined interventions interact beyond their individual effects. Combined genetic and chemical perturbations can elicit nonadditive transcriptional responses, yet the vast number of possible combinations limits experimental characterization. Predicting these interactions is particularly challenging when few or no combinations have been measured. Here we present GrnPFN, a prior-data fitted network that predicts nonadditive transcriptional responses to combinations from single-perturbation profiles. Pretrained on simulated screens generated from random gene-regulatory networks, GrnPFN incorporates measured combinations through in-context learning without retraining. We evaluated GrnPFN in single-cell screens spanning CRISPR activation, RNA knockdown and drug combinations, using separate cells to construct model inputs, training targets and test targets. Without measured combinations in the target screen, GrnPFN outperformed gradient boosting trained on other screens. With limited combination measurements, it outperformed kernel ridge regression fitted to the same measured pairs. These advantages extended to an additional screen combining CRISPR interference with a drug. Our results demonstrate that pretraining on simulated regulatory networks enables prediction of nonadditive transcriptional interactions across perturbation modalities when experimental measurements are scarce.",
+        "authors": [
+          "Haihui Zhang"
+        ],
+        "journal": "arXiv 预印本",
+        "published": "2026-11-05",
+        "doi": "",
+        "url": "http://arxiv.org/abs/2611.14559v1",
+        "score": 7.5,
+        "matched_terms": [
+          "chemical perturbation",
+          "grn"
+        ],
+        "bucket": "focus",
+        "reason": "研究问题：聚焦调控网络、化学扰动、扰动。\n现状不足：仍存在挑战。\n方法：GrnPFN，将调控网络、化学扰动、扰动纳入统一框架。\n模型功能：可模拟细胞在扰动下的响应、评估候选调控关系。\n特点优势：性能达到当前最优或优于基线。",
         "is_extractive": true,
-        "one_line": "基础模型、单细胞"
+        "one_line": "GrnPFN",
+        "abstract_zh": "联合疗法提供了提高治疗效果和克服治疗耐药性的机会，但其合理设计需要理解联合干预措施如何在其单独作用之外相互作用。联合遗传和化学扰动可以诱发非加性转录反应，但可能组合的巨大数量限制了实验表征。当很少或没有测量组合时，预测这些相互作用尤其具有挑战性。在这里，我们介绍了 GrnPFN，一个先验数据拟合网络，它从单扰动概况预测对组合的非加性转录反应。在从随机基因调控网络生成的模拟筛选上预训练后，GrnPFN 通过上下文学习结合了测量的组合，而无需重新训练。我们在跨越 CRISPR 激活、RNA 下调和药物组合的单细胞筛选中评估了 GrnPFN，使用单独的细胞来构建模型输入、训练目标和测试目标。在目标筛选中没有测量的组合时，GrnPFN 优于在其他筛选上训练的梯度提升。在组合测量有限的情况下，它优于拟合到相同测量对的核岭回归。这些优势延伸到了一个结合 CRISPR 干扰和药物的额外筛选。我们的结果表明，在模拟调控网络上预训练使得在实验测量稀缺时能够预测跨扰动模态的非加性转录相互作用。"
+      },
+      {
+        "uid": "pubmed:42546632",
+        "source": "pubmed",
+        "source_id": "42546632",
+        "title": "GBFN: A gated bimodal fusion network leveraging foundation model embeddings for cancer drug sensitivity prediction.",
+        "abstract": "Despite recent progress in deep learning for cancer drug sensitivity prediction, many existing models still rely on task-specific representation learning or relatively simple multimodal fusion, which may limit their ability to capture complex drug-cell interactions. To address this issue, we developed GBFN, a gated bimodal fusion network for continuous IC50 prediction that integrates pretrained drug and cell-line representations. Specifically, drug embeddings were obtained from SMI-TED, whereas cell-line embeddings were derived from transcriptomic profiles using BulkFormer. These two modalities were then combined through a dimension-wise gated fusion module and used to predict IC50 values in matched drug-cell line pairs. On the CCLE-based benchmark, GBFN outperformed representative neural baselines, including GraphDRP, TGSA, and TransEDRP, and achieved the best overall performance, with an R² of 0.8714 and an RMSE of 0.8938. Moreover, ablation analysis showed that the model using drug features and cell-line expression data with gated fusion performed better than the corresponding model using direct concatenation, indicating that the improvement was associated with the fusion strategy rather than with the input modalities alone. In addition, cell-line expression data were more informative than mutation data in the present setting, and adding mutation data to the model using drug features and expression data did not further improve performance. Across major cancer types, GBFN maintained generally high cell-line-level predictive performance, and perturbation-based attribution identified biologically relevant transcriptomic programs in selected drug-cell line settings. Together, these findings support GBFN as a compact and effective framework for continuous drug response prediction.",
+        "authors": [
+          "Weijun Yang",
+          "Hongda Zhou",
+          "Xinxing Li",
+          "Zhihang Zheng",
+          "Buwen Liang"
+        ],
+        "journal": "Computational biology and chemistry",
+        "published": "2026-07-25",
+        "doi": "10.1016/j.compbiolchem.2026.109265",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42546632/",
+        "score": 6.6,
+        "matched_terms": [
+          "drug response",
+          "drug sensitivity"
+        ],
+        "bucket": "adjacent",
+        "reason": "研究问题：围绕药物敏感性、基础模型、预测，针对该任务的关键难点给出新方案。\n方法：GBFN，将药物响应、药物敏感性、基础模型纳入统一框架。\n模型功能：可预测药物响应。\n特点优势：性能达到当前最优或优于基线。",
+        "is_extractive": true,
+        "one_line": "GBFN · 药物敏感性、基础模型",
+        "abstract_zh": "尽管在癌症药物敏感性预测的深度学习方面取得了进展，但许多现有模型仍然依赖于特定任务的表示学习或相对简单的多模态融合，这可能限制了它们捕获复杂药物-细胞相互作用的能力。为了解决这个问题，我们开发了 GBFN，一个用于连续 IC50 预测的门控双模态融合网络，它集成了预训练的药物和细胞系表示。具体来说，药物嵌入是从 SMI-TED 获得的，而细胞系嵌入是使用 BulkFormer 从转录组概况推导出来的。然后通过逐维门控融合模块结合这两种模态，并用于预测匹配的药物-细胞系对中的 IC50 值。在基于 CCLE 的基准测试中，GBFN 优于代表性的神经网络基线，包括 GraphDRP、TGSA 和 TransEDRP，并取得了最佳的整体性能，R² 为 0.8714，RMSE 为 0.8938。此外，消融分析表明，使用门控融合的药物特征和细胞系表达数据的模型比使用直接连接的相应模型表现更好，表明改进与融合策略有关，而不仅仅与输入模态有关。此外，在当前设置中，细胞系表达数据比突变数据更具信息量，将突变数据添加到使用药物特征和表达数据的模型中并没有进一步提高性能。在主要癌症类型中，GBFN 保持了一般较高的细胞系级预测性能，基于扰动的归因在选定的药物-细胞系设置中识别出了生物学相关的转录组程序。总的来说，这些发现支持 GBFN 作为连续药物反应预测的紧凑且有效的框架。"
+      },
+      {
+        "uid": "arxiv:2609.29221v1",
+        "source": "arxiv",
+        "source_id": "2609.29221v1",
+        "title": "PRAXIS-VirtualCell: A Programmable and Trustworthy Framework for Agentic Virtual Cell Experiments",
+        "abstract": "Virtual cells are evolving from single-task predictive models toward programmable biological simulation systems, yet heterogeneous data, models, and validation evidence still lack a unified organizational framework. Here, we present PRAXIS-VirtualCell, a modular framework that organizes biological data, predictive models, perturbations, adapters, execution environments, and validation evidence to enable reproducible and auditable virtual experiments. The system supports cross-species tasks spanning Escherichia coli, Saccharomyces cerevisiae, and human K562 cells, while using biological contracts and evidence-aware execution to distinguish supported predictions from extrapolation and abstention. By further integrating agentic orchestration, PRAXIS-VirtualCell automatically translates natural-language questions into traceable virtual experiments, providing a unified runtime foundation for trustworthy and scalable Virtual Cell systems.",
+        "authors": [
+          "Zhenyu Ma",
+          "Xukai Jiang"
+        ],
+        "journal": "arXiv 预印本",
+        "published": "2026-09-24",
+        "doi": "",
+        "url": "http://arxiv.org/abs/2609.29221v1",
+        "score": 3.5,
+        "matched_terms": [
+          "cross-species"
+        ],
+        "bucket": "serendipity",
+        "reason": "研究问题：虚拟细胞正从单任务预测模型演变为可编程生物模拟系统，但异构数据、模型和验证证据缺乏统一组织框架。\n现状不足：现有虚拟细胞系统缺乏统一框架来组织异构数据、模型和验证证据。\n方法：PRAXIS-VirtualCell 模块化框架，组织生物数据、预测模型、扰动、适配器和执行环境。\n模型功能：支持大肠杆菌、酵母和K562细胞的跨物种任务，将自然语言问题翻译为可追踪的虚拟实验。\n特点优势：使用生物契约和证据感知执行区分支持预测与外推，集成智能编排实现可复现实验。",
+        "is_extractive": false,
+        "one_line": "PRAXIS-VirtualCell",
+        "abstract_zh": "虚拟细胞正从单任务预测模型演变为可编程的生物模拟系统，然而异构数据、模型和验证证据仍然缺乏统一的组织框架。在这里，我们介绍了 PRAXIS-VirtualCell，一个模块化框架，它组织生物数据、预测模型、扰动、适配器、执行环境和验证证据，以实现可重复和可审计的虚拟实验。该系统支持跨越大肠杆菌、酿酒酵母和人类 K562 细胞的跨物种任务，同时使用生物契约和证据感知执行来区分支持的预测与外推和放弃。通过进一步集成智能体编排，PRAXIS-VirtualCell 自动将自然语言问题转化为可追溯的虚拟实验，为可信和可扩展的虚拟细胞系统提供了统一的运行时基础。"
       }
     ]
   },
