@@ -1,0 +1,139 @@
+{
+  "date": "2026-12-11",
+  "generated_at": "2026-12-11T02:35:28+00:00",
+  "interest": "跨物种迁移、基因网络调控、加药后响应预测；同时保留对邻近方向和跨界方法的关注",
+  "items": [
+    {
+      "uid": "arxiv:2608.10407v1",
+      "source": "arxiv",
+      "source_id": "2608.10407v1",
+      "title": "FlowGRN+: Improving Gene Regulatory Network Inference by Spline Fitting and Manifold Projection in Conditional Flow Matching (Technical Report)",
+      "abstract": "Gene regulatory networks (GRNs) are fundamental in understanding cellular dynamics and underlying mechanisms during development and disease. Although scRNA-seq technologies have enabled the collection of vast numbers of gene expression profiles at single-cell resolution, inferring GRNs from scRNA-seq data remains a significant challenge due to high dimensionality and dropout. Recently, FlowGRN has shown promising results in reconstructing cell trajectories and inferring GRNs by applying conditional flow matching (CFM) to learn the cell dynamics. However, FlowGRN still faces limitations in the temporal coherence of reconstructed dynamics and relies on human inspection, which hinders downstream applications and reproducibility. In this paper, we propose FlowGRN+, an improved version of FlowGRN that integrates spline fitting into the CFM framework to generate more stable reference trajectories for training, thereby improving the temporal coherence of the learned dynamics. To address overshooting in spline fitting, we further introduce a projection scheme that projects spline tangents onto the local tangent space of the data manifold. We evaluate FlowGRN+ on the BEELINE benchmark and show improved trajectory smoothness with a competitive GRN inference performance. FlowGRN+ provides a practical framework for reconstructing cell trajectories and inferring GRNs from scRNA-seq data, and the insights from this work may also be useful for other CFM-based models of cellular dynamics.",
+      "authors": [
+        "Tsz Pan Tong",
+        "Jun Pang"
+      ],
+      "journal": "arXiv 预印本",
+      "published": "2026-08-11",
+      "doi": "",
+      "url": "http://arxiv.org/abs/2608.10407v1",
+      "score": 13.0,
+      "matched_terms": [
+        "gene regulatory network",
+        "grn"
+      ],
+      "bucket": "focus",
+      "reason": "研究问题：围绕基因调控网络、调控网络，针对该任务的关键难点给出新方案。\n现状不足：仍存在挑战；已有方法仍有改进空间。\n方法：FlowGRN+、FlowGRN，将基因调控网络、调控网络、单细胞纳入统一框架。\n模型功能：可推断基因调控网络、评估候选调控关系。",
+      "is_extractive": true,
+      "one_line": "FlowGRN+ · 基因调控网络、调控网络"
+    },
+    {
+      "uid": "pubmed:42933499",
+      "source": "pubmed",
+      "source_id": "42933499",
+      "title": "Phylogenomics, spatiotemporal transcriptional dynamics and Cis-regulatory architecture underlying the Portulaca oleracea antioxidant network under extreme salinity.",
+      "abstract": "Global soil salinization severely threatens agricultural productivity. Portulaca oleracea L., an extreme xerohalophyte, displays exceptional salinity tolerance, yet the transcriptional architecture coordinating its antioxidant defenses across organs and developmental stages remains unresolved. In this study, multi-tissue high-throughput RNA-Seq, quantitative real-time PCR (qRT-PCR) validation, comparative phylogenomics across 154 plant genomes, and condition-specific gene regulatory network (GRN) modeling were integrated to characterize 436 antioxidant loci in P. oleracea. Under chronic hypersalinity (12 d), mature plants exhibited marked regulatory asymmetry: roots mounted a multi-tiered frontline defense driven by Fe/Mn-SOD (SOD2), cytosolic glutaredoxin 3 (50.24-fold induction), and class III peroxidases (PRX), whereas leaves suppressed multiple baseline peroxidase transcripts while selectively upregulating a putative secretory PRX (110.24-fold induction). Comparing developmental stages and stress durations revealed that juvenile leaves mounted a pronounced activation of glutathione-dependent pathways (GPX/GR) during acute osmotic stress, whereas adult foliage subjected to chronic salinity displayed a streamlined network consistent with catalase (CAT) post-transcriptional stabilization hypotheses and an upregulated glycine, serine, and threonine metabolic axis. GRN modeling predicted seven stress-specific candidate hub transcription factors (spanning the B3, LBD, C3H, AP2/ERF, and bHLH families), and promoter motif analysis identified a proximal GCC-rich element within salt-inducible CAT paralogs corresponding to putative AP2/ERF-binding sites. Together, these findings elucidate the organ-specific division of labor and cis-regulatory landscape underlying halotolerance in P. oleracea, providing prioritized candidate targets for engineering climate-resilient crops.",
+      "authors": [
+        "Thalliton Luiz Carvalho da Silva",
+        "Thalita Massaro Malheiros Ferreira",
+        "Letícia Fonseca Barbosa",
+        "Ítalo de Oliveira Braga",
+        "André Pereira Leão",
+        "Wellington Rangel Dos Santos",
+        "Roberto Coiti Togawa",
+        "Natália Florêncio Martins"
+      ],
+      "journal": "Plant science : an international journal of experimental plant biology",
+      "published": "2026-10-27",
+      "doi": "10.1016/j.plantsci.2026.113556",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42933499/",
+      "score": 10.5,
+      "matched_terms": [
+        "gene regulatory network",
+        "grn",
+        "transcription factor"
+      ],
+      "bucket": "focus",
+      "reason": "研究问题：聚焦基因调控网络、调控网络、转录因子。",
+      "is_extractive": true,
+      "one_line": "当前关注方向"
+    },
+    {
+      "uid": "pubmed:42705917",
+      "source": "pubmed",
+      "source_id": "42705917",
+      "title": "The study of evolvability in gene regulatory networks.",
+      "abstract": "Evolvability refers to the capacity of biological systems to generate heritable and adaptive phenotypic variation. Theoretical work has identified general principles linking gene regulatory network (GRN) architecture, including modularity and connectivity, to the generation of such variation, whereas empirical studies have uncovered its molecular basis in specific systems. Despite these advances, the two approaches have largely developed in parallel, with direct tests of theoretically derived hypotheses remaining rare. Recent advances in single-cell omics techniques, GRN inference, and experimental perturbation methods now provide opportunities for a closer link between theory and empirical research on evolvability. Here, we synthesise the main advances on this topic and outline potentially fruitful avenues for investigating how network structure and developmental dynamics shape evolvability across systems.",
+      "authors": [
+        "Alger Jorritsma",
+        "Aaron Kiggen",
+        "Steven Van Belleghem",
+        "Pieter van den Berg"
+      ],
+      "journal": "Trends in genetics : TIG",
+      "published": "2026-09-07",
+      "doi": "10.1016/j.tig.2026.08.004",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42705917/",
+      "score": 10.0,
+      "matched_terms": [
+        "gene regulatory network",
+        "grn"
+      ],
+      "bucket": "focus",
+      "reason": "研究问题：围绕基因调控网络、调控网络，针对该任务的关键难点给出新方案。\n模型功能：可推断基因调控网络。",
+      "is_extractive": true,
+      "one_line": "基因调控网络、调控网络"
+    },
+    {
+      "uid": "pubmed:42927791",
+      "source": "pubmed",
+      "source_id": "42927791",
+      "title": "Direction-aware graph attention modeling and co-expression integration reveal novel core regulators of shared drought and salinity stress responses in rice leaves.",
+      "abstract": "Although differential expression analysis has identified numerous drought- and salinity-responsive genes in rice, it cannot resolve the directional, transcription factor (TF)-driven regulatory architecture underlying responses across independent drought and salinity datasets. To address this, we applied TF-Anchored Directed SiGaResNet, a signed, direction-aware graph attention residual network with a TF-anchored edge-retention rule and permutation-based validation, to RNA-seq profiles from 92 rice leaf samples (51 stress, 41 control) derived from independent drought and salinity studies. Unlike conventional correlation- or co-expression-based approaches, the framework constrains regulatory inference around TF nodes while learning directed, signed relationships through supervised graph representation learning. Differential expression analysis identified 719 genes (405 upregulated, 314 downregulated), with induced transcripts enriched in stress-response and hormone-signaling processes and repressed transcripts dominated by photosynthesis- and secondary-metabolism-related processes. The framework showed strong cross-validated classification performance (MCC = 0.78 ± 0.17; AUC = 0.95 ± 0.05). The resulting directed gene regulatory network comprised 137 nodes and 163 edges and exhibited a sparse, modular architecture (modularity = 0.77; 15 communities), with TFs significantly enriched among regulatory source nodes (P < 0.001). Hub regulators were distributed across multiple TF families, predominantly bZIP, MYB-related, and NAC. Eighteen of thirty-two prioritized TF-encoding genes were independently corroborated within stress-associated WGCNA modules, and four comparatively uncharacterized candidates (Os07g0176200, Os05g0569300, Os03g0231000, and Os02g0187700) received convergent computational support from promoter cis-element enrichment, protein functional-association topology, and leave-one-out cross-validation classification. Quantitative real-time PCR further confirmed stress-responsive expression of all four candidates under separate drought and salinity treatments, supporting their prioritization as putative candidate regulators. These findings indicate that direction- and sign-aware graph attention modeling can integrate transcriptomic information from independent drought and salinity studies to identify biologically coherent, TF-centered regulatory patterns and prioritize candidate regulators for further functional investigation, without establishing causal regulatory mechanisms.",
+      "authors": [
+        "Mahdieh Safarzadeh",
+        "Masoud Tohidfar"
+      ],
+      "journal": "Plant science : an international journal of experimental plant biology",
+      "published": "2026-10-25",
+      "doi": "10.1016/j.plantsci.2026.113551",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42927791/",
+      "score": 7.8,
+      "matched_terms": [
+        "gene regulatory network",
+        "transcription factor"
+      ],
+      "bucket": "adjacent",
+      "reason": "研究问题：聚焦基因调控网络、调控网络、转录因子。\n模型功能：可完成细胞类型分类。\n数据规模：719 个基因。\n关键结果：AUC 为 0.95。",
+      "is_extractive": true,
+      "one_line": "邻近探索方向"
+    },
+    {
+      "uid": "arxiv:2611.02335v2",
+      "source": "arxiv",
+      "source_id": "2611.02335v2",
+      "title": "Attribution-based diagnostics for single-cell foundation models",
+      "abstract": "Single-cell RNA foundation models (scFMs) are increasingly used for in-silico biological discovery, yet predictive performance alone does not reveal whether their decisions rely on biologically meaningful signals or model-specific shortcuts. We systematically investigate post-hoc attribution of downstream predictions across two tasks: cell-type annotation using pretrained Cell2Sentence and scGPT models, and perturbation prediction using scGPT+STATE in a controlled setting. For cell annotation, we use attribution to assess whether predictions rely on established marker genes and how their relevance varies with model architecture, expression rank, and the surrounding cellular context. For perturbation prediction, we compare attribution patterns with known regulatory ground-truth in a synthetic setting to assess what they reveal about the model's learned computations. Across these tasks, attribution reveals biological feature use, contextual interactions, contributions from different input pathways, learning progression, associations with prediction quality, and potential pitfalls that are not fully captured by standard performance metrics. Experiments with complete and limited regulatory knowledge further demonstrate that conclusions drawn from attribution depend strongly on the choice of biological reference, baseline, and null model. Together, these findings highlight the value of attribution as a flexible post-hoc diagnostic for understanding model behavior, identifying potential issues, and informing the development of scFMs.",
+      "authors": [
+        "Farnoush Rezaei Jafari",
+        "Tristan Lazard",
+        "Kenza Bouzid",
+        "Shruthi Bannur",
+        "Jeremiah Wander",
+        "Ashley Mae Conard",
+        "Stephanie Hyland",
+        "Lorin Crawford"
+      ],
+      "journal": "arXiv 预印本",
+      "published": "2026-11-02",
+      "doi": "",
+      "url": "http://arxiv.org/abs/2611.02335v2",
+      "score": 0.8,
+      "matched_terms": [],
+      "bucket": "serendipity",
+      "reason": "研究问题：围绕基础模型、单细胞，针对该任务的关键难点给出新方案。",
+      "is_extractive": true,
+      "one_line": "基础模型、单细胞"
+    }
+  ]
+}
