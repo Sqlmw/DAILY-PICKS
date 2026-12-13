@@ -1,0 +1,138 @@
+{
+  "date": "2026-12-13",
+  "generated_at": "2026-12-13T11:56:04+00:00",
+  "interest": "跨物种迁移、基因网络调控、加药后响应预测；同时保留对邻近方向和跨界方法的关注",
+  "items": [
+    {
+      "uid": "pubmed:42855009",
+      "source": "pubmed",
+      "source_id": "42855009",
+      "title": "Gene regulatory network reconstruction to decipher the molecular mechanisms governing bacteriocyte-based symbioses.",
+      "abstract": "Intracellular bacteria with beneficial roles for their hosts are present in more than 10% of all insect species. In intracellular nutritional symbioses, these symbionts are typically confined to specialized host cells known as bacteriocytes. Bacteriocytes are remarkably novel cells that arose independently and repeatedly across multiple insect lineages. They are fascinating structures, yet the molecular mechanisms regulating their development, function, and even their evolutionary origins remain largely unknown. Nonetheless, an important role for certain transcription factors in the development and homeostasis of bacteriocytes has been highlighted by several studies, hinting at the importance of the transcriptional networks regulated by them. Gene Regulatory Network (GRN) inference facilitates the discovery of regulatory interactions underlying complex biological processes, as first shown in the model species Drosophila melanogaster and subsequently successfully applied to several other insect species. Here, we propose de novo computational inference as a strategy to reconstruct GRNs of bacteriocytes. We propose that the pea aphid Acyrthosiphon pisum is best suited to establish the first comparative framework for reconstructing and analyzing GRNs that control bacteriocyte development, function, and death. This framework, in turn, can serve for evo-devo studies by extending these analyses to other aphids, to other hemipterans, and, more broadly, to other insects harboring bacteriocytes.",
+      "authors": [
+        "Erwan Cruché",
+        "Mélanie Ribeiro Lopes",
+        "Patrick Callaerts",
+        "Sergio Peignier",
+        "Federica Calevro"
+      ],
+      "journal": "Current opinion in insect science",
+      "published": "2026-10-09",
+      "doi": "10.1016/j.cois.2026.101633",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42855009/",
+      "score": 13.5,
+      "matched_terms": [
+        "gene regulatory network",
+        "grn",
+        "transcription factor"
+      ],
+      "bucket": "focus",
+      "reason": "研究问题：围绕基因调控网络、调控网络，针对该任务的关键难点给出新方案。\n现状不足：相关机制尚不清楚。\n方法：that，将基因调控网络、调控网络、转录因子纳入统一框架。",
+      "is_extractive": true,
+      "one_line": "that · 基因调控网络、调控网络"
+    },
+    {
+      "uid": "pubmed:42933499",
+      "source": "pubmed",
+      "source_id": "42933499",
+      "title": "Phylogenomics, spatiotemporal transcriptional dynamics and Cis-regulatory architecture underlying the Portulaca oleracea antioxidant network under extreme salinity.",
+      "abstract": "Global soil salinization severely threatens agricultural productivity. Portulaca oleracea L., an extreme xerohalophyte, displays exceptional salinity tolerance, yet the transcriptional architecture coordinating its antioxidant defenses across organs and developmental stages remains unresolved. In this study, multi-tissue high-throughput RNA-Seq, quantitative real-time PCR (qRT-PCR) validation, comparative phylogenomics across 154 plant genomes, and condition-specific gene regulatory network (GRN) modeling were integrated to characterize 436 antioxidant loci in P. oleracea. Under chronic hypersalinity (12 d), mature plants exhibited marked regulatory asymmetry: roots mounted a multi-tiered frontline defense driven by Fe/Mn-SOD (SOD2), cytosolic glutaredoxin 3 (50.24-fold induction), and class III peroxidases (PRX), whereas leaves suppressed multiple baseline peroxidase transcripts while selectively upregulating a putative secretory PRX (110.24-fold induction). Comparing developmental stages and stress durations revealed that juvenile leaves mounted a pronounced activation of glutathione-dependent pathways (GPX/GR) during acute osmotic stress, whereas adult foliage subjected to chronic salinity displayed a streamlined network consistent with catalase (CAT) post-transcriptional stabilization hypotheses and an upregulated glycine, serine, and threonine metabolic axis. GRN modeling predicted seven stress-specific candidate hub transcription factors (spanning the B3, LBD, C3H, AP2/ERF, and bHLH families), and promoter motif analysis identified a proximal GCC-rich element within salt-inducible CAT paralogs corresponding to putative AP2/ERF-binding sites. Together, these findings elucidate the organ-specific division of labor and cis-regulatory landscape underlying halotolerance in P. oleracea, providing prioritized candidate targets for engineering climate-resilient crops.",
+      "authors": [
+        "Thalliton Luiz Carvalho da Silva",
+        "Thalita Massaro Malheiros Ferreira",
+        "Letícia Fonseca Barbosa",
+        "Ítalo de Oliveira Braga",
+        "André Pereira Leão",
+        "Wellington Rangel Dos Santos",
+        "Roberto Coiti Togawa",
+        "Natália Florêncio Martins"
+      ],
+      "journal": "Plant science : an international journal of experimental plant biology",
+      "published": "2026-10-27",
+      "doi": "10.1016/j.plantsci.2026.113556",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42933499/",
+      "score": 10.5,
+      "matched_terms": [
+        "gene regulatory network",
+        "grn",
+        "transcription factor"
+      ],
+      "bucket": "focus",
+      "reason": "研究问题：Portulaca oleracea 抗氧化防御的转录组架构在跨器官和发育阶段中如何协调？\n现状不足：Portulaca oleracea 抗氧化防御的跨器官及发育阶段转录组架构尚未明确。\n方法：多组织高通量 RNA-Seq、qRT-PCR、比较系统发育组学及条件特异性基因调控网络建模。\n模型功能：预测 7 个应激特异性候选枢纽转录因子，识别启动子 GCC 富集基序。\n特点优势：结合系统发育组学与 GRN 建模，揭示根叶防御策略差异及代谢轴变化。\n数据规模：154 个植物基因组，436 个抗氧化位点。\n关键结果：根部胞质谷胱甘肽还原酶 3 诱导 50.24 倍，分泌型 PRX 诱导 110.24 倍。",
+      "is_extractive": false,
+      "one_line": "当前关注方向"
+    },
+    {
+      "uid": "pubmed:43169274",
+      "source": "pubmed",
+      "source_id": "43169274",
+      "title": "Comparative gene regulatory network mapping of Brassicaceae members with differential drought tolerance.",
+      "abstract": "Many crops are drought-sensitive, while some of their wild relatives are more tolerant. The molecular basis for this differential stress resistance among closely related species remains unclear. To elucidate the regulatory architecture driving these differences, we compared the drought-sensitive Arabidopsis thaliana (Ath) with its tolerant relatives, Arabidopsis lyrata (Aly) and Eutrema salsugineum (Esa), by mapping their drought-responsive gene regulatory networks (GRNs) using yeast one-hybrid. Comparative analysis revealed that the tolerant species share greater regulatory similarity and exhibit higher network connectivity. An Esa-specific expansion of bZIP TF interactions and binding motifs in drought-responsive genes was observed. Ath gained a susceptibility-linked GBF3-CYP707A1 edge, whereas Esa acquired tolerance-associated ABF-mTERF10 interactions. Furthermore, we uncovered an uncharacterized role for ASIL2 in stress response and TFs that likely contribute to the \"stress-primed\" state of tolerant species. Our work provides a framework for comparative GRN mapping and a resource for improving drought tolerance in crops.",
+      "authors": [
+        "Ramakrishnan Pandiarajan",
+        "Chung-Wen Lin",
+        "Mayra A Sauer",
+        "Simin T Rothballer",
+        "Nora Marin-de la Rosa",
+        "Patrick Schwehn",
+        "Eleftheria C Papadopoulou",
+        "Benedikt Mairhörmann"
+      ],
+      "journal": "iScience",
+      "published": "2026-12-03",
+      "doi": "10.1016/j.isci.2026.118388",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43169274/",
+      "score": 10.0,
+      "matched_terms": [
+        "gene regulatory network",
+        "grn"
+      ],
+      "bucket": "focus",
+      "reason": "研究问题：围绕基因调控网络、调控网络，针对该任务的关键难点给出新方案。\n现状不足：相关机制尚不清楚。\n关键结果：F1 为 0。",
+      "is_extractive": true,
+      "one_line": "基因调控网络、调控网络"
+    },
+    {
+      "uid": "pubmed:42927791",
+      "source": "pubmed",
+      "source_id": "42927791",
+      "title": "Direction-aware graph attention modeling and co-expression integration reveal novel core regulators of shared drought and salinity stress responses in rice leaves.",
+      "abstract": "Although differential expression analysis has identified numerous drought- and salinity-responsive genes in rice, it cannot resolve the directional, transcription factor (TF)-driven regulatory architecture underlying responses across independent drought and salinity datasets. To address this, we applied TF-Anchored Directed SiGaResNet, a signed, direction-aware graph attention residual network with a TF-anchored edge-retention rule and permutation-based validation, to RNA-seq profiles from 92 rice leaf samples (51 stress, 41 control) derived from independent drought and salinity studies. Unlike conventional correlation- or co-expression-based approaches, the framework constrains regulatory inference around TF nodes while learning directed, signed relationships through supervised graph representation learning. Differential expression analysis identified 719 genes (405 upregulated, 314 downregulated), with induced transcripts enriched in stress-response and hormone-signaling processes and repressed transcripts dominated by photosynthesis- and secondary-metabolism-related processes. The framework showed strong cross-validated classification performance (MCC = 0.78 ± 0.17; AUC = 0.95 ± 0.05). The resulting directed gene regulatory network comprised 137 nodes and 163 edges and exhibited a sparse, modular architecture (modularity = 0.77; 15 communities), with TFs significantly enriched among regulatory source nodes (P < 0.001). Hub regulators were distributed across multiple TF families, predominantly bZIP, MYB-related, and NAC. Eighteen of thirty-two prioritized TF-encoding genes were independently corroborated within stress-associated WGCNA modules, and four comparatively uncharacterized candidates (Os07g0176200, Os05g0569300, Os03g0231000, and Os02g0187700) received convergent computational support from promoter cis-element enrichment, protein functional-association topology, and leave-one-out cross-validation classification. Quantitative real-time PCR further confirmed stress-responsive expression of all four candidates under separate drought and salinity treatments, supporting their prioritization as putative candidate regulators. These findings indicate that direction- and sign-aware graph attention modeling can integrate transcriptomic information from independent drought and salinity studies to identify biologically coherent, TF-centered regulatory patterns and prioritize candidate regulators for further functional investigation, without establishing causal regulatory mechanisms.",
+      "authors": [
+        "Mahdieh Safarzadeh",
+        "Masoud Tohidfar"
+      ],
+      "journal": "Plant science : an international journal of experimental plant biology",
+      "published": "2026-10-25",
+      "doi": "10.1016/j.plantsci.2026.113551",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42927791/",
+      "score": 7.8,
+      "matched_terms": [
+        "gene regulatory network",
+        "transcription factor"
+      ],
+      "bucket": "adjacent",
+      "reason": "研究问题：聚焦基因调控网络、调控网络、转录因子。\n模型功能：可完成细胞类型分类。\n数据规模：719 个基因。\n关键结果：AUC 为 0.95。",
+      "is_extractive": true,
+      "one_line": "邻近探索方向"
+    },
+    {
+      "uid": "rss:Nature Methods:https://www.nature.com/articles/s41592-026-03405-2",
+      "source": "journal",
+      "source_id": "Nature Methods:https://www.nature.com/articles/s41592-026-03405-2",
+      "title": "Toward plant single-cell metabolomics atlases",
+      "abstract": "<p>Nature Methods, Published online: 10 December 2026; <a href=\"https://www.nature.com/articles/s41592-026-03405-2\">doi:10.1038/s41592-026-03405-2</a></p>This Perspective surveys tools for single-cell metabolomics, proposes quality checks that such experiments should incorporate and outlines directions for future development in the field.",
+      "authors": [],
+      "journal": "Nature Methods",
+      "published": "2026-12-10",
+      "doi": "",
+      "url": "https://www.nature.com/articles/s41592-026-03405-2",
+      "score": 0.857,
+      "matched_terms": [],
+      "bucket": "serendipity",
+      "reason": "研究问题：围绕单细胞、图谱，针对该任务的关键难点给出新方案。",
+      "is_extractive": true,
+      "one_line": "单细胞、图谱"
+    }
+  ]
+}
