@@ -1,0 +1,129 @@
+{
+  "date": "2026-12-14",
+  "generated_at": "2026-12-14T00:52:03+00:00",
+  "interest": "跨物种迁移、基因网络调控、加药后响应预测；同时保留对邻近方向和跨界方法的关注",
+  "items": [
+    {
+      "uid": "arxiv:2608.10407v1",
+      "source": "arxiv",
+      "source_id": "2608.10407v1",
+      "title": "FlowGRN+: Improving Gene Regulatory Network Inference by Spline Fitting and Manifold Projection in Conditional Flow Matching (Technical Report)",
+      "abstract": "Gene regulatory networks (GRNs) are fundamental in understanding cellular dynamics and underlying mechanisms during development and disease. Although scRNA-seq technologies have enabled the collection of vast numbers of gene expression profiles at single-cell resolution, inferring GRNs from scRNA-seq data remains a significant challenge due to high dimensionality and dropout. Recently, FlowGRN has shown promising results in reconstructing cell trajectories and inferring GRNs by applying conditional flow matching (CFM) to learn the cell dynamics. However, FlowGRN still faces limitations in the temporal coherence of reconstructed dynamics and relies on human inspection, which hinders downstream applications and reproducibility. In this paper, we propose FlowGRN+, an improved version of FlowGRN that integrates spline fitting into the CFM framework to generate more stable reference trajectories for training, thereby improving the temporal coherence of the learned dynamics. To address overshooting in spline fitting, we further introduce a projection scheme that projects spline tangents onto the local tangent space of the data manifold. We evaluate FlowGRN+ on the BEELINE benchmark and show improved trajectory smoothness with a competitive GRN inference performance. FlowGRN+ provides a practical framework for reconstructing cell trajectories and inferring GRNs from scRNA-seq data, and the insights from this work may also be useful for other CFM-based models of cellular dynamics.",
+      "authors": [
+        "Tsz Pan Tong",
+        "Jun Pang"
+      ],
+      "journal": "arXiv 预印本",
+      "published": "2026-08-11",
+      "doi": "",
+      "url": "http://arxiv.org/abs/2608.10407v1",
+      "score": 13.0,
+      "matched_terms": [
+        "gene regulatory network",
+        "grn"
+      ],
+      "bucket": "focus",
+      "reason": "研究问题：FlowGRN在重建动力学的时间一致性和可重复性方面存在局限。\n现状不足：FlowGRN面临重建动力学时间一致性的局限，且依赖人工检查。\n方法：提出FlowGRN+，将样条拟合集成到CFM框架，并引入投影方案。\n模型功能：从scRNA-seq数据重建细胞轨迹并推断基因调控网络，提供实用框架。\n特点优势：生成更稳定的参考轨迹，解决过冲问题，提高时间一致性。\n关键结果：改进了轨迹平滑度，保持了具有竞争力的GRN推断性能。",
+      "is_extractive": false,
+      "one_line": "FlowGRN+ · 基因调控网络、调控网络"
+    },
+    {
+      "uid": "pubmed:42705917",
+      "source": "pubmed",
+      "source_id": "42705917",
+      "title": "The study of evolvability in gene regulatory networks.",
+      "abstract": "Evolvability refers to the capacity of biological systems to generate heritable and adaptive phenotypic variation. Theoretical work has identified general principles linking gene regulatory network (GRN) architecture, including modularity and connectivity, to the generation of such variation, whereas empirical studies have uncovered its molecular basis in specific systems. Despite these advances, the two approaches have largely developed in parallel, with direct tests of theoretically derived hypotheses remaining rare. Recent advances in single-cell omics techniques, GRN inference, and experimental perturbation methods now provide opportunities for a closer link between theory and empirical research on evolvability. Here, we synthesise the main advances on this topic and outline potentially fruitful avenues for investigating how network structure and developmental dynamics shape evolvability across systems.",
+      "authors": [
+        "Alger Jorritsma",
+        "Aaron Kiggen",
+        "Steven Van Belleghem",
+        "Pieter van den Berg"
+      ],
+      "journal": "Trends in genetics : TIG",
+      "published": "2026-09-07",
+      "doi": "10.1016/j.tig.2026.08.004",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42705917/",
+      "score": 10.0,
+      "matched_terms": [
+        "gene regulatory network",
+        "grn"
+      ],
+      "bucket": "focus",
+      "reason": "研究问题：围绕基因调控网络、调控网络，针对该任务的关键难点给出新方案。\n模型功能：可推断基因调控网络。",
+      "is_extractive": true,
+      "one_line": "基因调控网络、调控网络"
+    },
+    {
+      "uid": "pubmed:43179360",
+      "source": "pubmed",
+      "source_id": "43179360",
+      "title": "Molecular Mechanisms of Neural Crest Development and Methodological Interventions.",
+      "abstract": "The neural crest is a transient, multipotent cell population unique to vertebrates, known as the \"fourth germ layer\" for its key contribution to craniofacial, cardiac, peripheral nervous system, and pigment lineages. Its emergence is driven by a hierarchical gene regulatory network that integrates graded inductive signals at the neural plate border, with epigenetic priming, epithelial-to-mesenchymal transition (EMT), collective migration, and lineage-specific differentiation. This overview synthesizes current concepts on neural crest induction and specification, chromatin-based regulation of identity, molecular and biomechanical logic of EMT and delamination, and interplay between contact-mediated behaviors and long-range guidance cues that orchestrate migration through complex embryonic microenvironments. We further contextualize these mechanisms within the methodological toolbox described in Part 1 of this volume, including chick in ovo electroporation, ex vivo mouse embryo culture, whole-mount in situ hybridization and immunostaining, microenvironmental modulation using bead implantation, three-dimensional reconstruction, generation of transgenic zebrafish reporters, chromatin accessibility profiling using ATAC-seq, and a practical single-cell computational analysis pipeline. Together, these approaches enable causal, multiscale interrogation of neural crest biology and provide a mechanistic foundation for Part 2, which addresses neural crest cell development in the context of disease models and regenerative interventions.",
+      "authors": [
+        "Hisayoshi Yoshizaki"
+      ],
+      "journal": "Methods in molecular biology (Clifton, N.J.)",
+      "published": "2027-01-01",
+      "doi": "10.1007/978-1-0716-5679-2_1",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43179360/",
+      "score": 8.5,
+      "matched_terms": [
+        "chromatin accessibility",
+        "gene regulatory network"
+      ],
+      "bucket": "focus",
+      "reason": "研究问题：综述神经嵴诱导、规范、EMT及迁移的分子机制，整合多尺度因果探究方法。\n方法：鸡原位电转、体外小鼠胚胎培养、ATAC-seq、单细胞计算分析管道及3D重建。\n模型功能：实现对神经嵴生物学的因果、多尺度探究，为疾病模型和再生干预提供机制基础。\n特点优势：整合原位电转、ATAC-seq及单细胞分析，实现因果、多尺度神经嵴生物学探究。",
+      "is_extractive": false,
+      "one_line": "发育"
+    },
+    {
+      "uid": "pubmed:43172223",
+      "source": "pubmed",
+      "source_id": "43172223",
+      "title": "Heimdall: Disentangling tokenizer design in single-cell foundation models.",
+      "abstract": "Foundation models for single-cell RNA sequencing (scRNA-seq) are increasingly being used, yet their performance depends on how cells are tokenized. Single-cell data lack a canonical tokenization scheme, leaving choices in single-cell foundation models (scFMs) heuristic and difficult to evaluate. We introduce Heimdall, a unified framework for dissecting and redesigning scFM tokenizers. By decomposing tokenization into modules, Heimdall identifies components contributing to robust generalization and enables principled tokenizer design. Using a minimal transformer backbone, we find that tokenizer design affects cross-tissue, cross-species, and cross-gene-panel generalization and reverse perturbation prediction. Rather than identifying a globally optimal tokenizer, Heimdall reveals that robust transfer depends on a small set of design axes, especially gene identity, expression encoding, and ordering, that expose different biological priors to the model. Their importance varies across tasks and training regimes, highlighting tokenization as an interacting component of scFM generalization. These findings provide design principles and reusable infrastructure for more robust scFMs.",
+      "authors": [
+        "Ellie Haber",
+        "Shahul Alam",
+        "Nicholas Ho",
+        "Renming Liu",
+        "Evan Trop",
+        "Shaoheng Liang",
+        "Muyu Yang",
+        "Spencer Krieger"
+      ],
+      "journal": "Cell genomics",
+      "published": "2026-12-11",
+      "doi": "10.1016/j.xgen.2026.101458",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43172223/",
+      "score": 5.157,
+      "matched_terms": [
+        "cross-species"
+      ],
+      "bucket": "adjacent",
+      "reason": "研究问题：围绕基础模型、单细胞，针对该任务的关键难点给出新方案。\n方法：Heimdall，将跨物种、基础模型、扰动纳入统一框架。\n模型功能：可评估候选调控关系。\n特点优势：统一框架，兼顾多类信息；具备跨物种或跨细胞系泛化能力；鲁棒性较好。",
+      "is_extractive": true,
+      "one_line": "Heimdall · 基础模型、单细胞"
+    },
+    {
+      "uid": "arxiv:2612.08567v1",
+      "source": "arxiv",
+      "source_id": "2612.08567v1",
+      "title": "KQE-FM: a training-free quantum foundation model for reproducible single-cell discovery",
+      "abstract": "Single-cell foundation models are pretrained on millions of cells, yet their reproducibility remains largely untested. Here we show that a foundation model for cells need not be trained at scale and should not be judged by accuracy alone. We introduce KQE-FM, a training-free quantum foundation model built from a single exact decomposition of 2,990,000 cells across 13 atlases and paired with an entanglement-free quantum encoding. When run twice on three new atlases, trained models gave inconsistent results: with Universal Cell Embeddings (UCE), 87.5% of brain nuclei lost all 15 of their nearest neighbors. In contrast, KQE-FM produced identical neighbors, clusters and markers, while achieving the highest zero-shot accuracy across all three atlases (adjusted mutual information 0.81 to 0.95). It also outperformed a trained classifier in cell-label transfer, retained its accuracy on a brain atlas using just 5% of sequencing reads, and kept cell types well separated despite outliers.",
+      "authors": [
+        "Henry Han"
+      ],
+      "journal": "arXiv 预印本",
+      "published": "2026-12-05",
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.08567v1",
+      "score": 1.6,
+      "matched_terms": [],
+      "bucket": "serendipity",
+      "reason": "研究问题：围绕基础模型、单细胞，针对该任务的关键难点给出新方案。\n方法：KQE-FM，将基础模型、细胞嵌入、单细胞纳入统一框架。\n模型功能：可完成细胞类型分类。\n特点优势：性能达到当前最优或优于基线；具备跨物种或跨细胞系泛化能力。\n数据规模：2,990,000 个细胞。",
+      "is_extractive": true,
+      "one_line": "KQE-FM · 基础模型、单细胞"
+    }
+  ]
+}
