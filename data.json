@@ -1,133 +1,143 @@
 [
   {
     "date": "2026-12-16",
-    "generated_at": "2026-12-16T11:11:06+00:00",
+    "generated_at": "2026-12-16T19:29:16+00:00",
     "interest": "跨物种迁移、基因网络调控、加药后响应预测；同时保留对邻近方向和跨界方法的关注",
     "items": [
       {
-        "uid": "pubmed:43193895",
-        "source": "pubmed",
-        "source_id": "43193895",
-        "title": "External biological validation of foundation-model gene regulatory networks: perturbation bridging, ChIP-Seq binding support, and essential-gene agreement.",
-        "abstract": "Gene regulatory network (GRN) inference from single-cell foundation models produces dense attention-derived edge rankings, yet evaluation typically relies on a single reference database whose biases are poorly characterized. No systematic framework exists for testing these edges against multiple independent sources of biological evidence. We present a three-modality external validation framework that tests foundation-model GRNs against functional perturbation evidence from Perturb-seq, physical binding data from five ChIP-seq atlases, and phenotypic dependencies from genome-wide CRISPR screens (DepMap). For perturbation bridging, attention-derived edges reach 87.4 × enrichment over random against canonical references, but only 24.3% of perturbations carry nonzero recall and cross-regime rank agreement is weak (Spearman ρ = 0.449, 95% bootstrap CI [ - 0.15, 0.86]). An in-silico-perturbation edge source derived from the same model recovers substantially more perturbation-supported edges than attention (768 vs. 182 against the canonical reference; 25 vs. 4 against an independent reference) at comparable per-edge enrichment, although absolute precision stays low. A second foundation model (Geneformer) and classical baselines (co-expression, GRNBoost2) behave similarly, so the pattern is not specific to scGPT. For ChIP-seq support, a method-conditioned null finds 11 of 30 method-atlas pairs significant (both ENCODE atlases; enrichment 1.24-1.48 × ), but a source-conditioned null removes all significance, revealing null-family dependence. For essential-gene agreement, immune-tissue DepMap data (release 25Q3) show enrichment of Polycomb regulators EZH2 and SUZ12 (lineage-conditioned dependency-prevalence permutation z = 5.51 and 5.11; Benjamini-Hochberg q = 0.016), while lung and kidney yield no significant TFs. External support for foundation-model GRNs is narrow, tissue-specific, and highly sensitive to methodological choices, and these properties hold across a panel of eight foundation models spanning six architectures-no model recovers regulatory edges above chance by more than a slim margin, and the best models are statistically indistinguishable-and are matched by classical baselines. The validation modalities are largely non-redundant-two of three pairwise correlations are near zero and no individual edge is corroborated by more than one modality-meaning single-reference evaluation is unreliable. We propose a standardized \"external validation card\"-reported both per method and, in a more granular form, per individual edge-for multi-modal reporting as a practical step toward more honest GRN assessment. Not applicable.",
+        "uid": "arxiv:2610.22126v1",
+        "source": "arxiv",
+        "source_id": "2610.22126v1",
+        "title": "Causal Integrated Gradients: Scalable Feature Attribution Along Causal Paths",
+        "abstract": "Existing feature attribution methods that account for feature dependencies do not scale to high dimensions. We propose causal integrated gradients (CIG) and causal expected gradients (CEG), which extend integrated gradients to incorporate prior causal structure among input features while retaining its computational efficiency and, under conditions on the causal graph, its axiomatic guarantees. In many settings, some causal structure between features is already known, for example, that a transcription factor causally regulates a target gene's expression. Yet existing gradient-based methods cannot exploit this structure, instead crediting a feature's downstream effects over its true upstream cause, such as ranking the target gene above the transcription factor that regulates it. Our key idea is to embed this causal structure by routing the integration path along the causal graph. The method thereby decomposes each feature's attribution into a direct effect and effects mediated through its causal descendants. We evaluate CIG in three settings of increasing realism. First, on a synthetic benchmark with a known causal model, CIG's attributions best match the ground-truth causal effect from Pearl's do-calculus, matching the accuracy of causal Shapley values at a fraction of the computational cost. Second, on simulated single-cell gene expression data with a known gene regulatory network (Dyngen), CIG most accurately recovers the transcription factors driving the simulation. Third, on real interferon-$β$ stimulation data, where only an approximate causal graph is available, CIG better prioritizes the transcription factors driving the measured response than DeepSHAP and integrated gradients. Together, these results show that incorporating causal structure into gradient-based attributions recovers upstream drivers that existing methods miss, without sacrificing scalability.",
         "authors": [
-          "Ihor Kendiukhov"
+          "Joran Michiels",
+          "Anis Ismail",
+          "Maarten De Vos",
+          "Alejandro Sifrim"
         ],
-        "journal": "BMC bioinformatics",
-        "published": "2026-12-10",
-        "doi": "10.1186/s12859-026-06764-x",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/43193895/",
-        "score": 11.014,
-        "matched_terms": [
-          "gene regulatory network",
-          "grn"
-        ],
-        "bucket": "focus",
-        "reason": "研究问题：解决单细胞基础模型GRN评估依赖单一参考数据库偏差不明的问题，缺乏多源生物证据验证框架。\n现状不足：现有评估依赖单一参考数据库且偏差不明，缺乏系统框架测试GRN边与多个独立生物证据。\n方法：提出三模态外部验证框架，结合Perturb-seq功能扰动、5个ChIP-seq图谱物理结合及DepMap表型依赖性。\n模型功能：测试基础模型GRN边与Perturb-seq、ChIP-seq和DepMap数据的匹配度，输出多模态验证结果。\n特点优势：提出标准化“外部验证卡”支持多模态报告，揭示零族依赖性，区分方法与源条件化零假设。\n数据规模：使用8个基础模型、5个ChIP-seq图谱、DepMap免疫组织25Q3版本及Perturb-seq数据。\n关键结果：注意力边富集87.4倍，仅24.3%扰动有非零召回，Spearman ρ=0.449；ChIP-seq ENCODE富集1.24-1.48倍。\n局限：外部支持狭窄组织特异性，对方法选择敏感，无模型恢复超过随机水平，验证模态非冗余。",
-        "is_extractive": false,
-        "one_line": "基因调控网络、调控网络、扰动"
-      },
-      {
-        "uid": "pubmed:43186140",
-        "source": "pubmed",
-        "source_id": "43186140",
-        "title": "Evolutionary emergence and turnover of the sex-determining locus.",
-        "abstract": "Reproduction in most multicellular organisms involves two sexes, yet how two discrete sexes arise and remain stably maintained in genomes with many recombining autosomal loci remains unresolved. Previous theories have identified selective forces that can generate divergence in a sex-related trait, but their single-locus assumptions conflict with empirical evidence that sexual differentiation typically involves numerous autosomal genes whose linkage is continuously broken by recombination. Here, we develop an evolutionary model of gene regulatory networks (GRNs) and show that disruptive selection favoring complementary mating phenotypes can drive the evolution of a bistable developmental architecture producing two stable sexual phenotypes, together with a master sex-determining locus that biases development toward one or the other. Once such a bistable GRN evolves, the identity of the master regulator becomes flexible, enabling turnover of sex-determining loci without disrupting sexual differentiation. Our results provide a general mechanism for the origin, robustness, and evolutionary lability of sex-determination systems, linking classical theories of divergence in individual sex-related traits to the emergence of developmental bistability across multiple traits through the evolution of gene regulatory networks.",
-        "authors": [
-          "Takahiro Sakamoto",
-          "Hideki Innan"
-        ],
-        "journal": "Proceedings of the National Academy of Sciences of the United States of America",
-        "published": "2026-12-14",
-        "doi": "10.1073/pnas.2635232123",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/43186140/",
-        "score": 8.071,
-        "matched_terms": [
-          "gene regulatory network",
-          "grn"
-        ],
-        "bucket": "focus",
-        "reason": "研究问题：聚焦基因调控网络、调控网络、器官。\n特点优势：鲁棒性较好。",
-        "is_extractive": true,
-        "one_line": "当前关注方向"
-      },
-      {
-        "uid": "pubmed:42760772",
-        "source": "pubmed",
-        "source_id": "42760772",
-        "title": "Zfp462 Regulates the Pluripotency of Embryonic Stem Cells by Cooperating with the Core Transcriptional Network.",
-        "abstract": "Zinc finger PBX1-interacting protein (Zfp462/Zfpip), a vertebrate-specific C2H2-type transcription factor, plays an essential role in early embryogenesis and the maintenance of embryonic stem cell (ESC) pluripotency. While previous studies have largely focused on its repressive functions, its potential role in transcriptional activation has remained unclear. In this study, we demonstrate that Zfp462 knockout (KO) impairs ESC self-renewal and disrupts the expression of pluripotency-associated and developmental genes. Luciferase reporter assays showed that Zfp462 overexpression increased Oct4 (also known as Pou5f1) promoter activity, whereas Zfp462 KO reduced its activity, supporting a role for Zfp462 in transcriptional activation. Integrative multiomics analyses reveal that Zfp462 is functionally integrated into the ESC core pluripotency module and cooperates with Oct4, Sox2, and Nanog to activate pluripotency-associated genes. Together, these findings reveal a critical role for Zfp462 in ESC pluripotency and establish it as a novel regulator within the pluripotency gene regulatory network.",
-        "authors": [
-          "Meng Yu",
-          "Yi Yang",
-          "Chunlin Chen",
-          "Jiaqi Wang",
-          "Wubin Yang",
-          "Ran Yang",
-          "Yixiao Xu",
-          "Fengsheng Wang"
-        ],
-        "journal": "Cellular reprogramming",
-        "published": "2026-09-18",
-        "doi": "10.1177/21524971261489113",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/42760772/",
+        "journal": "arXiv 预印本",
+        "published": "2026-10-15",
+        "doi": "",
+        "url": "http://arxiv.org/abs/2610.22126v1",
         "score": 7.0,
         "matched_terms": [
           "gene regulatory network",
           "transcription factor"
         ],
         "bucket": "focus",
-        "reason": "研究问题：聚焦基因调控网络、调控网络、转录因子。\n现状不足：相关机制尚不清楚。",
+        "reason": "研究问题：聚焦基因调控网络、调控网络、转录因子。\n方法：causal，将基因调控网络、调控网络、转录因子纳入统一框架。\n模型功能：可模拟细胞在扰动下的响应、评估候选调控关系。\n特点优势：计算效率高、可扩展。",
         "is_extractive": true,
-        "one_line": "当前关注方向"
+        "one_line": "causal"
       },
       {
-        "uid": "pubmed:42994031",
-        "source": "pubmed",
-        "source_id": "42994031",
-        "title": "HMVPS-DRP: Hybrid multi-view representation learning and pathway-state-aware graph learning for interpretable cancer drug response prediction with multi-omics data.",
-        "abstract": "Cancer drug response prediction is an important task in precision oncology and can support personalized treatment and candidate anticancer drug screening. Although many deep learning methods have been developed, existing approaches still do not fully exploit complementary information from different molecular views of drugs. Meanwhile, multi-omics data are often processed by independent encoders or simple fusion strategies, which limits the characterization of cell line molecular states. In addition, jointly modeling pathway structural priors and cell-line-specific pathway activity remains challenging. To address these limitations, we propose HMVPS-DRP, an interpretable multi-omics framework that integrates hybrid multi-view representation learning with pathway-state-aware graph learning. HMVPS-DRP first jointly learns molecular graph topology, SMILES sequence semantics, and substructure information from ECFP fingerprints to obtain complementary and comprehensive drug representations. Meanwhile, pathway connections based on gene-set overlap and cell-line-specific pathway activity states are integrated into pathway-cell line heterogeneous graphs, allowing the model to combine pathway structural information with cell-line-specific functional states. We further design a condition aware aggregation module that uses multi-omics data to regulate pathway information propagation and attention based feature aggregation, thereby enhancing cell line representation learning. Comprehensive experiments on the GDSC and PRISM datasets demonstrate the predictive performance of HMVPS-DRP. On the primary GDSC dataset, HMVPS-DRP achieves an RMSE of 0.9410, a PCC of 0.9364, and an SCC of 0.9165. Pathway and gene attribution analyses provide molecular-level interpretations of model predictions, while a melanoma case study highlights the potential of HMVPS-DRP to predict drug responses and support candidate anticancer drug screening.",
-        "authors": [
-          "Wei Wang",
-          "Di Wang",
-          "Biao Li",
-          "Yun Zhou"
-        ],
-        "journal": "Computational biology and chemistry",
-        "published": "2026-11-04",
-        "doi": "10.1016/j.compbiolchem.2026.109528",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/42994031/",
-        "score": 4.8,
-        "matched_terms": [
-          "drug response"
-        ],
-        "bucket": "adjacent",
-        "reason": "研究问题：围绕药物响应、表征学习、预测，针对该任务的关键难点给出新方案。\n现状不足：仍存在挑战。\n方法：HMVPS-DRP，将药物响应、表征学习、预测纳入统一框架。\n模型功能：可预测药物响应。\n特点优势：联合建模全局与局部信息；可解释性强。",
-        "is_extractive": true,
-        "one_line": "HMVPS-DRP · 药物响应、表征学习"
-      },
-      {
-        "uid": "arxiv:2608.09722v2",
+        "uid": "arxiv:2608.15288v2",
         "source": "arxiv",
-        "source_id": "2608.09722v2",
-        "title": "Decoding gene regulatory networks from single-cell RNA velocity",
-        "abstract": "We formulate gene regulatory network reconstruction from RNA velocity as a sparse dynamical inverse problem. We show that control-only data can be structurally nonidentifying and characterize excitation conditions under which controlled perturbations restore identifiability by generating complementary regulator trajectories. To enable stable reconstruction from noisy data, we develop an integral sparse estimator that avoids numerical differentiation and derive recovery bounds separating stochastic error from systematic contributions due to latent-time uncertainty, kinetic-parameter error, numerical quadrature, and model misspecification. Synthetic experiments illustrate perturbation-assisted identifiability, improved conditioning, and the robustness of integral reconstruction. Applied to perturbation-resolved RPE1 RNA-velocity data, the framework yields an empirically full-rank design whose conditioning improves with perturbational diversity and a reconstructed network core stable under perturbation subsampling. Held-out evaluation further shows that identifiability and reconstruction stability do not imply uniform predictive improvement. These results connect perturbational excitation, identifiability, and stable sparse recovery in regulatory dynamical systems.",
+        "source_id": "2608.15288v2",
+        "title": "D2R2: Discrete Diffusion with Regulation Reinforcement for Single-Cell Perturbation Prediction",
+        "abstract": "Predicting single-cell transcriptomic responses to genetic perturbations is central to functional genomics and virtual-cell modeling. Existing approaches, however, typically predict an entire expression profile as a whole, leaving the order in which individual gene responses are generated unmodeled. To address this problem, we introduce \\textbf{$D^{2}R^{2}$} (\\textbf{D}iscrete \\textbf{D}iffusion with \\textbf{R}egulation \\textbf{R}einforcement), which reformulates perturbation prediction as regulation-guided gene-wise progressive generation. A Masked Discrete Diffusion Model represents expression as ordinal tokens and reconstructs a fully masked profile step by step, allowing generated gene responses to condition those that remain masked. A Regulatory Policy Module initializes the generation policy from a gene regulatory network inferred from control cells and adapts it to the perturbation and current partially generated state. Then, group-relative policy optimization refines only the ordering policy using final perturbation-effect agreement as reward. Across Norman19 and VCC-H1, $D^{2}R^{2}$ achieves the best performance on all five metrics on Norman19 and remains competitive on H1. Controlled ablations holding the generator and generation budget fixed show that biological-prior ordering improves over random ordering and is more reliable than uncertainty-based heuristics, whereas reversing the biological-prior ordering degrades every metric. Biological analyses further show that the refined policy prioritizes regulatory genes early while promoting perturbation-specific transcription factors and responsive genes. These results establish gene generation order as an effective, controllable, and biologically interpretable dimension of single-cell perturbation prediction.",
         "authors": [
-          "Lingqi Meng",
-          "Shiruo Wang"
+          "Ninghan Fan",
+          "Qi Liu",
+          "Xunuo Zhu",
+          "Yukai Sun",
+          "Luyuan Chen",
+          "Xuheng Zhou",
+          "Yuetian Du",
+          "Ming Kong"
         ],
         "journal": "arXiv 预印本",
-        "published": "2026-08-10",
+        "published": "2026-08-15",
         "doi": "",
-        "url": "http://arxiv.org/abs/2608.09722v2",
+        "url": "http://arxiv.org/abs/2608.15288v2",
+        "score": 7.0,
+        "matched_terms": [
+          "gene regulatory network",
+          "transcription factor"
+        ],
+        "bucket": "focus",
+        "reason": "研究问题：围绕扰动、单细胞、预测，针对该任务的关键难点给出新方案。\n现状不足：已有方法仍有改进空间。\n方法：D2R2，将基因调控网络、调控网络、转录因子纳入统一框架。\n特点优势：可解释性强。",
+        "is_extractive": true,
+        "one_line": "D2R2 · 扰动、单细胞"
+      },
+      {
+        "uid": "pubmed:43152411",
+        "source": "pubmed",
+        "source_id": "43152411",
+        "title": "Computational approaches for gene regulatory network inference from plant transcriptomics data.",
+        "abstract": "Insights into genetic and molecular mechanisms that govern gene expression are key to understanding how organisms sense and respond to changes in environmental cues. Transcriptomics data at different spatio-temporal resolutions have been widely employed with different machine and deep learning approaches to reconstruct gene regulatory networks and prioritize regulatory interactions for experimental validation. Here, we provide a systematic review of recent studies focused on the quality of gene regulatory networks inferred from plant transcriptomics data in combination with other omics read-outs. The review offers a classification of the existing machine and deep learning approaches used in gene regulatory network reconstruction, an intuitive explanation of their underlying computational principles, and a critical discussion of the evaluation of performance. We also discuss recent advances based on hybrid models that combine deep learning with classical machine learning approaches, and identify major roadblocks whose resolution is poised to advance the discovery of gene regulatory interactions underpinning the regulation of agronomically relevant traits.",
+        "authors": [
+          "Zahra Razaghi-Moghadam",
+          "Zoran Nikoloski"
+        ],
+        "journal": "Journal of experimental botany",
+        "published": "2026-12-08",
+        "doi": "10.1093/jxb/erag614",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43152411/",
         "score": 6.5,
         "matched_terms": [
           "gene regulatory network"
         ],
-        "bucket": "serendipity",
-        "reason": "研究问题：围绕基因调控网络、调控网络、单细胞，针对该任务的关键难点给出新方案。\n模型功能：可重建调控网络或发育轨迹、评估候选调控关系。\n特点优势：鲁棒性较好。",
+        "bucket": "focus",
+        "reason": "研究问题：围绕基因调控网络、调控网络、转录组，针对该任务的关键难点给出新方案。\n模型功能：可完成细胞类型分类、评估候选调控关系。",
         "is_extractive": true,
-        "one_line": "基因调控网络、调控网络、单细胞"
+        "one_line": "基因调控网络、调控网络、转录组"
+      },
+      {
+        "uid": "pubmed:43172223",
+        "source": "pubmed",
+        "source_id": "43172223",
+        "title": "Heimdall: Disentangling tokenizer design in single-cell foundation models.",
+        "abstract": "Foundation models for single-cell RNA sequencing (scRNA-seq) are increasingly being used, yet their performance depends on how cells are tokenized. Single-cell data lack a canonical tokenization scheme, leaving choices in single-cell foundation models (scFMs) heuristic and difficult to evaluate. We introduce Heimdall, a unified framework for dissecting and redesigning scFM tokenizers. By decomposing tokenization into modules, Heimdall identifies components contributing to robust generalization and enables principled tokenizer design. Using a minimal transformer backbone, we find that tokenizer design affects cross-tissue, cross-species, and cross-gene-panel generalization and reverse perturbation prediction. Rather than identifying a globally optimal tokenizer, Heimdall reveals that robust transfer depends on a small set of design axes, especially gene identity, expression encoding, and ordering, that expose different biological priors to the model. Their importance varies across tasks and training regimes, highlighting tokenization as an interacting component of scFM generalization. These findings provide design principles and reusable infrastructure for more robust scFMs.",
+        "authors": [
+          "Ellie Haber",
+          "Shahul Alam",
+          "Nicholas Ho",
+          "Renming Liu",
+          "Evan Trop",
+          "Shaoheng Liang",
+          "Muyu Yang",
+          "Spencer Krieger"
+        ],
+        "journal": "Cell genomics",
+        "published": "2026-12-11",
+        "doi": "10.1016/j.xgen.2026.101458",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43172223/",
+        "score": 4.729,
+        "matched_terms": [
+          "cross-species"
+        ],
+        "bucket": "adjacent",
+        "reason": "研究问题：围绕基础模型、单细胞，针对该任务的关键难点给出新方案。\n方法：Heimdall，将跨物种、基础模型、扰动纳入统一框架。\n模型功能：可评估候选调控关系。\n特点优势：统一框架，兼顾多类信息；具备跨物种或跨细胞系泛化能力；鲁棒性较好。",
+        "is_extractive": true,
+        "one_line": "Heimdall · 基础模型、单细胞"
+      },
+      {
+        "uid": "pubmed:42743600",
+        "source": "pubmed",
+        "source_id": "42743600",
+        "title": "Mapping the Immune cell-specific gene regulatory network in bipolar disorder: A framework from scTWMR to exploratory drug-target annotation.",
+        "abstract": "Although the involvement of the immune system in the genetic susceptibility of bipolar disorder (BD) is widely acknowledged, the causal relationship between gene expression in specific immune cell subtypes and BD requires systematic elucidation. We implemented an analytical framework integrating single-cell transcriptome-wide Mendelian randomization (scTWMR) with colocalization analysis. This approach utilized cis-expression quantitative trait loci (cis-eQTLs) derived from 14 distinct immune cell types as instrumental variables to interrogate BD genome-wide association study (GWAS) summary statistics (comprising 41,917 cases and 371,549 controls). Subsequent investigations encompassed functional enrichment analysis, protein-protein interaction (PPI) network construction, phenome-wide association study (PheWAS), and performed an exploratory drug-target annotation. Our analysis identified 33 gene-immune cell associations. Colocalization analysis provided robust evidence (PPH4 > 90%) for shared causal variants implicating the MAD1L1, APOM, and NFKBIL1 loci. Significantly enriched biological pathways included cell cycle regulation, circadian rhythm entrainment, and neuroinflammation. The PPI network revealed a core regulatory module centered on histone-encoding and immune-related genes. Exploratory drug-target annotation nominated compounds for further investigation for compounds targeting APOM, TMEM258, and NFKBIL1. This study systematically delineates a genetically supported regulatory network of immune cell-specific gene expression in BD, predominantly implicating CD8⁺ effector T cells, plasma cells, and B cells. The findings corroborate established pathological pathways while uncovering novel cell type-specific therapeutic targets, thereby providing a genetic framework for prioritizing candidate targets for future investigation.",
+        "authors": [
+          "Xin Mo",
+          "Dongren Sun",
+          "Fangfang Li",
+          "Danqi Wang",
+          "Yunjiao Deng",
+          "Yiwei Liao"
+        ],
+        "journal": "Psychiatry research",
+        "published": "2026-09-12",
+        "doi": "10.1016/j.psychres.2026.117451",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42743600/",
+        "score": 5.5,
+        "matched_terms": [
+          "gene regulatory network"
+        ],
+        "bucket": "serendipity",
+        "reason": "研究问题：聚焦基因调控网络、调控网络、单细胞。\n特点优势：鲁棒性较好。\n数据规模：33 个基因。",
+        "is_extractive": true,
+        "one_line": "基因调控网络、调控网络、免疫"
       }
     ]
   },
