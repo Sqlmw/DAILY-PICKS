@@ -1,5 +1,140 @@
 [
   {
+    "date": "2026-12-18",
+    "generated_at": "2026-12-18T04:09:50+00:00",
+    "interest": "跨物种迁移、基因网络调控、加药后响应预测；同时保留对邻近方向和跨界方法的关注",
+    "items": [
+      {
+        "uid": "pubmed:43198529",
+        "source": "pubmed",
+        "source_id": "43198529",
+        "title": "A virtual-cell engine for dissecting dynamic gene regulatory network and in silico perturbation.",
+        "abstract": "Resolving how gene regulatory networks (GRNs) change during differentiation remains challenging with single-cell transcriptomic data. To address this, we developed CellProphet, a framework that formulates dynamic GRN reconstruction as an inverse forecasting problem. Its Transformer learns directed transcription factor (TF)-target gene coefficients using temporal and TF-source masks, predicting expression in a forecasting window from a watching window of pseudotime-ordered cells. Applied across successive windows, CellProphet generates time-resolved GRNs and enables in silico perturbation analysis. Across seven BEELINE differentiation datasets, it achieved the highest mean performance across all four evaluation metrics among eleven competing methods. CellProphet identified established and candidate regulators of mouse embryonic stem cell differentiation, with multi-modal epigenomic evidence supporting predicted Nanog targets. In hematopoietic differentiation, it reconstructed dynamic regulatory trajectories and predicted cell fate changes following Gata1 and Spi1 perturbations.",
+        "authors": [
+          "Rui Peng",
+          "Yuanxu Gao",
+          "Yihan Chen",
+          "Jinzhuo Wang"
+        ],
+        "journal": "Cell reports methods",
+        "published": "2026-12-16",
+        "doi": "10.1016/j.crmeth.2026.101696",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43198529/",
+        "score": 14.571,
+        "matched_terms": [
+          "gene regulatory network",
+          "grn",
+          "transcription factor"
+        ],
+        "bucket": "focus",
+        "reason": "研究问题：围绕基因调控网络、调控网络、扰动，针对该任务的关键难点给出新方案。\n现状不足：仍存在挑战。\n模型功能：可评估候选调控关系。\n特点优势：引入拟时序刻画动态过程；计算效率高、可扩展。",
+        "is_extractive": true,
+        "one_line": "基因调控网络、调控网络、扰动"
+      },
+      {
+        "uid": "pubmed:43193895",
+        "source": "pubmed",
+        "source_id": "43193895",
+        "title": "External biological validation of foundation-model gene regulatory networks: perturbation bridging, ChIP-Seq binding support, and essential-gene agreement.",
+        "abstract": "Gene regulatory network (GRN) inference from single-cell foundation models produces dense attention-derived edge rankings, yet evaluation typically relies on a single reference database whose biases are poorly characterized. No systematic framework exists for testing these edges against multiple independent sources of biological evidence. We present a three-modality external validation framework that tests foundation-model GRNs against functional perturbation evidence from Perturb-seq, physical binding data from five ChIP-seq atlases, and phenotypic dependencies from genome-wide CRISPR screens (DepMap). For perturbation bridging, attention-derived edges reach 87.4 × enrichment over random against canonical references, but only 24.3% of perturbations carry nonzero recall and cross-regime rank agreement is weak (Spearman ρ = 0.449, 95% bootstrap CI [ - 0.15, 0.86]). An in-silico-perturbation edge source derived from the same model recovers substantially more perturbation-supported edges than attention (768 vs. 182 against the canonical reference; 25 vs. 4 against an independent reference) at comparable per-edge enrichment, although absolute precision stays low. A second foundation model (Geneformer) and classical baselines (co-expression, GRNBoost2) behave similarly, so the pattern is not specific to scGPT. For ChIP-seq support, a method-conditioned null finds 11 of 30 method-atlas pairs significant (both ENCODE atlases; enrichment 1.24-1.48 × ), but a source-conditioned null removes all significance, revealing null-family dependence. For essential-gene agreement, immune-tissue DepMap data (release 25Q3) show enrichment of Polycomb regulators EZH2 and SUZ12 (lineage-conditioned dependency-prevalence permutation z = 5.51 and 5.11; Benjamini-Hochberg q = 0.016), while lung and kidney yield no significant TFs. External support for foundation-model GRNs is narrow, tissue-specific, and highly sensitive to methodological choices, and these properties hold across a panel of eight foundation models spanning six architectures-no model recovers regulatory edges above chance by more than a slim margin, and the best models are statistically indistinguishable-and are matched by classical baselines. The validation modalities are largely non-redundant-two of three pairwise correlations are near zero and no individual edge is corroborated by more than one modality-meaning single-reference evaluation is unreliable. We propose a standardized \"external validation card\"-reported both per method and, in a more granular form, per individual edge-for multi-modal reporting as a practical step toward more honest GRN assessment. Not applicable.",
+        "authors": [
+          "Ihor Kendiukhov"
+        ],
+        "journal": "BMC bioinformatics",
+        "published": "2026-12-10",
+        "doi": "10.1186/s12859-026-06764-x",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43193895/",
+        "score": 10.8,
+        "matched_terms": [
+          "gene regulatory network",
+          "grn"
+        ],
+        "bucket": "focus",
+        "reason": "研究问题：围绕扰动，针对该任务的关键难点给出新方案。\n模型功能：可评估候选调控关系。",
+        "is_extractive": true,
+        "one_line": "基因调控网络、调控网络、扰动"
+      },
+      {
+        "uid": "pubmed:43197662",
+        "source": "pubmed",
+        "source_id": "43197662",
+        "title": "A surviving beta cell subpopulation enriched in patients with T1D.",
+        "abstract": "Type 1 diabetes (T1D) is characterized by the autoimmune destruction of pancreatic beta cells. While most beta cells are lost, a subset of beta cells persists years and even decades after disease onset. Studying these surviving cells is challenging, and thus how they escape immune killing remains poorly understood. Here, we applied a gene regulatory network inference-based clustering approach on existing islet scRNAseq data from cadaveric donors with T1D, autoantibody-positive donors at risk for T1D, and non-diabetic donors to analyze beta cells from patients with established T1D. This approach identified a novel beta cell subtype enriched in T1D donors defined by the activity of several transcription factors which have well-characterized roles in beta cell survival, most notably IRF1. We found increased expression of immunomodulatory genes (e.g. SOCS1/3, HLA-E) as well as decreased expression of autoantigens and secretory genes, suggesting loss of cellular identity. We identified inflammatory cytokines as a driver of this phenotype by reanalyzing public data from primary human beta cells stimulated with inflammatory cytokines in vitro. We find a similar transcriptional program active in a subset of alpha cells, consistent with cell-extrinsic inflammatory cytokine signaling in vivo. We additionally use immunofluorescence to validate these findings. Overall, this study defines the features of surviving beta cells in patients with T1D, revealing several genes and pathways active in these cells as potential targets for T1D prevention and reversal.",
+        "authors": [
+          "Maxwell Spurrell",
+          "Zuzuna Tobiasova",
+          "Jordan S Pober",
+          "John S Tsang",
+          "Kevan C Herold"
+        ],
+        "journal": "eLife",
+        "published": "2026-12-16",
+        "doi": "10.7554/eLife.112006",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43197662/",
+        "score": 8.071,
+        "matched_terms": [
+          "gene regulatory network",
+          "transcription factor"
+        ],
+        "bucket": "focus",
+        "reason": "研究问题：围绕患者，针对该任务的关键难点给出新方案。\n现状不足：仍存在挑战。",
+        "is_extractive": true,
+        "one_line": "患者"
+      },
+      {
+        "uid": "pubmed:42994031",
+        "source": "pubmed",
+        "source_id": "42994031",
+        "title": "HMVPS-DRP: Hybrid multi-view representation learning and pathway-state-aware graph learning for interpretable cancer drug response prediction with multi-omics data.",
+        "abstract": "Cancer drug response prediction is an important task in precision oncology and can support personalized treatment and candidate anticancer drug screening. Although many deep learning methods have been developed, existing approaches still do not fully exploit complementary information from different molecular views of drugs. Meanwhile, multi-omics data are often processed by independent encoders or simple fusion strategies, which limits the characterization of cell line molecular states. In addition, jointly modeling pathway structural priors and cell-line-specific pathway activity remains challenging. To address these limitations, we propose HMVPS-DRP, an interpretable multi-omics framework that integrates hybrid multi-view representation learning with pathway-state-aware graph learning. HMVPS-DRP first jointly learns molecular graph topology, SMILES sequence semantics, and substructure information from ECFP fingerprints to obtain complementary and comprehensive drug representations. Meanwhile, pathway connections based on gene-set overlap and cell-line-specific pathway activity states are integrated into pathway-cell line heterogeneous graphs, allowing the model to combine pathway structural information with cell-line-specific functional states. We further design a condition aware aggregation module that uses multi-omics data to regulate pathway information propagation and attention based feature aggregation, thereby enhancing cell line representation learning. Comprehensive experiments on the GDSC and PRISM datasets demonstrate the predictive performance of HMVPS-DRP. On the primary GDSC dataset, HMVPS-DRP achieves an RMSE of 0.9410, a PCC of 0.9364, and an SCC of 0.9165. Pathway and gene attribution analyses provide molecular-level interpretations of model predictions, while a melanoma case study highlights the potential of HMVPS-DRP to predict drug responses and support candidate anticancer drug screening.",
+        "authors": [
+          "Wei Wang",
+          "Di Wang",
+          "Biao Li",
+          "Yun Zhou"
+        ],
+        "journal": "Computational biology and chemistry",
+        "published": "2026-11-04",
+        "doi": "10.1016/j.compbiolchem.2026.109528",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42994031/",
+        "score": 4.8,
+        "matched_terms": [
+          "drug response"
+        ],
+        "bucket": "adjacent",
+        "reason": "研究问题：围绕药物响应、表征学习、预测，针对该任务的关键难点给出新方案。\n现状不足：仍存在挑战。\n方法：HMVPS-DRP，将药物响应、表征学习、预测纳入统一框架。\n模型功能：可预测药物响应。\n特点优势：联合建模全局与局部信息；可解释性强。",
+        "is_extractive": true,
+        "one_line": "HMVPS-DRP · 药物响应、表征学习"
+      },
+      {
+        "uid": "pubmed:43038755",
+        "source": "pubmed",
+        "source_id": "43038755",
+        "title": "PathGuard-DRP: A leakage-controlled benchmark and external audit of a pathway-aware model for cancer drug response prediction.",
+        "abstract": "Drug response predictors are often evaluated on drug-cell pair splits in which compounds and cell lines remain represented during training. Such estimates support interpolation but can overstate performance under held-out cells, unseen drugs, new scaffolds, tissue shifts, or external assays. We introduce PathGuard-DRP, a leakage-controlled benchmark for pathway-aware prior modelling across separated regimes. The benchmark freezes 178,567 GDSC2 response pairs covering 967 cell lines, 214 drugs, 193 Bemis-Murcko scaffolds, and 28 tissue groups. Preprocessing, empirical priors, and hyperparameters are estimated within training folds, and performance is assessed on warm, cell-cold, tissue-heldout, drug-cold, scaffold-cold, and a sixth double-cold family that holds out drugs and cell lines simultaneously. PathGuard-prior combines Morgan fingerprints, Reactome pathway summaries, and train-only priors through a drug-conditioned pathway gate. It substantially improves warm ranking (Spearman 0.7984 versus 0.7299 for the drug-mean baseline; paired-fold 95% CI for the difference [0.0651,0.0719]) and yields only a non-significant cell-cold increment of ＋0.0045 (95% CI [-0.0007,0.0097]). It does not outperform the strongest legal simple baselines on drug-cold, scaffold-cold, or double-cold splits, where the best simple scores are 0.2627, 0.1929, and 0.1570, respectively. In a frozen PRISM known-drug audit with 16,032 rows, 344 GDSC-overlapping cells, and 55 overlapping GDSC drugs, PathGuard-prior shows a small global ranking advantage against identity and empirical-prior controls; versus GDSC-trained Morgan-only Ridge, the Spearman delta is 0.0180 (row-level 95% CI [0.0109,0.0256]; drug-clustered 95% CI [-0.0229,0.0653]). Conversely, on 353,693 PRISM rows with scaffolds absent from GDSC, PathGuard-prior reaches Spearman 0.0718 and does not exceed Morgan-only Ridge (0.0887). Both PRISM audits are cell-warm: all 344 scored cells already occur in GDSC. GDSC-calibrated split-conformal intervals transfer poorly to PRISM, with 0.5471 coverage for a nominal 0.90 target. PathGuard-DRP supports leakage-controlled evaluation and bounded known-drug interpolation, while delimiting the evidence required for chemical cold-start, uncertainty-calibration, mechanistic, or clinical claims.",
+        "authors": [
+          "Cuicui Liu",
+          "Yiting Zhou",
+          "Chaofeng Zhang",
+          "Shuang Wu",
+          "Wanjun Ma"
+        ],
+        "journal": "Computational biology and chemistry",
+        "published": "2026-11-13",
+        "doi": "10.1016/j.compbiolchem.2026.109563",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43038755/",
+        "score": 4.0,
+        "matched_terms": [
+          "drug response"
+        ],
+        "bucket": "serendipity",
+        "reason": "研究问题：围绕药物响应、预测、癌症，针对该任务的关键难点给出新方案。\n方法：PathGuard-DRP，将药物响应、预测、癌症纳入统一框架。\n模型功能：可评估候选调控关系。\n特点优势：性能达到当前最优或优于基线；具备跨物种或跨细胞系泛化能力。\n数据规模：967 个细胞系、28 份组织。",
+        "is_extractive": true,
+        "one_line": "PathGuard-DRP · 药物响应、预测"
+      }
+    ]
+  },
+  {
     "date": "2026-12-17",
     "generated_at": "2026-12-17T15:48:34+00:00",
     "interest": "跨物种迁移、基因网络调控、加药后响应预测；同时保留对邻近方向和跨界方法的关注",
