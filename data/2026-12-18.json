@@ -1,135 +1,141 @@
 {
   "date": "2026-12-18",
-  "generated_at": "2026-12-18T04:09:50+00:00",
+  "generated_at": "2026-12-18T15:45:09+00:00",
   "interest": "跨物种迁移、基因网络调控、加药后响应预测；同时保留对邻近方向和跨界方法的关注",
   "items": [
     {
-      "uid": "pubmed:43198529",
+      "uid": "pubmed:42973439",
       "source": "pubmed",
-      "source_id": "43198529",
-      "title": "A virtual-cell engine for dissecting dynamic gene regulatory network and in silico perturbation.",
-      "abstract": "Resolving how gene regulatory networks (GRNs) change during differentiation remains challenging with single-cell transcriptomic data. To address this, we developed CellProphet, a framework that formulates dynamic GRN reconstruction as an inverse forecasting problem. Its Transformer learns directed transcription factor (TF)-target gene coefficients using temporal and TF-source masks, predicting expression in a forecasting window from a watching window of pseudotime-ordered cells. Applied across successive windows, CellProphet generates time-resolved GRNs and enables in silico perturbation analysis. Across seven BEELINE differentiation datasets, it achieved the highest mean performance across all four evaluation metrics among eleven competing methods. CellProphet identified established and candidate regulators of mouse embryonic stem cell differentiation, with multi-modal epigenomic evidence supporting predicted Nanog targets. In hematopoietic differentiation, it reconstructed dynamic regulatory trajectories and predicted cell fate changes following Gata1 and Spi1 perturbations.",
+      "source_id": "42973439",
+      "title": "Identification of auxin response factor ARF27 as a regulator of maize root morphogenesis.",
+      "abstract": "Auxin is a central phytohormone that mediates root development. This study investigated the genetic basis of auxin-mediated primary root growth in Zea mays (maize) seedlings, which is not well-understood in this key cereal crop. To address this knowledge gap, 618 accessions from the Wisconsin Diversity panel were leveraged for a genome wide association study (GWAS) followed by reverse genetics and in silico gene regulatory network reconstruction (GRN). The GWAS identified several candidate genes associated with variation in root growth responses, including RAMOSA2 and multiple members of the AUXIN RESPONSE FACTOR (ARF) gene family. Maize AUXIN RESPONSE FACTOR27 (ZmARF27), an ortholog of Arabidopsis ARF7 and ARF19, was prioritized for functional characterization. A reduction in ZmARF27 levels led to short primary roots, insensitivity to exogenous auxin, and altered transcriptional responses. Reconstruction of an ZmARF27 GRN included known maize classical root development genes, such as ROOTLESS CONCERNING CROWN ROOTS, numerous auxin pathway genes, and genes associated with cell wall biogenesis. Altogether, this study identifies ZmARF27 as a novel genetic driver of auxin-mediated root growth and gene expression in maize.",
       "authors": [
-        "Rui Peng",
-        "Yuanxu Gao",
-        "Yihan Chen",
-        "Jinzhuo Wang"
+        "Linkan Dash",
+        "Melissa A Draves",
+        "Rajdeep S Khangura",
+        "Maxwell R McReynolds",
+        "Rebekah L Muench",
+        "Craig L Cowling",
+        "Gaoyuan Song",
+        "Brian P Dilkes"
       ],
-      "journal": "Cell reports methods",
-      "published": "2026-12-16",
-      "doi": "10.1016/j.crmeth.2026.101696",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43198529/",
-      "score": 14.571,
-      "matched_terms": [
-        "gene regulatory network",
-        "grn",
-        "transcription factor"
-      ],
-      "bucket": "focus",
-      "reason": "研究问题：围绕基因调控网络、调控网络、扰动，针对该任务的关键难点给出新方案。\n现状不足：仍存在挑战。\n模型功能：可评估候选调控关系。\n特点优势：引入拟时序刻画动态过程；计算效率高、可扩展。",
-      "is_extractive": true,
-      "one_line": "基因调控网络、调控网络、扰动"
-    },
-    {
-      "uid": "pubmed:43193895",
-      "source": "pubmed",
-      "source_id": "43193895",
-      "title": "External biological validation of foundation-model gene regulatory networks: perturbation bridging, ChIP-Seq binding support, and essential-gene agreement.",
-      "abstract": "Gene regulatory network (GRN) inference from single-cell foundation models produces dense attention-derived edge rankings, yet evaluation typically relies on a single reference database whose biases are poorly characterized. No systematic framework exists for testing these edges against multiple independent sources of biological evidence. We present a three-modality external validation framework that tests foundation-model GRNs against functional perturbation evidence from Perturb-seq, physical binding data from five ChIP-seq atlases, and phenotypic dependencies from genome-wide CRISPR screens (DepMap). For perturbation bridging, attention-derived edges reach 87.4 × enrichment over random against canonical references, but only 24.3% of perturbations carry nonzero recall and cross-regime rank agreement is weak (Spearman ρ = 0.449, 95% bootstrap CI [ - 0.15, 0.86]). An in-silico-perturbation edge source derived from the same model recovers substantially more perturbation-supported edges than attention (768 vs. 182 against the canonical reference; 25 vs. 4 against an independent reference) at comparable per-edge enrichment, although absolute precision stays low. A second foundation model (Geneformer) and classical baselines (co-expression, GRNBoost2) behave similarly, so the pattern is not specific to scGPT. For ChIP-seq support, a method-conditioned null finds 11 of 30 method-atlas pairs significant (both ENCODE atlases; enrichment 1.24-1.48 × ), but a source-conditioned null removes all significance, revealing null-family dependence. For essential-gene agreement, immune-tissue DepMap data (release 25Q3) show enrichment of Polycomb regulators EZH2 and SUZ12 (lineage-conditioned dependency-prevalence permutation z = 5.51 and 5.11; Benjamini-Hochberg q = 0.016), while lung and kidney yield no significant TFs. External support for foundation-model GRNs is narrow, tissue-specific, and highly sensitive to methodological choices, and these properties hold across a panel of eight foundation models spanning six architectures-no model recovers regulatory edges above chance by more than a slim margin, and the best models are statistically indistinguishable-and are matched by classical baselines. The validation modalities are largely non-redundant-two of three pairwise correlations are near zero and no individual edge is corroborated by more than one modality-meaning single-reference evaluation is unreliable. We propose a standardized \"external validation card\"-reported both per method and, in a more granular form, per individual edge-for multi-modal reporting as a practical step toward more honest GRN assessment. Not applicable.",
-      "authors": [
-        "Ihor Kendiukhov"
-      ],
-      "journal": "BMC bioinformatics",
-      "published": "2026-12-10",
-      "doi": "10.1186/s12859-026-06764-x",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43193895/",
-      "score": 10.8,
+      "journal": "The New phytologist",
+      "published": "2026-11-03",
+      "doi": "10.1111/nph.71718",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42973439/",
+      "score": 7.0,
       "matched_terms": [
         "gene regulatory network",
         "grn"
       ],
       "bucket": "focus",
-      "reason": "研究问题：围绕扰动，针对该任务的关键难点给出新方案。\n模型功能：可评估候选调控关系。",
+      "reason": "研究问题：聚焦基因调控网络、调控网络、基因表达。\n关键结果：F1 为 9。",
       "is_extractive": true,
-      "one_line": "基因调控网络、调控网络、扰动"
+      "one_line": "当前关注方向"
     },
     {
-      "uid": "pubmed:43197662",
+      "uid": "pubmed:43151002",
       "source": "pubmed",
-      "source_id": "43197662",
-      "title": "A surviving beta cell subpopulation enriched in patients with T1D.",
-      "abstract": "Type 1 diabetes (T1D) is characterized by the autoimmune destruction of pancreatic beta cells. While most beta cells are lost, a subset of beta cells persists years and even decades after disease onset. Studying these surviving cells is challenging, and thus how they escape immune killing remains poorly understood. Here, we applied a gene regulatory network inference-based clustering approach on existing islet scRNAseq data from cadaveric donors with T1D, autoantibody-positive donors at risk for T1D, and non-diabetic donors to analyze beta cells from patients with established T1D. This approach identified a novel beta cell subtype enriched in T1D donors defined by the activity of several transcription factors which have well-characterized roles in beta cell survival, most notably IRF1. We found increased expression of immunomodulatory genes (e.g. SOCS1/3, HLA-E) as well as decreased expression of autoantigens and secretory genes, suggesting loss of cellular identity. We identified inflammatory cytokines as a driver of this phenotype by reanalyzing public data from primary human beta cells stimulated with inflammatory cytokines in vitro. We find a similar transcriptional program active in a subset of alpha cells, consistent with cell-extrinsic inflammatory cytokine signaling in vivo. We additionally use immunofluorescence to validate these findings. Overall, this study defines the features of surviving beta cells in patients with T1D, revealing several genes and pathways active in these cells as potential targets for T1D prevention and reversal.",
+      "source_id": "43151002",
+      "title": "Cross-species transcriptomic integration prioritizes a microglia-associated signature involving Csf1r, C1qa and Ctss after peripheral nerve injury.",
+      "abstract": "Conserved spinal immune responses may help prioritize candidates for neuropathic pain research. We integrated mouse and rat dorsal horn transcriptomes with external datasets, single-cell localization and virtual perturbation. The analysis identified 108 conserved injury-associated genes and prioritized Csf1r, C1qa and Ctss. We then examined dietary PLX3397 treatment in sham and spared nerve injury (SNI) mice, with seven animals in three cages per group. In SNI mice, the cage-level treatment difference in D10-D5 mechanical withdrawal-threshold change was 0.389 g (nominal P = 0.0152; Holm-adjusted P = 0.0909). Locomotor distance was also greater with PLX3397, although no behavioral contrast met the multiplicity-adjusted threshold and an injury-specific response was not established. Csf1r, C1qa and Ctss showed lower GAPDH-normalized transcript measurements in two assay rounds from the same cohort. Measured IBA1 area was lower in both C1q and CTSS staining series, each including two identifiable animals per group. Reference-gene quality and unequal image-acquisition settings limited molecular interpretation, and C1q and CTSS staining did not show consistent reductions. The added experiments place the conserved candidate signature in the context of an in vivo pharmacological intervention. They support exploratory associations between treatment and the measured outcomes, without establishing gene-specific mediation of pain-related behavior.",
       "authors": [
-        "Maxwell Spurrell",
-        "Zuzuna Tobiasova",
-        "Jordan S Pober",
-        "John S Tsang",
-        "Kevan C Herold"
+        "Fanqi Meng",
+        "Jinhui Zhang",
+        "Fei Xie",
+        "Zipeng Zhou",
+        "Yifei Ma",
+        "Licheng Zhang",
+        "Peifu Tang",
+        "Tianlong Wang"
       ],
-      "journal": "eLife",
-      "published": "2026-12-16",
-      "doi": "10.7554/eLife.112006",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43197662/",
-      "score": 8.071,
+      "journal": "Brain, behavior, & immunity - health",
+      "published": "2026-11-24",
+      "doi": "10.1016/j.bbih.2026.101410",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43151002/",
+      "score": 6.5,
       "matched_terms": [
-        "gene regulatory network",
-        "transcription factor"
+        "cross-species",
+        "pharmacological"
       ],
       "bucket": "focus",
-      "reason": "研究问题：围绕患者，针对该任务的关键难点给出新方案。\n现状不足：仍存在挑战。",
+      "reason": "研究问题：围绕跨物种、转录组，针对该任务的关键难点给出新方案。",
       "is_extractive": true,
-      "one_line": "患者"
+      "one_line": "跨物种、转录组"
     },
     {
-      "uid": "pubmed:42994031",
+      "uid": "pubmed:43118242",
       "source": "pubmed",
-      "source_id": "42994031",
-      "title": "HMVPS-DRP: Hybrid multi-view representation learning and pathway-state-aware graph learning for interpretable cancer drug response prediction with multi-omics data.",
-      "abstract": "Cancer drug response prediction is an important task in precision oncology and can support personalized treatment and candidate anticancer drug screening. Although many deep learning methods have been developed, existing approaches still do not fully exploit complementary information from different molecular views of drugs. Meanwhile, multi-omics data are often processed by independent encoders or simple fusion strategies, which limits the characterization of cell line molecular states. In addition, jointly modeling pathway structural priors and cell-line-specific pathway activity remains challenging. To address these limitations, we propose HMVPS-DRP, an interpretable multi-omics framework that integrates hybrid multi-view representation learning with pathway-state-aware graph learning. HMVPS-DRP first jointly learns molecular graph topology, SMILES sequence semantics, and substructure information from ECFP fingerprints to obtain complementary and comprehensive drug representations. Meanwhile, pathway connections based on gene-set overlap and cell-line-specific pathway activity states are integrated into pathway-cell line heterogeneous graphs, allowing the model to combine pathway structural information with cell-line-specific functional states. We further design a condition aware aggregation module that uses multi-omics data to regulate pathway information propagation and attention based feature aggregation, thereby enhancing cell line representation learning. Comprehensive experiments on the GDSC and PRISM datasets demonstrate the predictive performance of HMVPS-DRP. On the primary GDSC dataset, HMVPS-DRP achieves an RMSE of 0.9410, a PCC of 0.9364, and an SCC of 0.9165. Pathway and gene attribution analyses provide molecular-level interpretations of model predictions, while a melanoma case study highlights the potential of HMVPS-DRP to predict drug responses and support candidate anticancer drug screening.",
+      "source_id": "43118242",
+      "title": "Cross-tissue transfer of probes and thresholds for gene regulatory network evaluation with scGPT and geneformer.",
+      "abstract": "Can a probe chosen to evaluate gene regulatory networks in one single-cell context be transferred to another, and does adding cells make that choice transferable? We evaluated seven probes in scGPT and Geneformer V2-104M using kidney, lung and a pooled immune compartment. Two probes were model-free expression statistics and five were model-derived. Nested budgets ranged from 30 to 1,000 cells, with independently resampled chains conditional on fixed atlas pools. Reference-edge recovery used expected average precision under random ordering of tied scores, divided by reference prevalence and averaged over three overlapping regulatory resources. A within-context selection comparator separated total transfer loss from excess loss associated with changing context. At 1,000 cells, held-out menu comparisons favored expression statistics under reference-mean fold-enrichment. Every chain selected an expression statistic within each context, and within-context regret was zero. Native-universe excess regret nevertheless remained 0.206 fold-enrichment units in scGPT and 0.203 in Geneformer. Paired 30-to-100-cell comparisons did not support an abrupt decline. Restricting both models to a much smaller shared candidate universe gave excess 0.00198 in scGPT (nominal 95% conditional interval -0.15-0.084) and 0.114 in Geneformer (-0.131-0.439), so clearly positive loss was not robust to that restriction. Joint probe/threshold selection retained 1,000-cell total F1 regret of 0.016 and 0.0324, respectively. Diagnostics identified substantial five-step integrated-gradient completeness errors and early joint-interpolation displacement, without establishing a single cause of probe accuracy. The results distinguish reproducible selection from transferability under a specified evaluation setting. They support target-context calibration and explicit candidate-universe and attribution checks, rather than an intrinsic tissue mechanism or a universal cell-budget transition. Regulatory annotations, overlapping cell resamples and limited chain replication bound biological generalization.",
       "authors": [
-        "Wei Wang",
-        "Di Wang",
-        "Biao Li",
-        "Yun Zhou"
+        "Ihor Kendiukhov"
       ],
-      "journal": "Computational biology and chemistry",
-      "published": "2026-11-04",
-      "doi": "10.1016/j.compbiolchem.2026.109528",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42994031/",
-      "score": 4.8,
+      "journal": "PloS one",
+      "published": "2026-12-01",
+      "doi": "10.1371/journal.pone.0352924",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43118242/",
+      "score": 6.5,
       "matched_terms": [
-        "drug response"
+        "gene regulatory network"
+      ],
+      "bucket": "focus",
+      "reason": "研究问题：围绕基因调控网络、调控网络、组织，针对该任务的关键难点给出新方案。\n模型功能：可评估候选调控关系。\n特点优势：具备跨物种或跨细胞系泛化能力；鲁棒性较好。\n数据规模：1,000 个细胞。",
+      "is_extractive": true,
+      "one_line": "基因调控网络、调控网络、组织"
+    },
+    {
+      "uid": "arxiv:2611.33094v1",
+      "source": "arxiv",
+      "source_id": "2611.33094v1",
+      "title": "Bayesian Learning of Spatially Heterogeneous Causal Structure in Spatial Transcriptomics",
+      "abstract": "Spatial transcriptomics preserves the location of each expression profile, making it possible to study how gene regulatory networks differ within a tissue. Across regions of a tissue, regulatory relationships may vary and even reverse direction, so identifying the causal relationships in a specific pathological region can provide insight into therapeutic targets. We propose SpaDAG, a Bayesian method for learning spatially varying causal directed acyclic graphs. By defining the graphs on a triangulation of the tissue, SpaDAG allows each edge to have its own spatial pattern and even to reverse direction across regions. We show that the graphs nonetheless remain fully identifiable, and develop an MCMC sampler that explores them efficiently by reversing an edge over an entire connected region in a single move. SpaDAG outperforms competing methods in simulations with and without direction reversals. In a section spanning a renal cell carcinoma and the adjacent kidney, SpaDAG finds largely different relationships in the two tissues, with those in the tumor concentrated on genes associated with therapeutic targets. Between two of these genes, it identifies a relationship whose direction reverses across the tumor boundary, generating hypotheses about their region-specific coupling. Supplementary materials and code for this article are available online.",
+      "authors": [
+        "Kyungwook Back",
+        "Junsouk Choi"
+      ],
+      "journal": "arXiv 预印本",
+      "published": "2026-11-24",
+      "doi": "",
+      "url": "http://arxiv.org/abs/2611.33094v1",
+      "score": 4.3,
+      "matched_terms": [
+        "gene regulatory network"
       ],
       "bucket": "adjacent",
-      "reason": "研究问题：围绕药物响应、表征学习、预测，针对该任务的关键难点给出新方案。\n现状不足：仍存在挑战。\n方法：HMVPS-DRP，将药物响应、表征学习、预测纳入统一框架。\n模型功能：可预测药物响应。\n特点优势：联合建模全局与局部信息；可解释性强。",
-      "is_extractive": true,
-      "one_line": "HMVPS-DRP · 药物响应、表征学习"
+      "reason": "研究问题：空间转录组中基因调控网络随组织区域变化甚至反转方向，如何识别特定病理区域的因果关系以发现治疗靶点。\n方法：SpaDAG，一种在组织三角剖分上定义图并允许边反转方向的贝叶斯方法，使用MCMC采样器高效探索。\n模型功能：学习空间变化的因果有向无环图，识别基因调控网络，发现肿瘤与邻近组织间基因关系的差异及方向反转。\n特点优势：允许每条边拥有独立空间模式甚至反转方向，通过在连接区域反转边进行单次移动，实现高效MCMC采样。\n关键结果：在包含方向反转的模拟中优于竞争方法；在肾细胞癌切片中识别出肿瘤与邻近组织间基因关系的差异及方向反转。",
+      "is_extractive": false,
+      "one_line": "SpaDAG · 空间转录组、转录组"
     },
     {
-      "uid": "pubmed:43038755",
+      "uid": "pubmed:42887304",
       "source": "pubmed",
-      "source_id": "43038755",
-      "title": "PathGuard-DRP: A leakage-controlled benchmark and external audit of a pathway-aware model for cancer drug response prediction.",
-      "abstract": "Drug response predictors are often evaluated on drug-cell pair splits in which compounds and cell lines remain represented during training. Such estimates support interpolation but can overstate performance under held-out cells, unseen drugs, new scaffolds, tissue shifts, or external assays. We introduce PathGuard-DRP, a leakage-controlled benchmark for pathway-aware prior modelling across separated regimes. The benchmark freezes 178,567 GDSC2 response pairs covering 967 cell lines, 214 drugs, 193 Bemis-Murcko scaffolds, and 28 tissue groups. Preprocessing, empirical priors, and hyperparameters are estimated within training folds, and performance is assessed on warm, cell-cold, tissue-heldout, drug-cold, scaffold-cold, and a sixth double-cold family that holds out drugs and cell lines simultaneously. PathGuard-prior combines Morgan fingerprints, Reactome pathway summaries, and train-only priors through a drug-conditioned pathway gate. It substantially improves warm ranking (Spearman 0.7984 versus 0.7299 for the drug-mean baseline; paired-fold 95% CI for the difference [0.0651,0.0719]) and yields only a non-significant cell-cold increment of ＋0.0045 (95% CI [-0.0007,0.0097]). It does not outperform the strongest legal simple baselines on drug-cold, scaffold-cold, or double-cold splits, where the best simple scores are 0.2627, 0.1929, and 0.1570, respectively. In a frozen PRISM known-drug audit with 16,032 rows, 344 GDSC-overlapping cells, and 55 overlapping GDSC drugs, PathGuard-prior shows a small global ranking advantage against identity and empirical-prior controls; versus GDSC-trained Morgan-only Ridge, the Spearman delta is 0.0180 (row-level 95% CI [0.0109,0.0256]; drug-clustered 95% CI [-0.0229,0.0653]). Conversely, on 353,693 PRISM rows with scaffolds absent from GDSC, PathGuard-prior reaches Spearman 0.0718 and does not exceed Morgan-only Ridge (0.0887). Both PRISM audits are cell-warm: all 344 scored cells already occur in GDSC. GDSC-calibrated split-conformal intervals transfer poorly to PRISM, with 0.5471 coverage for a nominal 0.90 target. PathGuard-DRP supports leakage-controlled evaluation and bounded known-drug interpolation, while delimiting the evidence required for chemical cold-start, uncertainty-calibration, mechanistic, or clinical claims.",
+      "source_id": "42887304",
+      "title": "High-throughput sequencing reshapes chicken sex determination and differentiation: From candidate genes to hierarchical regulatory networks.",
+      "abstract": "Chicken sex determination and differentiation have long lacked a highly integrated and hierarchically defined framework comparable to the mammalian SRY-SOX9 paradigm. This is partly attributable to avian-specific biological features, including the ZZ/ZW sex chromosome system, incomplete dosage compensation, and cell-autonomous sex identity, as well as the limited resolution of early low-throughput approaches. Here, we systematically review how high-throughput sequencing technologies have transformed the conceptual framework of chicken sex determination and differentiation, from classical morphological and endocrine studies and candidate-gene identification to bulk RNA sequencing, multi-omics, and single-cell and single-nucleus analyses. Current evidence supports a model in which DMRT1/Z-chromosome dosage bias provides the primary male-promoting signal, whereas sex determination and differentiation are executed through a multilayered regulatory network involving the FOXL2-CYP19A1/aromatase-estrogen axis, non-coding RNAs, epigenetic modifications, RNA modifications, and cell-type-specific regulatory programs. These advances have shifted the field from candidate-gene studies and cross-species borrowing toward the establishment of a bird-specific theoretical framework for sex determination. We further highlight key unresolved issues, including insufficient temporal resolution during critical developmental windows, limited causal validation of candidate regulators, and incomplete integration of multi-omics datasets across molecular, cellular, and spatial levels. Future studies integrating high-resolution spatiotemporal profiling, functional perturbation, and comparative avian analyses will be essential for resolving the remaining regulatory hierarchy. Overall, this review provides a comprehensive framework for understanding the molecular basis of chicken sex determination and differentiation and offers a theoretical foundation for future advances in poultry sex-control technologies and precision breeding.",
       "authors": [
-        "Cuicui Liu",
-        "Yiting Zhou",
-        "Chaofeng Zhang",
-        "Shuang Wu",
-        "Wanjun Ma"
+        "Xiaoqian Lv",
+        "Xu Tan",
+        "Qiang Wei",
+        "Zeling Yao",
+        "Xiaosa Wang",
+        "Yingjie Niu",
+        "Kai Jin",
+        "Bichun Li"
       ],
-      "journal": "Computational biology and chemistry",
-      "published": "2026-11-13",
-      "doi": "10.1016/j.compbiolchem.2026.109563",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43038755/",
-      "score": 4.0,
+      "journal": "Poultry science",
+      "published": "2026-10-05",
+      "doi": "10.1016/j.psj.2026.107889",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42887304/",
+      "score": 3.5,
       "matched_terms": [
-        "drug response"
+        "cross-species"
       ],
       "bucket": "serendipity",
-      "reason": "研究问题：围绕药物响应、预测、癌症，针对该任务的关键难点给出新方案。\n方法：PathGuard-DRP，将药物响应、预测、癌症纳入统一框架。\n模型功能：可评估候选调控关系。\n特点优势：性能达到当前最优或优于基线；具备跨物种或跨细胞系泛化能力。\n数据规模：967 个细胞系、28 份组织。",
-      "is_extractive": true,
-      "one_line": "PathGuard-DRP · 药物响应、预测"
+      "reason": "研究问题：鸡的性别决定缺乏像哺乳动物 SRY-SOX9 那样高度整合的框架，受限于鸟类特异性特征及早期低通量方法。\n现状不足：早期低通量方法分辨率有限；缺乏鸟类特异性理论框架；关键发育窗口时间分辨率不足；因果验证有限；多组学整合不完整。\n方法：系统回顾从候选基因到批量 RNA-seq、多组学、单细胞和单核测序的技术进展。\n模型功能：提出多层调控网络模型，包括 DMRT1/Z 染色体剂量偏差和 FOXL2-CYP19A1/aromatase-雌激素轴。\n特点优势：从候选基因研究转向鸟类特异性理论框架，整合多组学技术。\n关键结果：确认 DMRT1/Z 染色体剂量偏差为主要的雄性促进信号；构建了包含非编码 RNA、表观遗传学等的层级调控网络。\n局限：关键发育窗口时间分辨率不足；候选调控因子因果验证有限；多组学数据整合不完整。",
+      "is_extractive": false,
+      "one_line": "调控网络"
     }
   ]
 }
