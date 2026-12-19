@@ -1,138 +1,130 @@
 [
   {
     "date": "2026-12-19",
-    "generated_at": "2026-12-19T04:02:57+00:00",
+    "generated_at": "2026-12-19T15:01:18+00:00",
     "interest": "跨物种迁移、基因网络调控、加药后响应预测；同时保留对邻近方向和跨界方法的关注",
     "items": [
       {
-        "uid": "pubmed:43210875",
+        "uid": "pubmed:43197662",
         "source": "pubmed",
-        "source_id": "43210875",
-        "title": "Testis somatic cell gene regulatory networks underlie feedback responses to the depletion of male germ cells.",
-        "abstract": "Mammalian germline maintenance is mediated through cross-talk between germ cells and their somatic cell environment. We developed a mouse model with one fertile and one infertile testis within the same animal to compare gene expression and chromatin accessibility across fertility states. Sertoli cells and peritubular myoid cells displayed the greatest transcriptional and epigenetic differences in genes related to growth factors, extracellular matrix, and fibrosis. We identified transcription factors, target regions, and genes consistently altered between infertile and fertile testes. Key factors such as Sox9 in Sertoli cells were inferred to control downstream genes including Dhh. As validation, knockout of a predicted enhancer in the first intron of Dhh reduced its expression, whereas knockout of the full gene impaired spermatogenesis. Comparison of fertile and infertile human patients indicated conserved gene expression changes consistent with mouse. This work presents a comprehensive gene regulatory network analysis of somatic cells, providing a systematic map of growth factor regulation in the mammalian testis.",
+        "source_id": "43197662",
+        "title": "A surviving beta cell subpopulation enriched in patients with T1D.",
+        "abstract": "Type 1 diabetes (T1D) is characterized by the autoimmune destruction of pancreatic beta cells. While most beta cells are lost, a subset of beta cells persists years and even decades after disease onset. Studying these surviving cells is challenging, and thus how they escape immune killing remains poorly understood. Here, we applied a gene regulatory network inference-based clustering approach on existing islet scRNAseq data from cadaveric donors with T1D, autoantibody-positive donors at risk for T1D, and non-diabetic donors to analyze beta cells from patients with established T1D. This approach identified a novel beta cell subtype enriched in T1D donors defined by the activity of several transcription factors which have well-characterized roles in beta cell survival, most notably IRF1. We found increased expression of immunomodulatory genes (e.g. SOCS1/3, HLA-E) as well as decreased expression of autoantigens and secretory genes, suggesting loss of cellular identity. We identified inflammatory cytokines as a driver of this phenotype by reanalyzing public data from primary human beta cells stimulated with inflammatory cytokines in vitro. We find a similar transcriptional program active in a subset of alpha cells, consistent with cell-extrinsic inflammatory cytokine signaling in vivo. We additionally use immunofluorescence to validate these findings. Overall, this study defines the features of surviving beta cells in patients with T1D, revealing several genes and pathways active in these cells as potential targets for T1D prevention and reversal.",
         "authors": [
-          "Eoin C Whelan",
-          "John J Swain",
-          "Antonia Rotolo",
-          "Jonathan H Sussman",
-          "Mingyue Guo",
-          "Nicolae A Leu",
-          "David Smith",
-          "Mary R Avarbock"
+          "Maxwell Spurrell",
+          "Zuzuna Tobiasova",
+          "Jordan S Pober",
+          "John S Tsang",
+          "Kevan C Herold"
         ],
-        "journal": "Science advances",
-        "published": "2026-12-18",
-        "doi": "10.1126/sciadv.aed7154",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/43210875/",
-        "score": 14.786,
+        "journal": "eLife",
+        "published": "2026-12-16",
+        "doi": "10.7554/eLife.112006",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43197662/",
+        "score": 7.857,
         "matched_terms": [
-          "chromatin accessibility",
           "gene regulatory network",
           "transcription factor"
         ],
         "bucket": "focus",
-        "reason": "研究问题：研究体细胞基因调控网络如何响应雄性生殖细胞耗竭，揭示睾丸体细胞环境对生殖维持的反馈机制。\n方法：构建了同一动物具有一个受精和不育睾丸的小鼠模型，通过比较基因表达和染色质可及性进行基因调控网络分析。\n模型功能：识别受精和不育睾丸间差异表达的转录因子、靶区域和基因，绘制生长因子调控的系统图谱。\n特点优势：首次在体细胞层面绘制哺乳动物睾丸生长因子调控图谱，并验证了人类患者中基因表达变化的保守性。\n数据规模：使用同一动物具有一个受精和不育睾丸的小鼠模型，对比受精和不育人类患者。\n关键结果：推断支持细胞中 Sox9 控制 Dhh 等下游基因；敲除 Dhh 增强子降低表达，敲除全基因损害精子发生。",
+        "reason": "研究问题：T1D 患者中存活 β 细胞逃避免疫杀伤的机制尚不清楚，且难以研究。\n方法：基于基因调控网络推断的聚类方法，应用于 T1D、风险及非糖尿病供体的胰岛 scRNA-seq 数据。\n模型功能：识别 T1D 患者中新型 β 细胞亚型，定义其特征及逃避免疫杀伤的机制。\n特点优势：结合基因调控网络推断、公共数据重分析及免疫荧光验证，揭示细胞身份丧失。\n关键结果：鉴定出由 IRF1 活动定义的新型 β 细胞亚型，免疫调节基因表达增加，炎症细胞因子驱动该表型。",
+        "is_extractive": false,
+        "one_line": "患者"
+      },
+      {
+        "uid": "arxiv:2612.07279v1",
+        "source": "arxiv",
+        "source_id": "2612.07279v1",
+        "title": "Logistic Linearization of Gene Regulatory Networks:Affine Approximations, Error Bounds, and Bifurcation Analysis",
+        "abstract": "Models of gene regulatory networks describe how each gene is switched on or off by proteins that other genes produce. These switches are S-shaped regulation functions, so the models are nonlinear, and their analysis and the design of synthetic circuits rely largely on simulation. We show how such a model can be replaced, near the switching thresholds, by a linear model whose error is known exactly. Each switch is written as a logistic function with the same threshold, and the same slope there, as the usual Hill function. The error of the straight-line approximation of a logistic switch then has an exact closed form; it is of third order near the threshold and gives rigorous bounds for switches combined by AND and OR logic. For any network whose regulation is given by Boolean rules, the linear model is written directly from the wiring diagram, and an exact identity gives the error of its steady state. For rings of repressing genes, such as the repressilator, the linear model gives the oscillation threshold and frequency in closed form; both are exact for the nonlinear ring when its steady state lies at the thresholds. Benchmark circuits show where the approximation is accurate and where it fails. Finally, the linear model supports pole placement, linear--quadratic and robust feedback design. For inducer inputs, which act multiplicatively, we certify a region of initial states from which the controlled nonlinear network returns to its target, and feedback suppresses the oscillations of the repressilator.",
+        "authors": [
+          "Ismail Belgacem"
+        ],
+        "journal": "arXiv 预印本",
+        "published": "2026-12-04",
+        "doi": "",
+        "url": "http://arxiv.org/abs/2612.07279v1",
+        "score": 6.5,
+        "matched_terms": [
+          "gene regulatory network"
+        ],
+        "bucket": "focus",
+        "reason": "研究问题：基因调控网络具有非线性S形调节函数，传统分析依赖仿真。本文解决如何用线性模型替换非线性模型并分析其误差与分岔。\n方法：提出逻辑线性化方法，将S形调节函数在阈值附近用具有相同阈值和斜率的直线近似，误差具有精确闭式形式。\n模型功能：计算网络稳态误差，确定振荡阈值与频率，支持极点配置、线性-二次及鲁棒反馈设计。\n特点优势：误差为三阶且具精确闭式，直接源自连接图，对抑制环振荡阈值和频率给出闭式解且在特定条件下精确。\n关键结果：误差为三阶；Repressilator振荡阈值和频率为闭式解；反馈抑制Repressilator振荡。",
         "is_extractive": false,
         "one_line": "基因调控网络、调控网络"
       },
       {
-        "uid": "pubmed:43198529",
-        "source": "pubmed",
-        "source_id": "43198529",
-        "title": "A virtual-cell engine for dissecting dynamic gene regulatory network and in silico perturbation.",
-        "abstract": "Resolving how gene regulatory networks (GRNs) change during differentiation remains challenging with single-cell transcriptomic data. To address this, we developed CellProphet, a framework that formulates dynamic GRN reconstruction as an inverse forecasting problem. Its Transformer learns directed transcription factor (TF)-target gene coefficients using temporal and TF-source masks, predicting expression in a forecasting window from a watching window of pseudotime-ordered cells. Applied across successive windows, CellProphet generates time-resolved GRNs and enables in silico perturbation analysis. Across seven BEELINE differentiation datasets, it achieved the highest mean performance across all four evaluation metrics among eleven competing methods. CellProphet identified established and candidate regulators of mouse embryonic stem cell differentiation, with multi-modal epigenomic evidence supporting predicted Nanog targets. In hematopoietic differentiation, it reconstructed dynamic regulatory trajectories and predicted cell fate changes following Gata1 and Spi1 perturbations.",
+        "uid": "arxiv:2611.17232v1",
+        "source": "arxiv",
+        "source_id": "2611.17232v1",
+        "title": "Luenberger observers for two-gene regulatory networks with sigmoidal regulation: explicit observability conditioning, polytopic convergence certificates, and a logistic--Hill comparison",
+        "abstract": "Only a few species of a gene regulatory network can be measured, so the others must be reconstructed by a state observer, and how well this works depends on the function chosen to describe regulation. We examine this for the two-gene negative feedback loop with one measured protein, for monotone regulation functions including the logistic function and the Hill function with its leaky and shifted variants. Using standard tools, we show that the answer is set by the smallest and the largest slope of the regulation function on the concentrations visited. For every function considered, the unmeasured concentration can be recovered from the measured signal and its rate of change, with an error sensitivity set by the smallest slope. A Luenberger observer with explicit gains converges exponentially from any initial guess and tolerates bounded measurement noise whenever a checkable matrix condition involving only the largest slope holds, as it does for every model examined with bounded slopes. The guaranteed rate cannot exceed the degradation rate of the unmeasured protein unless the smallest slope is positive, and faster rates then hold only for small initial errors. All reported rates are certified from above and below. At matched threshold and steepness, no family is uniformly better: the logistic function is better conditioned when the threshold lies mid-range, leaky or shifted Hill functions when it lies low. Hill functions with exponent below one have an unbounded slope at zero concentration and lose the global guarantee, which logistic and shifted Hill functions keep.",
         "authors": [
-          "Rui Peng",
-          "Yuanxu Gao",
-          "Yihan Chen",
-          "Jinzhuo Wang"
+          "Ismail Belgacem"
         ],
-        "journal": "Cell reports methods",
-        "published": "2026-12-16",
-        "doi": "10.1016/j.crmeth.2026.101696",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/43198529/",
-        "score": 14.357,
+        "journal": "arXiv 预印本",
+        "published": "2026-11-12",
+        "doi": "",
+        "url": "http://arxiv.org/abs/2611.17232v1",
+        "score": 6.5,
         "matched_terms": [
-          "gene regulatory network",
-          "grn",
-          "transcription factor"
+          "gene regulatory network"
         ],
         "bucket": "focus",
-        "reason": "研究问题：围绕基因调控网络、调控网络、扰动，针对该任务的关键难点给出新方案。\n现状不足：仍存在挑战。\n模型功能：可评估候选调控关系。\n特点优势：引入拟时序刻画动态过程；计算效率高、可扩展。",
-        "is_extractive": true,
-        "one_line": "基因调控网络、调控网络、扰动"
+        "reason": "研究问题：解决基因调控网络中仅测量少数基因，需通过状态观测器重建其余基因，且重建效果取决于调控函数选择的问题。\n方法：提出具有显式增益的Luenberger观测器，利用涉及最大斜率的可检查矩阵条件。\n模型功能：从测量信号及其变化率恢复未测量浓度，从任意初始猜测指数收敛，容忍有界测量噪声。\n特点优势：具有显式增益，仅需检查涉及最大斜率的矩阵条件，所有速率均从上方和下方认证。\n关键结果：保证速率不超过未测量蛋白降解率；在匹配阈值陡度下，逻辑函数在中位阈值更好。\n局限：指数小于1的Hill函数在零浓度处斜率无界，失去全局保证。",
+        "is_extractive": false,
+        "one_line": "基因调控网络、调控网络"
       },
       {
-        "uid": "pubmed:43193895",
-        "source": "pubmed",
-        "source_id": "43193895",
-        "title": "External biological validation of foundation-model gene regulatory networks: perturbation bridging, ChIP-Seq binding support, and essential-gene agreement.",
-        "abstract": "Gene regulatory network (GRN) inference from single-cell foundation models produces dense attention-derived edge rankings, yet evaluation typically relies on a single reference database whose biases are poorly characterized. No systematic framework exists for testing these edges against multiple independent sources of biological evidence. We present a three-modality external validation framework that tests foundation-model GRNs against functional perturbation evidence from Perturb-seq, physical binding data from five ChIP-seq atlases, and phenotypic dependencies from genome-wide CRISPR screens (DepMap). For perturbation bridging, attention-derived edges reach 87.4 × enrichment over random against canonical references, but only 24.3% of perturbations carry nonzero recall and cross-regime rank agreement is weak (Spearman ρ = 0.449, 95% bootstrap CI [ - 0.15, 0.86]). An in-silico-perturbation edge source derived from the same model recovers substantially more perturbation-supported edges than attention (768 vs. 182 against the canonical reference; 25 vs. 4 against an independent reference) at comparable per-edge enrichment, although absolute precision stays low. A second foundation model (Geneformer) and classical baselines (co-expression, GRNBoost2) behave similarly, so the pattern is not specific to scGPT. For ChIP-seq support, a method-conditioned null finds 11 of 30 method-atlas pairs significant (both ENCODE atlases; enrichment 1.24-1.48 × ), but a source-conditioned null removes all significance, revealing null-family dependence. For essential-gene agreement, immune-tissue DepMap data (release 25Q3) show enrichment of Polycomb regulators EZH2 and SUZ12 (lineage-conditioned dependency-prevalence permutation z = 5.51 and 5.11; Benjamini-Hochberg q = 0.016), while lung and kidney yield no significant TFs. External support for foundation-model GRNs is narrow, tissue-specific, and highly sensitive to methodological choices, and these properties hold across a panel of eight foundation models spanning six architectures-no model recovers regulatory edges above chance by more than a slim margin, and the best models are statistically indistinguishable-and are matched by classical baselines. The validation modalities are largely non-redundant-two of three pairwise correlations are near zero and no individual edge is corroborated by more than one modality-meaning single-reference evaluation is unreliable. We propose a standardized \"external validation card\"-reported both per method and, in a more granular form, per individual edge-for multi-modal reporting as a practical step toward more honest GRN assessment. Not applicable.",
+        "uid": "openalex:W7252693834",
+        "source": "openalex",
+        "source_id": "W7252693834",
+        "title": "Cells are not sentences: rank-based tokenization in single-cell foundation models limits the capture of gene regulation",
+        "abstract": "Single-cell foundation models (scFMs) learn representations of gene expression by treating cells as sequences of gene tokens, often ordered by expression rank. These models perform competitively in benchmarks of cell-type classification, yet they often provide limited improvements over simpler methods for regulatory network inference and perturbation prediction. Here we investigate whether these limitations relate to the gene relationships learned during pretraining. Specifically, we distinguish co-occurrence, reflecting shared rank contexts across cells, from co-variation, reflecting coordinated changes in expression levels. Two genes can occupy distant positions in expression-ranked sequences yet co-vary as a result of regulatory interactions. We thus test which relationships rank-based models learn and whether these model representations provide regulatory information beyond these statistical associations. During training, rank-tokenized transformers aligned their gene geometry with rank co-occurrence rather than co-variation, whereas expression-based approaches aligned substantially better. In GRN inference evaluation, rank-tokenized models recovered the simulated GRN at near-chance levels, while expression-aware approaches achieved higher recovery. In real single-cell data, pretrained embeddings recovered ChIP-seq interactions comparably to atlas-scale PCA and co-occurrence. Across T-cell states, changes in model-derived gene similarities showed little correspondence with changes in CRISPRi effects. Their representations also did not improve over a simple mean baseline in perturbation-response prediction, compared to substantially larger gains from external gene knowledge. Thus, capturing ranking-derived associations did not translate into substantial additional performance for regulatory prediction. These findings show that rank-tokenized training can reinforce gene co-occurrence without capturing co-variation caused by gene regulation. We identify expression encoding and training objectives as joint priorities for improving scFMs for regulatory inference and perturbation prediction. Our study exposes a limitation of adapting language-model formulations to single-cell data. Progress towards mechanistic cell modeling should therefore be assessed by whether alternative encoding approaches capture state-dependent gene regulatory effects, beyond their performance in cell-level classification and transfer.",
         "authors": [
-          "Ihor Kendiukhov"
+          "Zhengyuan Xue",
+          "Yicheng Gao",
+          "Yuhan Jia",
+          "Francesco Paolo Casale",
+          "Fabian Joachim Theis",
+          "Weixu Wang",
+          "Daniel Kotlarz"
         ],
-        "journal": "BMC bioinformatics",
-        "published": "2026-12-10",
-        "doi": "10.1186/s12859-026-06764-x",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/43193895/",
-        "score": 10.8,
+        "journal": "bioRxiv (Cold Spring Harbor Laboratory)",
+        "published": "2026-12-17",
+        "doi": "10.64898/2026.12.16.774671",
+        "url": "https://doi.org/10.64898/2026.12.16.774671",
+        "score": 5.371,
         "matched_terms": [
-          "gene regulatory network",
           "grn"
         ],
-        "bucket": "focus",
-        "reason": "研究问题：围绕扰动，针对该任务的关键难点给出新方案。\n模型功能：可评估候选调控关系。",
-        "is_extractive": true,
-        "one_line": "基因调控网络、调控网络、扰动"
-      },
-      {
-        "uid": "pubmed:42994031",
-        "source": "pubmed",
-        "source_id": "42994031",
-        "title": "HMVPS-DRP: Hybrid multi-view representation learning and pathway-state-aware graph learning for interpretable cancer drug response prediction with multi-omics data.",
-        "abstract": "Cancer drug response prediction is an important task in precision oncology and can support personalized treatment and candidate anticancer drug screening. Although many deep learning methods have been developed, existing approaches still do not fully exploit complementary information from different molecular views of drugs. Meanwhile, multi-omics data are often processed by independent encoders or simple fusion strategies, which limits the characterization of cell line molecular states. In addition, jointly modeling pathway structural priors and cell-line-specific pathway activity remains challenging. To address these limitations, we propose HMVPS-DRP, an interpretable multi-omics framework that integrates hybrid multi-view representation learning with pathway-state-aware graph learning. HMVPS-DRP first jointly learns molecular graph topology, SMILES sequence semantics, and substructure information from ECFP fingerprints to obtain complementary and comprehensive drug representations. Meanwhile, pathway connections based on gene-set overlap and cell-line-specific pathway activity states are integrated into pathway-cell line heterogeneous graphs, allowing the model to combine pathway structural information with cell-line-specific functional states. We further design a condition aware aggregation module that uses multi-omics data to regulate pathway information propagation and attention based feature aggregation, thereby enhancing cell line representation learning. Comprehensive experiments on the GDSC and PRISM datasets demonstrate the predictive performance of HMVPS-DRP. On the primary GDSC dataset, HMVPS-DRP achieves an RMSE of 0.9410, a PCC of 0.9364, and an SCC of 0.9165. Pathway and gene attribution analyses provide molecular-level interpretations of model predictions, while a melanoma case study highlights the potential of HMVPS-DRP to predict drug responses and support candidate anticancer drug screening.",
-        "authors": [
-          "Wei Wang",
-          "Di Wang",
-          "Biao Li",
-          "Yun Zhou"
-        ],
-        "journal": "Computational biology and chemistry",
-        "published": "2026-11-04",
-        "doi": "10.1016/j.compbiolchem.2026.109528",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/42994031/",
-        "score": 4.8,
-        "matched_terms": [
-          "drug response"
-        ],
         "bucket": "adjacent",
-        "reason": "研究问题：围绕药物响应、表征学习、预测，针对该任务的关键难点给出新方案。\n现状不足：仍存在挑战。\n方法：HMVPS-DRP，将药物响应、表征学习、预测纳入统一框架。\n模型功能：可预测药物响应。\n特点优势：联合建模全局与局部信息；可解释性强。",
+        "reason": "研究问题：围绕基础模型、单细胞，针对该任务的关键难点给出新方案。\n模型功能：可推断基因调控网络、模拟细胞在扰动下的响应、完成细胞类型分类。\n特点优势：具备跨物种或跨细胞系泛化能力。\n局限：该研究在单细胞方面仍有改进空间。",
         "is_extractive": true,
-        "one_line": "HMVPS-DRP · 药物响应、表征学习"
+        "one_line": "基础模型、单细胞"
       },
       {
-        "uid": "biorxiv:10.64898/2026.12.10.773033",
-        "source": "biorxiv",
-        "source_id": "10.64898/2026.12.10.773033",
-        "title": "Cell type-specific decoding of microenvironmental signaling in mammalian heart regeneration",
-        "abstract": "Regeneration requires coordinated responses across diverse cell types to restore tissue structure and function. Signaling networks are essential for cellular communication, yet how they are integrated within the injury microenvironment to produce coherent tissue-level repair remains poorly understood. Here, we show that regeneration is driven by cell type-specific decoding of a shared signaling environment. Using spatial transcriptomics, we identify the injury border zone as a signaling niche that coordinates repair in regenerating neonatal mouse hearts. To systematically interrogate these signals, we develop Single-Cell REgenerative Environmental Mapping by sequencing (SCREEM-seq), which combines multicellular perturbation with single-cell transcriptomic readouts. We find that many regeneration-associated ligands elicit broad transcriptional responses across cardiac cell populations but drive distinct, cell type-specific regenerative phenotypes. Notably, immune-derived factors, including Osm, IL-17a, and Ccl24, selectively promote cardiomyocyte proliferation, suppress fibroblast activation, and enhance endothelial angiogenesis, respectively. Combinatorial delivery of these signals enhances cardiac repair in non-regenerative hearts in vivo. Together, our findings demonstrate that tissue repair emerges from coordinated, multi-lineage responses to a shared signaling landscape and establish a framework for decoding microenvironmental control of regeneration.",
+        "uid": "pubmed:43209245",
+        "source": "pubmed",
+        "source_id": "43209245",
+        "title": "When does a virtual cell make a pharmacological prediction?",
+        "abstract": "AI-enabled virtual cells increasingly predict cellular responses to chemical perturbations. Such predictions can be pharmacological when the intervention, biological context, response estimand, and relevant experimental conditions are sufficiently specified, but stronger claims concerning mechanism, therapeutic efficacy, or decision utility require additional evidence. Herein, the author examines the recent primary studies, benchmarks, and perspectives on virtual-cell and perturbation-response modeling, including literature through September 2026. The article introduces pharmacological well-posedness through intervention, biological-context, and response clauses that specify the prediction, plus a use-and-evidence clause linking it to intended applications. The author further argues that generalization is boundary-specific across chemical, mechanistic, biological-context, exposure/time, and experimental-system transfer, whereas prospective evaluation is an orthogonal evidence-generation mode. Decision-grade use of virtual-cell predictions requires more than benchmark accuracy. It requires preserved pharmacological specification, explicit response estimands, decision-relevant uncertainty, and validation matched to the relevant evaluation condition. Virtual cells should be judged by whether they support clearly specified, appropriately bounded, and experimentally testable pharmacological decisions rather than by scale or predictive performance alone.",
         "authors": [
-          "Miriyala, S.",
-          " Padilla, E. T.",
-          " Berg, K.",
-          " Yee, D. J.",
-          " Cui, M."
+          "Antonio Lavecchia"
         ],
-        "journal": "bioRxiv 预印本",
-        "published": "2026-12-12",
-        "doi": "10.64898/2026.12.10.773033",
-        "url": "https://www.biorxiv.org/content/10.64898/2026.12.10.773033v1",
-        "score": 0.8,
-        "matched_terms": [],
+        "journal": "Expert opinion on drug discovery",
+        "published": "2026-12-18",
+        "doi": "10.1080/17460441.2026.2782116",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43209245/",
+        "score": 6.286,
+        "matched_terms": [
+          "chemical perturbation",
+          "pharmacological"
+        ],
         "bucket": "serendipity",
-        "reason": "研究问题：围绕细胞类型，针对该任务的关键难点给出新方案。\n方法：Single-Cell，将空间转录组、扰动、单细胞纳入统一框架。",
+        "reason": "研究问题：围绕药理学、预测，针对该任务的关键难点给出新方案。\n模型功能：可评估候选调控关系。\n特点优势：具备跨物种或跨细胞系泛化能力。",
         "is_extractive": true,
-        "one_line": "Single-Cell · 细胞类型"
+        "one_line": "药理学、预测"
       }
     ]
   },
