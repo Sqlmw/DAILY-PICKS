@@ -1,5 +1,150 @@
 [
   {
+    "date": "2026-12-21",
+    "generated_at": "2026-12-21T04:10:12+00:00",
+    "interest": "跨物种迁移、基因网络调控、加药后响应预测；同时保留对邻近方向和跨界方法的关注",
+    "items": [
+      {
+        "uid": "pubmed:43210875",
+        "source": "pubmed",
+        "source_id": "43210875",
+        "title": "Testis somatic cell gene regulatory networks underlie feedback responses to the depletion of male germ cells.",
+        "abstract": "Mammalian germline maintenance is mediated through cross-talk between germ cells and their somatic cell environment. We developed a mouse model with one fertile and one infertile testis within the same animal to compare gene expression and chromatin accessibility across fertility states. Sertoli cells and peritubular myoid cells displayed the greatest transcriptional and epigenetic differences in genes related to growth factors, extracellular matrix, and fibrosis. We identified transcription factors, target regions, and genes consistently altered between infertile and fertile testes. Key factors such as Sox9 in Sertoli cells were inferred to control downstream genes including Dhh. As validation, knockout of a predicted enhancer in the first intron of Dhh reduced its expression, whereas knockout of the full gene impaired spermatogenesis. Comparison of fertile and infertile human patients indicated conserved gene expression changes consistent with mouse. This work presents a comprehensive gene regulatory network analysis of somatic cells, providing a systematic map of growth factor regulation in the mammalian testis.",
+        "authors": [
+          "Eoin C Whelan",
+          "John J Swain",
+          "Antonia Rotolo",
+          "Jonathan H Sussman",
+          "Mingyue Guo",
+          "Nicolae A Leu",
+          "David Smith",
+          "Mary R Avarbock"
+        ],
+        "journal": "Science advances",
+        "published": "2026-12-18",
+        "doi": "10.1126/sciadv.aed7154",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43210875/",
+        "score": 14.357,
+        "matched_terms": [
+          "chromatin accessibility",
+          "gene regulatory network",
+          "transcription factor"
+        ],
+        "bucket": "focus",
+        "reason": "研究问题：围绕基因调控网络、调控网络，针对该任务的关键难点给出新方案。",
+        "is_extractive": true,
+        "one_line": "基因调控网络、调控网络",
+        "abstract_zh": "哺乳动物生殖系维持是通过生殖细胞与其体细胞环境之间的相互作用介导的。我们开发了一种小鼠模型，在同一只动物体内拥有一对具有生育力和不育的睾丸，以比较不同生育状态下的基因表达和染色质可及性。支持细胞和管周肌细胞在生长因子、细胞外基质和纤维化相关基因方面表现出最大的转录和表观遗传差异。我们鉴定出了在不育和生育睾丸之间持续改变的转录因子、靶区和基因。推断支持细胞中的关键因子如 Sox9 控制下游基因包括 Dhh。作为验证，敲除 Dhh 第一个内含子中的预测增强子降低了其表达，而敲除全基因则损害了精子发生。对生育和不育人类患者的比较表明，基因表达的变化是一致的。这项工作呈现了体细胞的综合基因调控网络分析，为哺乳动物睾丸中生长因子调控提供了系统图谱。"
+      },
+      {
+        "uid": "pubmed:43198529",
+        "source": "pubmed",
+        "source_id": "43198529",
+        "title": "A virtual-cell engine for dissecting dynamic gene regulatory network and in silico perturbation.",
+        "abstract": "Resolving how gene regulatory networks (GRNs) change during differentiation remains challenging with single-cell transcriptomic data. To address this, we developed CellProphet, a framework that formulates dynamic GRN reconstruction as an inverse forecasting problem. Its Transformer learns directed transcription factor (TF)-target gene coefficients using temporal and TF-source masks, predicting expression in a forecasting window from a watching window of pseudotime-ordered cells. Applied across successive windows, CellProphet generates time-resolved GRNs and enables in silico perturbation analysis. Across seven BEELINE differentiation datasets, it achieved the highest mean performance across all four evaluation metrics among eleven competing methods. CellProphet identified established and candidate regulators of mouse embryonic stem cell differentiation, with multi-modal epigenomic evidence supporting predicted Nanog targets. In hematopoietic differentiation, it reconstructed dynamic regulatory trajectories and predicted cell fate changes following Gata1 and Spi1 perturbations.",
+        "authors": [
+          "Rui Peng",
+          "Yuanxu Gao",
+          "Yihan Chen",
+          "Jinzhuo Wang"
+        ],
+        "journal": "Cell reports methods",
+        "published": "2026-12-16",
+        "doi": "10.1016/j.crmeth.2026.101696",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43198529/",
+        "score": 13.929,
+        "matched_terms": [
+          "gene regulatory network",
+          "grn",
+          "transcription factor"
+        ],
+        "bucket": "focus",
+        "reason": "研究问题：利用单细胞转录组数据解析分化过程中基因调控网络（GRNs）的变化具有挑战性。\n方法：CellProphet 框架，将动态 GRN 重构 formulated 为逆预测问题。\n模型功能：Transformer 学习 TF-靶基因系数，预测表达，生成时间分辨 GRNs，支持虚拟扰动分析。\n特点优势：使用时间掩码和 TF-源掩码，在 7 个 BEELINE 数据集的 4 个指标上达到最高平均性能。\n数据规模：7 个 BEELINE 分化数据集。\n关键结果：在 11 种竞争方法中，在所有 4 个评估指标上均达到最高平均性能。",
+        "is_extractive": false,
+        "one_line": "基因调控网络、调控网络、扰动",
+        "abstract_zh": "利用单细胞转录组数据解决基因调控网络（GRN）在分化过程中如何变化仍然具有挑战性。为此，我们开发了 CellProphet，一个将动态 GRN 重构表述为逆预测问题的框架。其 Transformer 利用时间掩码和 TF 源掩码学习定向转录因子（TF）-靶基因系数，从伪时间排序细胞的观察窗口预测预测窗口内的表达。在连续窗口上应用 CellProphet 可生成时间分辨的 GRN 并支持计算机模拟扰动分析。在七个 BEELINE 分化数据集上，它在十一种竞争方法中在所有四个评估指标上的平均性能最高。CellProphet 鉴定了小鼠胚胎干细胞分化的已确立和候选调节因子，多模态表观基因组证据支持预测的 Nanog 靶点。在造血分化中，它重构了动态调控轨迹，并预测了 Gata1 和 Spi1 扰动后的细胞命运变化。"
+      },
+      {
+        "uid": "pubmed:43193895",
+        "source": "pubmed",
+        "source_id": "43193895",
+        "title": "External biological validation of foundation-model gene regulatory networks: perturbation bridging, ChIP-Seq binding support, and essential-gene agreement.",
+        "abstract": "Gene regulatory network (GRN) inference from single-cell foundation models produces dense attention-derived edge rankings, yet evaluation typically relies on a single reference database whose biases are poorly characterized. No systematic framework exists for testing these edges against multiple independent sources of biological evidence. We present a three-modality external validation framework that tests foundation-model GRNs against functional perturbation evidence from Perturb-seq, physical binding data from five ChIP-seq atlases, and phenotypic dependencies from genome-wide CRISPR screens (DepMap). For perturbation bridging, attention-derived edges reach 87.4 × enrichment over random against canonical references, but only 24.3% of perturbations carry nonzero recall and cross-regime rank agreement is weak (Spearman ρ = 0.449, 95% bootstrap CI [ - 0.15, 0.86]). An in-silico-perturbation edge source derived from the same model recovers substantially more perturbation-supported edges than attention (768 vs. 182 against the canonical reference; 25 vs. 4 against an independent reference) at comparable per-edge enrichment, although absolute precision stays low. A second foundation model (Geneformer) and classical baselines (co-expression, GRNBoost2) behave similarly, so the pattern is not specific to scGPT. For ChIP-seq support, a method-conditioned null finds 11 of 30 method-atlas pairs significant (both ENCODE atlases; enrichment 1.24-1.48 × ), but a source-conditioned null removes all significance, revealing null-family dependence. For essential-gene agreement, immune-tissue DepMap data (release 25Q3) show enrichment of Polycomb regulators EZH2 and SUZ12 (lineage-conditioned dependency-prevalence permutation z = 5.51 and 5.11; Benjamini-Hochberg q = 0.016), while lung and kidney yield no significant TFs. External support for foundation-model GRNs is narrow, tissue-specific, and highly sensitive to methodological choices, and these properties hold across a panel of eight foundation models spanning six architectures-no model recovers regulatory edges above chance by more than a slim margin, and the best models are statistically indistinguishable-and are matched by classical baselines. The validation modalities are largely non-redundant-two of three pairwise correlations are near zero and no individual edge is corroborated by more than one modality-meaning single-reference evaluation is unreliable. We propose a standardized \"external validation card\"-reported both per method and, in a more granular form, per individual edge-for multi-modal reporting as a practical step toward more honest GRN assessment. Not applicable.",
+        "authors": [
+          "Ihor Kendiukhov"
+        ],
+        "journal": "BMC bioinformatics",
+        "published": "2026-12-10",
+        "doi": "10.1186/s12859-026-06764-x",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43193895/",
+        "score": 10.8,
+        "matched_terms": [
+          "gene regulatory network",
+          "grn"
+        ],
+        "bucket": "focus",
+        "reason": "研究问题：解决单细胞基础模型GRN评估缺乏多源生物学证据框架的问题，验证其边排名的可靠性。\n现状不足：评估依赖单一参考数据库且偏差不明，缺乏测试GRN边与多源生物学证据的系统框架。\n方法：提出三模态外部验证框架，测试基础模型GRN与Perturb-seq、5个ChIP-seq图谱及DepMap数据。\n模型功能：评估GRN边排名，支持功能扰动证据、物理结合数据和表型依赖性验证。\n特点优势：使用多模态非冗余证据，揭示方法敏感性，提出标准化外部验证卡。\n数据规模：5个ChIP-seq图谱，DepMap数据，8个基础模型（6种架构）。\n关键结果：注意力边富集87.4倍，仅24.3%扰动有非零召回，Spearman ρ=0.449；ChIP-seq富集1.24-1.48倍；EZH2/SUZ12 z=5.51/5.11。\n局限：外部支持狭窄、组织特异性，对方法选择高度敏感，且验证模态非冗余。",
+        "is_extractive": false,
+        "one_line": "基因调控网络、调控网络、扰动",
+        "abstract_zh": "从单细胞基础模型推断基因调控网络（GRN）会产生密集的注意力衍生边排名，但评估通常依赖于单一参考数据库，其偏差特征尚不明确。不存在将这些边与多个独立的生物学证据来源进行测试的系统性框架。我们提出了一个三模态外部验证框架，将基础模型 GRN 与 Perturb-seq 的功能扰动证据、五个 ChIP-seq 图谱的物理结合数据以及全基因组 CRISPR 屏幕的表型依赖性（DepMap）进行测试。对于扰动桥接，注意力衍生边相对于随机对照的富集倍数为 87.4 ×，但只有 24.3% 的扰动具有非零召回率，且跨模式排名一致性较弱（Spearman ρ = 0.449, 95% bootstrap CI [-0.15, 0.86]）。从同一模型导出的计算机模拟扰动边源比注意力边恢复了更多的扰动支持边（相对于标准参考为 768 vs 182；相对于独立参考为 25 vs 4），尽管绝对精度仍然较低。第二个基础模型（Geneformer）和经典基线（共表达、GRNBoost2）表现相似，因此该模式并非 scGPT 特有的。对于 ChIP-seq 支持，一种方法条件下的零假设发现了 30 个方法-图谱对中的 11 个具有显著性（均为 ENCODE 图谱；富集倍数 1.24-1.48 ×），但源条件下的零假设消除了所有显著性，揭示了零假设族依赖性。对于必需基因一致性，免疫组织 DepMap 数据（25Q3 版本）显示 Polycomb 调节因子 EZH2 和 SUZ12 的富集（谱系条件依赖性流行度置换 z = 5.51 和 5.11；Benjamini-Hochberg q = 0.016），而肺和肾脏则未显示显著的转录因子。基础模型 GRN 的外部支持狭窄、具有组织特异性，并且对方法选择高度敏感，这些特性在跨越六种架构的八个基础模型面板中均成立——没有一种模型能以微弱优势恢复超过随机水平的调控边，且最佳模型在统计学上无法区分——并且与经典基线相当。验证模态在很大程度上是非冗余的——三对两两相关性中有两个接近零，且没有单个边被超过一种模态证实——这意味着单参考评估是不可靠的。我们提出了一个标准化的“外部验证卡”——按方法和更细粒度的形式报告每个边——作为迈向更诚实的 GRN 评估的实际步骤。"
+      },
+      {
+        "uid": "pubmed:42994031",
+        "source": "pubmed",
+        "source_id": "42994031",
+        "title": "HMVPS-DRP: Hybrid multi-view representation learning and pathway-state-aware graph learning for interpretable cancer drug response prediction with multi-omics data.",
+        "abstract": "Cancer drug response prediction is an important task in precision oncology and can support personalized treatment and candidate anticancer drug screening. Although many deep learning methods have been developed, existing approaches still do not fully exploit complementary information from different molecular views of drugs. Meanwhile, multi-omics data are often processed by independent encoders or simple fusion strategies, which limits the characterization of cell line molecular states. In addition, jointly modeling pathway structural priors and cell-line-specific pathway activity remains challenging. To address these limitations, we propose HMVPS-DRP, an interpretable multi-omics framework that integrates hybrid multi-view representation learning with pathway-state-aware graph learning. HMVPS-DRP first jointly learns molecular graph topology, SMILES sequence semantics, and substructure information from ECFP fingerprints to obtain complementary and comprehensive drug representations. Meanwhile, pathway connections based on gene-set overlap and cell-line-specific pathway activity states are integrated into pathway-cell line heterogeneous graphs, allowing the model to combine pathway structural information with cell-line-specific functional states. We further design a condition aware aggregation module that uses multi-omics data to regulate pathway information propagation and attention based feature aggregation, thereby enhancing cell line representation learning. Comprehensive experiments on the GDSC and PRISM datasets demonstrate the predictive performance of HMVPS-DRP. On the primary GDSC dataset, HMVPS-DRP achieves an RMSE of 0.9410, a PCC of 0.9364, and an SCC of 0.9165. Pathway and gene attribution analyses provide molecular-level interpretations of model predictions, while a melanoma case study highlights the potential of HMVPS-DRP to predict drug responses and support candidate anticancer drug screening.",
+        "authors": [
+          "Wei Wang",
+          "Di Wang",
+          "Biao Li",
+          "Yun Zhou"
+        ],
+        "journal": "Computational biology and chemistry",
+        "published": "2026-11-04",
+        "doi": "10.1016/j.compbiolchem.2026.109528",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42994031/",
+        "score": 4.8,
+        "matched_terms": [
+          "drug response"
+        ],
+        "bucket": "adjacent",
+        "reason": "研究问题：现有方法未充分利用不同分子视图的互补信息，多组学数据独立编码限制了细胞系分子状态表征，且难以联合建模通路结构先验与细胞系特异性通路活性。\n现状不足：现有方法未充分利用不同分子视图的互补信息，多组学数据独立编码限制了细胞系分子状态表征，且联合建模通路结构先验与细胞系特异性通路活性具有挑战。\n方法：提出HMVPS-DRP框架，集成混合多视图表示学习与通路状态感知图学习，联合学习分子图拓扑、SMILES序列语义和ECFP子结构信息。\n模型功能：进行可解释的癌症药物反应预测，支持多组学数据处理，输出药物表示和细胞系表示，并提供通路和基因归因分析。\n特点优势：设计条件感知聚合模块，利用多组学数据调节通路信息传播和注意力特征聚合，结合通路结构信息与细胞系特异性功能状态。\n数据规模：使用GDSC和PRISM数据集，主要在GDSC数据集上验证。\n关键结果：在主要GDSC数据集上，RMSE为0.9410，PCC为0.9364，SCC为0.9165。",
+        "is_extractive": false,
+        "one_line": "HMVPS-DRP · 药物响应、表征学习",
+        "abstract_zh": "癌症药物反应预测是精准肿瘤学中的重要任务，可以支持个性化治疗和候选抗癌药物筛选。尽管开发了许多深度学习方法，现有方法仍未充分利用来自药物不同分子视图的互补信息。同时，多组学数据通常由独立的编码器或简单的融合策略处理，这限制了细胞系分子状态的表征。此外，联合建模通路结构先验和细胞系特异性通路活性仍然具有挑战性。为了解决这些局限性，我们提出了 HMVPS-DRP，一个可解释的多组学框架，它将混合多视图表示学习与通路状态感知图学习相结合。HMVPS-DRP 首先从 ECFP 指纹中联合学习分子图拓扑、SMILES 序列语义和子结构信息，以获得互补和全面的药物表示。同时，基于基因集重叠的通路连接和细胞系特异性通路活性状态被整合到通路-细胞系异构图中，使模型能够结合通路结构信息与细胞系特异性功能状态。我们进一步设计了一个条件感知聚合模块，利用多组学数据调节通路信息传播和基于注意力的特征聚合，从而增强细胞系表示学习。在 GDSC 和 PRISM 数据集上的综合实验证明了 HMVPS-DRP 的预测性能。在主要 GDSC 数据集上，HMVPS-DRP 达到了 RMSE 0.9410、PCC 0.9364 和 SCC 0.9165。通路和基因归因分析为模型预测提供了分子层面的解释，而黑色素瘤案例研究突出了 HMVPS-DRP 预测药物反应和支持候选抗癌药物筛选的潜力。"
+      },
+      {
+        "uid": "pubmed:43140834",
+        "source": "pubmed",
+        "source_id": "43140834",
+        "title": "Interpretable Drug Response Prediction via Integrating Cellular Multi-Omics and Drug Structures.",
+        "abstract": "Precision medicine aims to identify optimal treatments based on the molecular profiles of individual patients. However, accurately predicting drug response remains challenging due to substantial molecular heterogeneity and variability in treatment sensitivity. Integrating cellular multi-omics profiles with chemical information offers a promising approach to capturing the complex biological and chemical factors influencing drug response. In this study, we propose OmicsDRP, a dual-branch deep learning framework that integrates complementary representations of cellular multi-omics data and drug structures to predict drug sensitivity. Cross-validation experiments on the Genomics of Drug Sensitivity in Cancer dataset demonstrate that OmicsDRP outperforms conventional machine learning methods and achieves competitive predictive performance compared with existing deep learning models. Furthermore, interpretability analyses, including latent embedding visualization, SHAP-based feature attribution, and pathway enrichment analysis, identify biologically meaningful patterns associated with cellular characteristics and known drug mechanisms of action. Together, these findings suggest that OmicsDRP provides a promising framework for drug response prediction by combining predictive accuracy with biological interpretability.",
+        "authors": [
+          "Yunjun Ok",
+          "Myeongjae Cho",
+          "Sunyong Yoo",
+          "Myung-Gyun Kang",
+          "Junho Kim"
+        ],
+        "journal": "Computational and structural biotechnology journal",
+        "published": "2026-12-04",
+        "doi": "10.34133/csbj.0259",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43140834/",
+        "score": 5.0,
+        "matched_terms": [
+          "drug response",
+          "drug sensitivity"
+        ],
+        "bucket": "serendipity",
+        "reason": "研究问题：准确预测药物反应具有挑战性，因分子异质性和治疗敏感性变化。\n方法：提出 OmicsDRP 双分支深度学习框架，整合细胞多组学数据与药物结构。\n模型功能：预测药物敏感性，输出预测结果，支持交叉验证实验。\n特点优势：结合多组学与药物结构，具备潜在嵌入可视化、SHAP特征归因及通路富集分析能力。",
+        "is_extractive": false,
+        "one_line": "OmicsDRP · 药物响应、预测",
+        "abstract_zh": "精准医学旨在根据患者的分子特征确定最佳治疗方案。然而，由于显著的分子异质性和治疗敏感性差异，准确预测药物反应仍然具有挑战性。将细胞多组学特征与化学信息相结合为捕获影响药物反应的复杂生物和化学因素提供了一种有前景的方法。在本研究中，我们提出了 OmicsDRP，一个双分支深度学习框架，它整合了细胞多组学数据和药物结构的互补表示。在癌症药物敏感性基因组学数据集上的交叉验证实验表明，OmicsDRP 优于传统机器学习方法，并与现有深度学习模型相比具有竞争力的预测性能。此外，包括潜在嵌入可视化、基于 SHAP 的特征归因和通路富集分析在内的可解释性分析，识别了与细胞特征和已知药物作用机制相关的生物学有意义的模式。这些发现共同表明，OmicsDRP 通过结合预测准确性和生物学可解释性，为药物反应预测提供了一个有前景的框架。"
+      }
+    ]
+  },
+  {
     "date": "2026-12-20",
     "generated_at": "2026-12-20T15:18:22+00:00",
     "interest": "跨物种迁移、基因网络调控、加药后响应预测；同时保留对邻近方向和跨界方法的关注",
