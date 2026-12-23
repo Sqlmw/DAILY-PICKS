@@ -1,5 +1,152 @@
 [
   {
+    "date": "2026-12-23",
+    "generated_at": "2026-12-23T16:33:05+00:00",
+    "interest": "跨物种迁移、基因网络调控、加药后响应预测；同时保留对邻近方向和跨界方法的关注",
+    "items": [
+      {
+        "uid": "pubmed:43221849",
+        "source": "pubmed",
+        "source_id": "43221849",
+        "title": "MechaGRN: A Mechanism-Guided Directional Graph Network for Gene Regulatory Network Inference.",
+        "abstract": "Inferring gene regulatory networks (GRNs) is fundamental for elucidating cellular regulatory mechanisms and functional states. Existing approaches often overlook the directional nature of regulatory interactions and have limited ability to capture local structural motifs, constraining their performance in complex cellular contexts. To overcome these limitations, we present MechaGRN, a mechanism-guided, directional graph neural network for GRN inference. It integrates three complementary components. First, a self-attention module captures global dependencies in high-dimensional gene expression data. Second, a direction-aware propagation mechanism explicitly models forward and reverse regulatory flows via learnable directional weights, enabling a more accurate representation of asymmetric transcription factor (TF)-target interactions. Third, a higher-order structure enhancement strategy augments the modelling of cascade and cooperative regulatory patterns. Additionally, direction-sensitive edge representations are constructed to improve the prediction of regulatory relationships. Benchmarking on multiple real-world datasets shows that MechaGRN achieves superior area under the receiver operating characteristic curve (AUROC) and competitive area under the precision-recall curve (AUPRC) compared with state-of-the-art methods, particularly under severe class imbalance. The inferred networks also display biologically plausible topological properties, underscoring both the effectiveness and interpretability of our approach. The source code and data are freely available at https://github.com/HaoWuLab-Bioinformatics/MechaGRN. Supplementary data are available at Bioinformatics online.",
+        "authors": [
+          "Junliang Zhou",
+          "Haowen Wu",
+          "Yu Dou",
+          "Yixin Li",
+          "Xin Li",
+          "Hao Wu"
+        ],
+        "journal": "Bioinformatics (Oxford, England)",
+        "published": "2026-12-21",
+        "doi": "10.1093/bioinformatics/btag951",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43221849/",
+        "score": 17.571,
+        "matched_terms": [
+          "gene regulatory network",
+          "grn",
+          "transcription factor"
+        ],
+        "bucket": "focus",
+        "reason": "研究问题：现有方法忽略调控关系方向性，难以捕捉局部结构基序，限制了复杂细胞环境下的推断性能。\n现状不足：忽略调控关系的方向性，难以捕捉局部结构基序。\n方法：提出MechaGRN，一种机制引导的方向性图神经网络。\n模型功能：捕捉全局依赖，建模正向反向调控流，增强级联协同模式，预测调控关系。\n特点优势：自注意力模块捕捉全局依赖，方向感知传播建模不对称调控流，高阶结构增强级联模式。\n关键结果：在多个真实世界数据集上，AUROC和AUPRC优于最先进方法，尤其在严重类别不平衡时。",
+        "is_extractive": false,
+        "one_line": "MechaGRN · 基因调控网络、调控网络"
+      },
+      {
+        "uid": "pubmed:43227081",
+        "source": "pubmed",
+        "source_id": "43227081",
+        "title": "Gene regulatory networks define human airway epithelial cell types and their distinct responses to type I interferon.",
+        "abstract": "The human airway epithelium (HAE) is composed of diverse cell types that coordinate essential functions and host defenses. Among these defenses, interferons (IFNs) are central to activating antiviral programs. At single-cell resolution, we characterized the transcriptomes and accessible chromatin landscapes of HAE cell types, at baseline and following IFNβ stimulation. Analysis of the IFN response identified a shared transcriptional program across HAE cell types, and an expanded set of interferon-responsive genes exhibiting cell type-associated expression patterns. The scRNA-seq and snATAC-seq data informed a gene regulatory network (GRN), which we analyzed to predict how transcription factors shape the cell type-associated chromatin landscape and orchestrate distinct cell type-associated IFN-responsive gene expression programs. Independent scRNA-seq datasets support the GRN-prioritized regulators in the context of respiratory virus infection. Together, the GRN and underlying data provide a blueprint for molecular regulation of complex HAE innate immune responses and therapeutic strategies to enhance host antiviral defense.",
+        "authors": [
+          "Anthony T Bejjani",
+          "Alec P Pankow",
+          "Ava R Lamberty",
+          "Jorg J A Calis",
+          "Kira A Griswold",
+          "Ethan Iverson",
+          "Andy Kuo",
+          "Akshata N Rudrapatna"
+        ],
+        "journal": "Cell reports",
+        "published": "2026-12-22",
+        "doi": "10.1016/j.celrep.2026.118487",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43227081/",
+        "score": 14.786,
+        "matched_terms": [
+          "gene regulatory network",
+          "grn",
+          "transcription factor"
+        ],
+        "bucket": "focus",
+        "reason": "研究问题：人类气道上皮细胞类型在干扰素刺激下的响应机制及转录因子调控网络。\n方法：基于scRNA-seq和snATAC-seq数据构建基因调控网络（GRN）。\n模型功能：预测转录因子如何塑造细胞类型相关染色质景观并协调IFN响应基因程序。\n特点优势：结合scRNA-seq和snATAC-seq数据，在呼吸道病毒感染背景下验证GRN。\n关键结果：识别了跨HAE细胞类型的共享转录程序及扩大的IFN响应基因集。",
+        "is_extractive": false,
+        "one_line": "基因调控网络、调控网络、细胞类型"
+      },
+      {
+        "uid": "biorxiv:10.64898/2026.12.13.773678",
+        "source": "biorxiv",
+        "source_id": "10.64898/2026.12.13.773678",
+        "title": "An Evolutionary Algorithm for the Discovery and Refinement of Gene Regulatory Networks",
+        "abstract": "Gene regulatory networks (GRNs) are capable of illustrating the specific regulatory interactions between genes, which help showcase how certain genes work together to output specific functions in differentiated cells. Being able to produce such gene regulatory networks, based on time-series expression data, therefore remains a priority in systems biology. To address this, we developed a two-stage evolutionary algorithm. First, the algorithm produces random GRNs and searches through kinetic parameters and logic gate-based rate laws to evolve towards a given protein concentration time series. The second stage then refines successful networks separately, chosen to allow for a diverse set of successful GRNs. It does so by penalizing the fitness function in terms of network size. We tested seven sets of logic gates - single-gated activation, single-gated inhibition, OR, AND, NOR, NAND, XOR, and EQ - on an oscillator objective function. Single-input rate laws showed a 58.5% rate of making successful oscillators, compared to 20.5% when using all logic gates. For the refinement algorithm, the median edge count decreased by 33.3% when compared to the original network (n=291). Using Jacobian analysis, 92% of models were sustained oscillators (n=150). The search also showcases a near threefold increase in speed as CPU workers approached 6 cores. These results show that regulatory functions during search affect network curation, and refinement can reduce network size notably while remaining the prescribed trajectory.",
+        "authors": [
+          "Sauro, H. M.",
+          " Singh, K."
+        ],
+        "journal": "bioRxiv 预印本",
+        "published": "2026-12-16",
+        "doi": "10.64898/2026.12.13.773678",
+        "url": "https://www.biorxiv.org/content/10.64898/2026.12.13.773678v1",
+        "score": 10.0,
+        "matched_terms": [
+          "gene regulatory network",
+          "grn"
+        ],
+        "bucket": "focus",
+        "reason": "研究问题：围绕基因调控网络、调控网络，针对该任务的关键难点给出新方案。",
+        "is_extractive": true,
+        "one_line": "基因调控网络、调控网络"
+      },
+      {
+        "uid": "arxiv:2612.32901v1",
+        "source": "arxiv",
+        "source_id": "2612.32901v1",
+        "title": "CLAMP predicts knockdown responses across cell types from gene attributes and prior measurements",
+        "abstract": "Predicting cellular responses to genetic perturbations across unseen genes and cell types remains a central challenge in building virtual cells. Here we introduce CLAMP, a multimodal framework integrating molecular priors with recipient basal transcriptomes to enable zero-shot prediction of knockdown responses and progressive calibration as experimental measurements accumulate. We show that resting co-expression is insufficient to resolve intervention direction, whereas learning across held-out gene families nearly doubled zero-shot recovery of sparse responses over linear models while covering poorly annotated targets. Across 3,627 matched target-cell pairs, three cross-cell measurements closed 69% of the precision gap between sequence-only and full inputs, allowing sequence-only predictions to surpass unreferenced eight-source priors. Direct predictions further isolated target-specific signals missed by foundation models and improved combined precision. Across 39,697 candidates from seven external studies, CLAMP enriched top-decile signed precision 2.7-fold, linking biological priors with accumulating measurements to guide perturbation modeling and experimental design.",
+        "authors": [
+          "Cheng Zuo",
+          "Shuming Wang",
+          "Xiaojun Qian",
+          "Bizu Feng",
+          "Yifeng Jiao",
+          "Zuyun Liu",
+          "Yuan Cheng",
+          "Jiucun Wang"
+        ],
+        "journal": "arXiv 预印本",
+        "published": "2026-12-20",
+        "doi": "",
+        "url": "http://arxiv.org/abs/2612.32901v1",
+        "score": 5.157,
+        "matched_terms": [
+          "cross-cell"
+        ],
+        "bucket": "adjacent",
+        "reason": "研究问题：围绕基因敲低、细胞类型，针对该任务的关键难点给出新方案。\n现状不足：仍存在挑战。\n方法：CLAMP，将跨细胞系、基础模型、扰动纳入统一框架。\n关键结果：precision 为 2.7。",
+        "is_extractive": true,
+        "one_line": "CLAMP · 基因敲低、细胞类型"
+      },
+      {
+        "uid": "pubmed:43223727",
+        "source": "pubmed",
+        "source_id": "43223727",
+        "title": "A single-nuclei transcriptomic atlas of juvenile dermatomyositis muscle reveals impairment of vascular remodelling and muscle regeneration.",
+        "abstract": "Juvenile dermatomyositis (JDM) is a multisystem paediatric autoimmune disease with limited treatments due to inadequate understanding of disease pathogenesis. We thus utilised single-nuclei RNA sequencing of muscle to uncover altered cellular biology in JDM. Nuclei isolated from 6 JDM and 7 control (CTL) biopsies were multiplexed for RNA sequencing using the 10 × Genomics Chromium platform. Differential gene expression and neighbourhood abundance analysis were performed using Model-based Analysis of Single-cell Transcriptomics and Milo, respectively. Cell-cell interactions (CellphoneDB) and cellular neighbourhoods (SeqScope and GeoMx) were assessed. Muscle immunohistochemistry was performed (glycogen synthase kinase beta [GSK3B] and Galectin-9). A total of 29,172 nuclei were analysed, generating 16 clusters comprising 12 cell types, including multiple myonuclei subpopulations, endothelial cells (ECs), pericytes, fibroadipogenic progenitors, and immune cells. An increase in JDM-associated neighbourhoods within neuromuscular junction myonuclei, type II myonuclei (corresponding to type II muscle fibres), ECs, and pericytes was found. Comparing JDM to CTL, type II myonuclei and ECs were the most transcriptionally different. Although both type I and type II interferon (IFN) signatures were observed across nearly all cells, ECs and macrophages were the most IFN-responsive. In silico cell-cell communication analysis identified increased EC-macrophage communication, and colocalisation was validated by spatial transcriptomics. JDM-associated EC subclusters showed alteration of angiogenic pathways. Both type I and II myonuclei displayed signatures reflective of altered muscle regeneration, mediated by overactive GSK3B and underactive vascular endothelial growth factor A expression. GSK3B reflected a perifascicular and sarcoplasmic staining pattern similar to that of IFN-stimulated protein MX1. Our data demonstrate that altered EC and myonuclei function, in addition to immune dysfunction, may be central to myositis pathogenesis and warrant continued study.",
+        "authors": [
+          "Jessica L Turnier",
+          "Chioma Madubata",
+          "Christine Goudsmit",
+          "Celine C Berthier",
+          "Sean P Ferris",
+          "Madison L Lotstein",
+          "Li Chen",
+          "Sophia Matossian"
+        ],
+        "journal": "Annals of the rheumatic diseases",
+        "published": "2026-12-21",
+        "doi": "10.1016/j.ard.2026.11.002",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43223727/",
+        "score": 1.871,
+        "matched_terms": [],
+        "bucket": "serendipity",
+        "reason": "研究问题：围绕转录组、图谱，针对该任务的关键难点给出新方案。\n数据规模：29,172 个细胞核、12 个细胞。",
+        "is_extractive": true,
+        "one_line": "转录组、图谱"
+      }
+    ]
+  },
+  {
     "date": "2026-12-21",
     "generated_at": "2026-12-21T04:10:12+00:00",
     "interest": "跨物种迁移、基因网络调控、加药后响应预测；同时保留对邻近方向和跨界方法的关注",
