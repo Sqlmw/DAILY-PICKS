@@ -1,5 +1,154 @@
 [
   {
+    "date": "2026-12-24",
+    "generated_at": "2026-12-24T05:03:46+00:00",
+    "interest": "跨物种迁移、基因网络调控、加药后响应预测；同时保留对邻近方向和跨界方法的关注",
+    "items": [
+      {
+        "uid": "pubmed:42987443",
+        "source": "pubmed",
+        "source_id": "42987443",
+        "title": "A time-resolved single-nucleus atlas of cochlear aging reveals biphasic inflammaging and Tbx2-dependent inner hair cell maintenance.",
+        "abstract": "Age-related hearing loss (ARHL) is the most prevalent sensory deficit in older adults, yet its molecular progression remains poorly resolved. Few cochlear single-cell studies have integrated cell-cell communication, gene regulatory network (GRN) reconstruction, and cross-cohort bulk validation into one temporal framework. We reanalyzed publicly available single-nucleus RNA sequencing data from C57BL/6 J mouse cochleae at 3, 12, and 24 months and cross-validated against two independent bulk microarray cohorts. Ligand-receptor interactions were inferred and validated at the ligand-expression level. GRNs were reconstructed and perturbed in silico; and feature selection extracted cross-scale inflammatory features. ARHL did not follow a linear decline. A cochlea-wide type I interferon response peaked at 12 months and resolved by 24. Apolipoprotein E followed a three-phase trajectory, baseline, compensatory upregulation, collapse, across spiral ganglion neurons, inner hair cells (IHCs), macrophages, and fibrocytes. SLIT-ROBO axon-guidance signaling shut down in these cells, alongside neurotrophic and Notch withdrawal. In silico perturbation identified T-box transcription factor 2 (Tbx2) as a protective GRN node: knockout drove 81.2% of IHCs toward aging and overexpression 74.6% toward youth. A 13-gene inflammatory panel showed midlife activation and end-stage exhaustion in macrophages, mirroring the interferon peak. These findings support a two-stage ARHL model, midlife immune activation followed by end-stage synaptic, lipid, and axon-guidance collapse, positioning the midlife window and Tbx2-dependent IHC maintenance as candidate intervention targets, pending in vivo validation.",
+        "authors": [
+          "He Zhao",
+          "Yan Wang",
+          "Qi Wang",
+          "Xiaohui Ma",
+          "Kun Zhao",
+          "Xiaoyu Zhai",
+          "Runmeng Wang",
+          "Mingxun Han"
+        ],
+        "journal": "Hearing research",
+        "published": "2026-11-02",
+        "doi": "10.1016/j.heares.2026.109851",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42987443/",
+        "score": 10.5,
+        "matched_terms": [
+          "gene regulatory network",
+          "grn",
+          "transcription factor"
+        ],
+        "bucket": "focus",
+        "reason": "研究问题：围绕单细胞核、图谱，针对该任务的关键难点给出新方案。",
+        "is_extractive": true,
+        "one_line": "单细胞核、图谱"
+      },
+      {
+        "uid": "pubmed:43168140",
+        "source": "pubmed",
+        "source_id": "43168140",
+        "title": "Peroxiredoxin II Is Associated With Neuronal Mitophagy and a Candidate miRNA-Autophagy Gene Regulatory Network Under Ethanol Stress.",
+        "abstract": "Mitochondrial dysfunction associated with ethanol exposure drives neuronal loss in neurodegenerative disorders, yet mechanisms linking oxidative stress to defective mitophagy remain unclear. Here we report that Peroxiredoxin II (Prx II) is associated with neuronal mitophagy under ethanol-induced oxidative stress. Transcriptomic analysis of Prx II-depleted HT22 neurons identified six candidate mitophagy hub genes (Trim30a, Trim30d, Rnf213, Ulk2, Lamp2, Bnip3) and four predicted miRNA-target regulatory pairs: mmu-miR-466 g/Bnip3, mmu-miR-466a-5p/Lamp2, mmu-miR-466e-5p/Lamp2, and mmu-miR-1970/Trim30d. These findings suggest a candidate Prx II-miRNA-autophagy axis that warrants further functional validation.",
+        "authors": [
+          "Yi Yang",
+          "Hao-Ran Li",
+          "Na Wang",
+          "Ying-Hao Han",
+          "Nan-Nan Yu",
+          "Hu-Nan Sun",
+          "Dong Hun Lee",
+          "Taeho Kwon"
+        ],
+        "journal": "Advanced biology",
+        "published": "2026-12-01",
+        "doi": "10.1002/adbi.70177",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43168140/",
+        "score": 5.5,
+        "matched_terms": [
+          "gene regulatory network"
+        ],
+        "bucket": "focus",
+        "reason": "研究问题：围绕基因调控网络、调控网络，针对该任务的关键难点给出新方案。\n现状不足：相关机制尚不清楚。",
+        "is_extractive": true,
+        "one_line": "基因调控网络、调控网络"
+      },
+      {
+        "uid": "pubmed:43162079",
+        "source": "pubmed",
+        "source_id": "43162079",
+        "title": "eQTLnet: An eQTL-informed approach for improved gene regulatory network reconstruction in plants.",
+        "abstract": "",
+        "authors": [
+          "Ettore Riccucci",
+          "Alain J Mbebi",
+          "Zahra Razaghi-Moghadam",
+          "Jessica Royles",
+          "Leonardo Caproni",
+          "Angela C Burnett",
+          "Mariela P A Miranda",
+          "Elizabeth Torley"
+        ],
+        "journal": "Plant communications",
+        "published": "2026-12-09",
+        "doi": "10.1016/j.xplc.2026.102223",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43162079/",
+        "score": 5.5,
+        "matched_terms": [
+          "gene regulatory network"
+        ],
+        "bucket": "focus",
+        "reason": "",
+        "is_extractive": true,
+        "one_line": "eQTLnet · 基因调控网络、调控网络"
+      },
+      {
+        "uid": "pubmed:43219712",
+        "source": "pubmed",
+        "source_id": "43219712",
+        "title": "Cross-cancer drug sensitivity prediction in patient-derived organoids via multi-modal deep learning.",
+        "abstract": "Predicting drug sensitivity in patient-derived organoids (PDOs) is critical for functional precision oncology; yet, standard deep learning models underperform tree-based methods on pharmacogenomic data due to lacking explicit feature interactions. Here, we establish a multi-modal deep cross-network framework integrating transcriptomics, single-cell foundation model embeddings, and molecular fingerprints via low-rank explicit feature crossing and learnable identity embeddings. On GDSC2 cell-line benchmarks, our framework outperforms tree-based and deep pharmacogenomic baselines (macro-averaged per-drug Pearson r = 0.545). When transferred to colorectal cancer organoids, predictive accuracy reaches r = 0.890, showing robust generalization across independent pancreatic (AUROC = 0.831) and bladder cancer cohorts (AUROC = 0.868) and unseen compounds. Feature attribution recovers SLFN11 driving sensitivity to DNA-damaging agents. Furthermore, explicit crossing powers large-scale pretraining, whereas identity embeddings stabilize small-sample organoid adaptation. Together, this framework establishes a computational backbone for virtual screening alongside physical organoid workflows.",
+        "authors": [
+          "Yan Kong",
+          "Jia Chen",
+          "Litong Li",
+          "Yongyong Ren",
+          "Hui Lu"
+        ],
+        "journal": "iScience",
+        "published": "2026-12-12",
+        "doi": "10.1016/j.isci.2026.118477",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43219712/",
+        "score": 4.8,
+        "matched_terms": [
+          "drug sensitivity"
+        ],
+        "bucket": "adjacent",
+        "reason": "研究问题：围绕药物敏感性、预测、深度学习，针对该任务的关键难点给出新方案。\n特点优势：性能达到当前最优或优于基线；具备跨物种或跨细胞系泛化能力；鲁棒性较好。\n关键结果：Pearson r 为 0.545；AUROC 为 0.831；AUROC 为 0.868。",
+        "is_extractive": true,
+        "one_line": "药物敏感性、预测、深度学习"
+      },
+      {
+        "uid": "arxiv:2611.02335v3",
+        "source": "arxiv",
+        "source_id": "2611.02335v3",
+        "title": "Attribution-based diagnostics for single-cell foundation models",
+        "abstract": "Single-cell RNA foundation models (scFMs) are increasingly used for in-silico biological discovery, yet predictive performance alone does not reveal whether their decisions rely on biologically meaningful signals or model-specific shortcuts. We systematically investigate post-hoc attribution of downstream predictions across two tasks: cell-type annotation using pretrained Cell2Sentence and scGPT models, and perturbation prediction using scGPT+STATE in a controlled setting. For cell annotation, we use attribution to assess whether predictions rely on established marker genes and how their relevance varies with model architecture, expression rank, and the surrounding cellular context. For perturbation prediction, we compare attribution patterns with known regulatory ground-truth in a synthetic setting to assess what they reveal about the model's learned computations. Across these tasks, attribution reveals biological feature use, contextual interactions, contributions from different input pathways, learning progression, associations with prediction quality, and potential pitfalls that are not fully captured by standard performance metrics. Experiments with complete and limited regulatory knowledge further demonstrate that conclusions drawn from attribution depend strongly on the choice of biological reference, baseline, and null model. Together, these findings highlight the value of attribution as a flexible post-hoc diagnostic for understanding model behavior, identifying potential issues, and informing the development of scFMs.",
+        "authors": [
+          "Farnoush Rezaei Jafari",
+          "Tristan Lazard",
+          "Kenza Bouzid",
+          "Shruthi Bannur",
+          "Jeremiah Wander",
+          "Ashley Mae Conard",
+          "Stephanie Hyland",
+          "Lorin Crawford"
+        ],
+        "journal": "arXiv 预印本",
+        "published": "2026-11-02",
+        "doi": "",
+        "url": "http://arxiv.org/abs/2611.02335v3",
+        "score": 0.8,
+        "matched_terms": [],
+        "bucket": "serendipity",
+        "reason": "研究问题：围绕基础模型、单细胞，针对该任务的关键难点给出新方案。",
+        "is_extractive": true,
+        "one_line": "基础模型、单细胞"
+      }
+    ]
+  },
+  {
     "date": "2026-12-23",
     "generated_at": "2026-12-23T16:33:05+00:00",
     "interest": "跨物种迁移、基因网络调控、加药后响应预测；同时保留对邻近方向和跨界方法的关注",
