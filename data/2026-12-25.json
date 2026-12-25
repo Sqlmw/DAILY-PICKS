@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-25",
+  "generated_at": "2026-12-25T04:53:08+00:00",
+  "interest": "跨物种迁移、基因网络调控、加药后响应预测；同时保留对邻近方向和跨界方法的关注",
+  "items": [
+    {
+      "uid": "biorxiv:10.64898/2026.12.17.774853",
+      "source": "biorxiv",
+      "source_id": "10.64898/2026.12.17.774853",
+      "title": "Bootstrapping methods for GRN inference",
+      "abstract": "Gene regulatory network (GRN) inference provides critical insights into the transcriptional mechanisms governing cellular processes. While numerous inference algorithms have been developed - ranging from simple linear regression models to pipeline frameworks - many methods suffer from high variability and sensitivity to noise, and do not provide confidence estimates. This chapter explores how bootstrapping and stability selection techniques enhance the reliability of GRN predictions. By repeatedly resampling data across conditions and perturbations, bootstrapping frameworks such as TIGRESS and NestBoot assess link stability, control the false discovery rate, and eliminate spurious regulatory interactions. We explain the theoretical foundations and demonstrate practical benchmarking of these methods using the pyGS package. The examples show how integrating bootstrapping into GRN inference protocols can yield reliable GRNs from noisy biological datasets.",
+      "authors": [
+        "Morgan, D. L. L.",
+        " Sonnhammer, E. L. L."
+      ],
+      "journal": "bioRxiv 预印本",
+      "published": "2026-12-18",
+      "doi": "10.64898/2026.12.17.774853",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.17.774853v1",
+      "score": 10.0,
+      "matched_terms": [
+        "gene regulatory network",
+        "grn"
+      ],
+      "bucket": "focus",
+      "reason": "研究问题：聚焦基因调控网络、调控网络、扰动。\n模型功能：可预测调控关系、推断基因调控网络。",
+      "is_extractive": true,
+      "one_line": "当前关注方向",
+      "abstract_zh": "```json\n[\n  \"基因调控网络（GRN）推断为理解支配细胞过程的转录机制提供了关键见解。尽管已经开发了许多推断算法——从简单的线性回归模型到管道框架——但许多方法存在高变异性和对噪声的敏感性，并且不提供置信度估计。本章探讨了自举法和稳定性选择技术如何提高GRN预测的可靠性。通过在条件和扰动条件下重复重采样数据，TIGRESS和NestBoot等自举框架评估链接稳定性，控制假发现率，并消除虚假的调控相互作用。我们解释了理论基础，并使用pyGS包演示了这些方法的实际基准测试。示例表明，将自举法整合到GRN推断协议中如何能从嘈杂的生物数据集中产生可靠的GRN。\",\n  \"两种新兴的叙事试图理解基因调控的动力学。其中一种通过现象学观点避免了调控网络的复杂性，将细胞决策描绘为遵循抽象景观上的梯度下降。第二种则拥抱分子现实主义，并应用统计力学来理解调控网络中的关键模体。然而，虽然前者景观模型可以为高维网络提供简单的表示，但该方法无法重现非梯度流网络（即表现出任何非保守特征，这是大多数调控所预期的）的轨迹。在这里，我们通过研究景观如何从调控网络构建以及量化此类景观可能重现分子层面明确动力学的程度，来弥合这两种方法之间的差距。允许这种桥梁的关键特征是一个度量，它产生基因表达空间中距离的测量；该度量定性和定量地改变了分化的动力学，迄今为止一直被忽视。我们推导了关键生物网络的精确度量-景观分解，并展示了它们的多功能、时序和噪声结构如何由这些网络表现出的非平凡度量进行调整。这些结果共同认为，支配细胞行为的占主导地位的隐喻应该扩大到超越景观下的流动，提供具体的数学工具来实现这一点，并证明生物学如何利用这些独特特征来引导调控动力学。\",\n  \"*Volvox carteri*拥有最简单的体细胞-生殖细胞系统之一：大的生殖细胞和小的体细胞来自共同池，但细胞大小如何控制这两个命运尚不清楚。我们构建了一个四变量常微分方程模型，其中HSP70A模块$H$驱动细胞大小信号$S$，控制相互抑制的决定因子\\textit{lag}（$L$）和\\textit{regA}（$R$）；两者也具有自激活。利用分岔分析、Morris筛选、Sobol敏感性分析和实验约束模拟，我们研究了$S$如何控制体细胞-生殖细胞决策并预测\\textit{lag}表达比率。$S$充当分岔参数：在$S_{\\mathrm{th}}\\approx0.19$以下，存在一个$L\\approx R$的稳定状态，而在其以上，存在两个稳定状态，一个以L为主，一个以R为主。双稳态需要相互抑制；自激活并非必需，但能加速承诺并改变非对称时的预测\\textit{lag}比率。敏感性分析显示H/S动力学和L/R表达比率受到很大程度上独立控制。利用观察到的H峰-平台比约为6和细胞类型之间约为1000倍的\\textit{regA}差异作为约束，模型预测对称分支的\\textit{lag}比率接近1000。在不对称比率为1.5时，对于$α$不对称，中位数\\textit{lag}比率约为776；对于$η$不对称，约为934；对于$K$不对称，接近1000。这些结果将细胞大小与两个稳定命运联系起来，并提供了一个定量预测，一旦克隆并测序\\textit{lag}即可进行测试。\",\n  \"单细胞基础模型在下游任务中实现了强大的迁移，但它们的大参数空间是否对于保留生物学有意义的信息仍然是未知的。我们提出了scHLC，一个用于单细胞基础模型的异构低秩压缩框架。scHLC结合了组件特定的低秩分解、激活感知保留、自适应秩分配和选择性稠密保留，以考虑模型组件之间可压缩性的差异。scHLC将scGPT和scFoundation分别减少到其原始参数计数的24.20%和21.28%。每个压缩模型都在四个下游任务上进行了评估，这两个模型共同覆盖了五个不同的任务：细胞类型注释、多批次整合、药物反应预测、多组学整合和基因扰动预测。在所有任务中，主要指标保留了scGPT和scFoundation未压缩基线的至少94.13%和96.50%，有些指标甚至在压缩后有所提高。与现有的压缩基线相比，scHLC在代表性的细胞类型注释基准测试中取得了竞争性或优越的性能，支持组件特定的压缩策略。压缩后，细胞身份和种群结构在很大程度上得以保留，而细粒度的扰动响应和药物特异性信号对秩减少更为敏感。这些结果揭示了单细胞基础模型中的结构化参数冗余，并为轻量级部署和高效下游适应提供了实用策略。\",\n  \"Cellpose4能够对生物显微图像中的目标进行分割，对未见图像具有强大的泛化能力，且使用更加简便，这特别旨在促进生物学家更广泛地采用。\"\n]\n```"
+    },
+    {
+      "uid": "arxiv:2612.12288v1",
+      "source": "arxiv",
+      "source_id": "2612.12288v1",
+      "title": "A differential geometry of gene regulatory networks",
+      "abstract": "Two emerging narratives seek to understand the dynamics of gene regulation. One of these avoids the complexity of regulatory networks by taking a phenomenological view, painting the cellular decisions as obeying gradient descent along an abstract landscape. The second instead embraces molecular realism and applies statistical mechanics to understand key motifs in regulatory networks. However, while the former landscape models can provide a simple representation for higher dimensional networks, the approach cannot reproduce trajectories from networks which are not gradient flows (i.e., show any non-conservative character, as expected of most regulation). Here, we bridge the gap between these two approaches by both studying how a landscape might be constructed from a regulatory network and quantifying the extent to which such landscapes may recapitulate molecularly explicit dynamics. The crucial feature which permits this bridge is a metric yielding the measurement of distances in gene expression space; this metric qualitatively and quantitatively changes the dynamics of differentiation and has been neglected thus far. We derive exact metric-landscape decompositions for key biological networks, and show how their myriad functionalities, timing, and noise structures are tuned by the nontrivial metrics these networks manifest. Together, these results argue that dominant metaphors for cellular behaviors should be enlarged beyond flows down landscapes, give concrete mathematical tools to do so, and attest to how biology may use these distinct features to steer regulatory dynamics.",
+      "authors": [
+        "Joseph A. Landsittel",
+        "Gabriel L. Salmon",
+        "Rob Phillips",
+        "Madhav Mani"
+      ],
+      "journal": "arXiv 预印本",
+      "published": "2026-12-08",
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.12288v1",
+      "score": 5.5,
+      "matched_terms": [
+        "gene regulatory network"
+      ],
+      "bucket": "focus",
+      "reason": "研究问题：如何从基因调控网络构建景观并量化其重现分子动力学的能力，特别是处理非保守轨迹。\n现状不足：景观模型无法重现非保守轨迹，即大多数调控网络表现出的非保守特征。\n方法：提出度量-景观分解方法，利用度量测量基因表达空间中的距离。\n模型功能：推导关键生物网络的精确分解，展示功能、时序和噪声结构如何被度量调节。\n特点优势：引入非平凡度量，连接了现象学景观模型和分子现实主义，提供了数学工具。\n关键结果：推导了关键生物网络的精确度量-景观分解，展示了功能、时序和噪声结构的调节。",
+      "is_extractive": false,
+      "one_line": "基因调控网络、调控网络"
+    },
+    {
+      "uid": "arxiv:2611.35435v1",
+      "source": "arxiv",
+      "source_id": "2611.35435v1",
+      "title": "How cell size breaks germ-soma symmetry in a gene regulatory network: a mathematical model of \\textit{Volvox carteri} cell differentiation",
+      "abstract": "\\textit{Volvox carteri} has one of the simplest germ-soma systems: large germ cells and small somatic cells arise from a common pool, but how cell size controls these two fates is unclear. We built a four-variable ordinary differential equation model in which the HSP70A module $H$ drives a cell-size signal $S$, which controls the mutually inhibitory determinants \\textit{lag} ($L$) and \\textit{regA} ($R$); both also have self-activation. Using bifurcation analysis, Morris screening, Sobol sensitivity analysis and experimentally constrained simulations, we study how $S$ controls the germ-soma decision and predict the \\textit{lag} expression ratio. $S$ acts as a bifurcation parameter: below $S_{\\mathrm{th}}\\approx0.19$ there is one stable state with $L\\approx R$, whereas above it there are two stable states, one L-dominant and one R-dominant. Mutual inhibition is required for bistability; self-activation is dispensable but speeds commitment and changes the predicted \\textit{lag} ratio when asymmetric. Sensitivity analysis shows largely separate control of the H/S dynamics and L/R expression ratios. Using the observed H peak-to-plateau ratio of approximately 6 and the approximately 1000-fold \\textit{regA} difference between cell types as constraints, the model predicts a \\textit{lag} ratio near 1000 for symmetric branches. At an asymmetry ratio of 1.5, the median \\textit{lag} ratio is approximately 776 for an $α$ asymmetry, 934 for an $η$ asymmetry and near 1000 for a $K$ asymmetry. These results link cell size to two stable fates and provide a quantitative prediction testable once \\textit{lag} is cloned and sequenced.",
+      "authors": [
+        "Yuanxiao Gao",
+        "Tian Zhang",
+        "Leijing Qiu",
+        "Hui Cao"
+      ],
+      "journal": "arXiv 预印本",
+      "published": "2026-11-26",
+      "doi": "",
+      "url": "http://arxiv.org/abs/2611.35435v1",
+      "score": 5.5,
+      "matched_terms": [
+        "gene regulatory network"
+      ],
+      "bucket": "focus",
+      "reason": "研究问题：探究细胞大小信号如何打破 *Volvox carteri* 体细胞与生殖细胞的对称性。\n方法：构建四变量常微分方程模型，结合分岔分析、Morris筛选及Sobol敏感性分析。\n模型功能：模拟细胞大小信号对体细胞与生殖细胞命运的控制，预测 *lag* 表达比率。\n特点优势：将细胞大小作为分岔参数，揭示相互抑制是双稳态必需，自激活可加速承诺。\n数据规模：利用观察到的H峰值-平台期比率约为6和约1000倍的 *regA* 差异作为约束。\n关键结果：预测对称分支 *lag* 比率接近1000；不对称比率1.5时，中位数 *lag* 比率约为776、934或接近1000。",
+      "is_extractive": false,
+      "one_line": "基因调控网络、调控网络"
+    },
+    {
+      "uid": "pubmed:43222430",
+      "source": "pubmed",
+      "source_id": "43222430",
+      "title": "scHLC: Exploring the compressibility of single-cell foundation models with heterogeneous low-rank compression.",
+      "abstract": "Single-cell foundation models achieve strong transfer across downstream tasks, but it is still unclear whether their large parameter spaces are necessary for preserving biologically meaningful information. We propose scHLC, a heterogeneous low-rank compression framework for single-cell foundation models. scHLC combines component-specific low-rank factorization, activation-aware preservation, adaptive rank allocation, and selective dense retention to account for differences in compressibility across model components. scHLC reduces scGPT and scFoundation to 24.20% and 21.28% of their original parameter counts, respectively. Each compressed model was evaluated on four downstream tasks, with the two models collectively covering five distinct tasks: cell-type annotation, multi-batch integration, drug response prediction, multi-omics integration, and gene perturbation prediction. Across all tasks, primary metrics retained at least 94.13% and 96.50% of uncompressed baselines for scGPT and scFoundation, with some metrics even improving after compression. Compared with existing compression baselines, scHLC achieved competitive or superior performance on representative cell-type annotation benchmarks, supporting component-specific compression strategies. Cell identity and population structure are largely preserved after compression, whereas fine-grained perturbation responses and drug-specific signals are more sensitive to rank reduction. These results reveal structured parameter redundancy in single-cell foundation models and provide a practical strategy for lightweight deployment and efficient downstream adaptation.",
+      "authors": [
+        "Enze Shi",
+        "Yunhe Xie",
+        "Jingyun Sun",
+        "Xinyu Qin",
+        "Guanyu Qiao",
+        "Guohua Wang",
+        "Yang Li"
+      ],
+      "journal": "PLoS computational biology",
+      "published": "2026-12-21",
+      "doi": "10.1371/journal.pcbi.1015027",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43222430/",
+      "score": 2.443,
+      "matched_terms": [
+        "drug response"
+      ],
+      "bucket": "adjacent",
+      "reason": "研究问题：探索单细胞基础模型庞大的参数空间是否必要，以及如何在不损失生物学信息的前提下实现高效压缩。\n现状不足：尚不清楚庞大的参数空间是否必要，且现有压缩方法在保持生物学信息方面可能存在不足。\n方法：提出scHLC异构低秩压缩框架，结合组件特定低秩分解、激活感知保留及自适应秩分配策略。\n模型功能：压缩scGPT和scFoundation，支持细胞类型注释、多批次整合、药物反应预测等五个下游任务。\n特点优势：采用组件特定压缩策略，在细胞类型注释基准上优于现有方法，有效保留细胞身份和结构。\n关键结果：scGPT和scFoundation参数分别降至24.20%和21.28%，主要指标保留率分别达94.13%和96.50%。\n局限：细粒度的扰动响应和药物特异性信号对秩减少更敏感，难以完全保留。",
+      "is_extractive": false,
+      "one_line": "scHLC · 基础模型、单细胞"
+    },
+    {
+      "uid": "rss:Nature Methods:https://www.nature.com/articles/s41592-026-03283-8",
+      "source": "journal",
+      "source_id": "Nature Methods:https://www.nature.com/articles/s41592-026-03283-8",
+      "title": "Cellpose4: improved generalization for biological segmentation",
+      "abstract": "<p>Nature Methods, Published online: 22 December 2026; <a href=\"https://www.nature.com/articles/s41592-026-03283-8\">doi:10.1038/s41592-026-03283-8</a></p>Cellpose4 enables segmentation of targets in biological microscopy images with strong generalization to unseen images and improved ease of use, which is particularly intended for wider adoption among biologists.",
+      "authors": [],
+      "journal": "Nature Methods",
+      "published": "2026-12-22",
+      "doi": "",
+      "url": "https://www.nature.com/articles/s41592-026-03283-8",
+      "score": 0.857,
+      "matched_terms": [],
+      "bucket": "serendipity",
+      "reason": "研究问题：解决生物显微镜图像中目标分割的泛化问题，提升易用性，促进生物学家广泛采用。\n方法：Cellpose4模型，通过改进泛化能力和易用性设计，实现生物显微镜图像分割。\n模型功能：对生物显微镜图像中的目标进行分割，支持对未见图像的强泛化。\n特点优势：具有强泛化到未见图像的能力，且改进了易用性，便于生物学家采用。",
+      "is_extractive": false,
+      "one_line": "Cellpose4"
+    }
+  ]
+}
