@@ -1,5 +1,140 @@
 [
   {
+    "date": "2026-12-27",
+    "generated_at": "2026-12-27T16:04:16+00:00",
+    "interest": "跨物种迁移、基因网络调控、加药后响应预测；同时保留对邻近方向和跨界方法的关注",
+    "items": [
+      {
+        "uid": "pubmed:43243185",
+        "source": "pubmed",
+        "source_id": "43243185",
+        "title": "Developmentally timed regulation of noggin transcription by β-catenin and Groucho co-regulators during Xenopus gastrulation.",
+        "abstract": "In Xenopus embryos, Noggin is a secreted BMP antagonist expressed in the Spemann organizer and enriched in the dorsal marginal zone (DMZ). It is synthesized and secreted into the lateral mesoderm, where it directly binds BMP4 and inhibits BMP4/Smad1 signaling, thereby restricting the expansion of the ventral marginal zone (VMZ). Consistent with this role, ectopic expression of Noggin induces a secondary body axis by blocking BMP4 signaling in the VMZ. Therefore, precise spatiotemporal regulation of noggin expression is critical for normal dorsoventral (DV) axis patterning. Previous studies have shown that Wnt/β-catenin (β-cat) signaling differentially regulates noggin transcription during the early (stage 9) and late (stage 11) gastrulation. However, the molecular mechanisms underlying this regulation remain unclear. In this study, we demonstrate that β-cat directly regulates noggin transcription in Xenopus gastrulae. Reporter gene assays showed that Wnt/β-cat signaling regulate noggin transcription and promoter activity in a stage-dependent manner: Wnt/β-cat signaling positively regulates noggin transcription at stage 9, whereas Wnt/β-cat signaling negatively regulates it at stage 11. Chromatin immunoprecipitation (ChIP)-PCR assays, combined with site-directed mutagenesis, revealed that β-cat associates with the proximal region of the noggin promoter in a TCF3/LEF-dependent manner. The Groucho-related proteins Grg4 and Grg5, together with Goosecoid (Gsc) and Foxd4l1.1, fine-tune noggin transcription during Xenopus laevis embryonic development. Taken together, these results identify β-cat as a stage-specific transcriptional regulator of noggin and reveal a coordinated gene regulatory network (GRN) that contributes to proper DV axis patterning and germ layer specification during Xenopus embryogenesis.",
+        "authors": [
+          "Shiv Kumar",
+          "Vijay Kumar",
+          "Unjoo Lee",
+          "Jaebong Kim"
+        ],
+        "journal": "Gene",
+        "published": "2026-12-26",
+        "doi": "10.1016/j.gene.2026.150555",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43243185/",
+        "score": 8.286,
+        "matched_terms": [
+          "gene regulatory network",
+          "grn"
+        ],
+        "bucket": "focus",
+        "reason": "研究问题：Wnt/β-catenin信号在早期和晚期胚胎发育中阶段特异性调节noggin转录的分子机制。\n现状不足：Wnt/β-catenin信号调节noggin转录的分子机制尚不清楚，缺乏具体调控细节。\n方法：通过报告基因分析、ChIP-PCR及定点诱变技术，探究调控机制。\n模型功能：确定β-catenin为noggin的阶段特异性转录调节因子，揭示协调的基因调控网络。\n特点优势：揭示了β-catenin在阶段9正向、阶段11负向调节noggin转录，并发现Grg4/Grg5微调机制。\n数据规模：非洲爪蟾胚胎。\n关键结果：阶段9时Wnt/β-catenin正向调节noggin转录，阶段11时负向调节；β-catenin与TCF3/LEF依赖的启动子结合。",
+        "is_extractive": false,
+        "one_line": "发育"
+      },
+      {
+        "uid": "pubmed:43033580",
+        "source": "pubmed",
+        "source_id": "43033580",
+        "title": "LncRNA signatures associated with exhausted CD8⁺T cells for assessing the immune microenvironment and drug sensitivity in pancreatic adenocarcinoma.",
+        "abstract": "Pancreatic adenocarcinoma (PAAD) is an aggressive malignancy with generally poor prognosis characterized by significant immune evasion driven primarily by its immunosuppressive tumor microenvironment (TME). A central mechanism underlying this evasion is T cell exhaustion (Tex), particularly in CD8⁺T cells, which limits effective anti-tumor immune responses. This study aimed to identify exhausted CD8⁺T cell-related long non-coding RNAs (CD8TexRLs) and evaluate their clinical relevance, with a focus on constructing a prognostic model, assessing immune microenvironment features, and identifying functionally important lncRNA candidates. To elucidate underlying mechanisms and therapeutic implications, comprehensive analyses covering pathway enrichment, TMB, immune landscape profiling, and drug response prediction were conducted. PAAD samples were further stratified into distinct molecular subtypes using ConsensusClusterPlus. Tumor clonogenic assays and subcutaneous tumor modeling were employed to investigate the impact of AC053503.1 overexpression and knockdown in CD8⁺T cell models on PAAD cell proliferation. Immunohistochemistry revealed that AC053503.1 knockdown in CD8⁺T cells significantly enhanced the tumor proliferation rate. Seven signature CD8TexRLs-AL162424.1, MIR3142HG, LINC02004, AC053503.1, FLRT1, AC068580.2, and AP005233.2-were identified and integrated into a prognostic model that divided patients into high- and low-risk groups. High-risk individuals displayed pronounced enrichment of B-cell receptor signaling and cytosolic DNA-sensing pathways, together with increased TMB and an altered immune landscape. The model also identified differences in immune features and predicted drug sensitivity between risk groups. Stratification into molecular subtypes further demonstrated distinct immune profiles and predicted therapeutic sensitivities. Functional validation revealed that lncRNA AC053503.1 acts as a tumor suppressor in PAAD, with its knockdown promoting tumor proliferation. In summary, our research delineates the complex role of exhausted CD8⁺T cells within the PAAD tumor microenvironment and establishes CD8TexRLs as promising biomarkers for predicting both immunotherapy responses and patient survival. Particularly, functional characterization confirmed lncRNA AC053503.1 as a suppressor of PAAD proliferation, revealing new avenues for targeted therapeutic development.",
+        "authors": [
+          "Jiahui Feng",
+          "YuTing Mo",
+          "Dezhong Yan",
+          "Jie Cheng",
+          "Lei Peng"
+        ],
+        "journal": "Neoplasia (New York, N.Y.)",
+        "published": "2026-11-07",
+        "doi": "10.1016/j.neo.2026.101394",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43033580/",
+        "score": 5.0,
+        "matched_terms": [
+          "drug response",
+          "drug sensitivity"
+        ],
+        "bucket": "focus",
+        "reason": "研究问题：围绕药物敏感性、免疫，针对该任务的关键难点给出新方案。\n现状不足：预后较差。\n模型功能：可预测药物响应、评估候选调控关系。",
+        "is_extractive": true,
+        "one_line": "药物敏感性、免疫"
+      },
+      {
+        "uid": "pubmed:43025061",
+        "source": "pubmed",
+        "source_id": "43025061",
+        "title": "Digital twin oncology and multi-omics-driven artificial intelligence models for personalized drug response prediction: A systematic survey of emerging computational paradigms and clinical implementation challenges.",
+        "abstract": "The increasing complexity of tumor heterogeneity and variable therapeutic response has intensified the need for accurate personalized drug response prediction in oncology. Traditional trial-and-error chemotherapy strategies often result in suboptimal outcomes, toxicity, and delayed therapeutic adjustments. Rapid advances in multi-omics technologies, artificial intelligence (AI) and digital twin modeling have significantly reshaped computational oncology research. This survey systematically reviews peer-reviewed research and review articles published from 2021 onward that investigate emerging computational paradigms integrating digital twins and multi-omics AI for drug response prediction. The foundational concepts in digital twin oncology, multi-omics profiling and AI-driven precision medicine are outlined initially. The existing approaches are categorized into four major paradigms such as omics-driven machine learning models, deep learning based multimodal architectures, mechanistic digital twin simulation frameworks and hybrid digital twin AI systems enabling adaptive therapy optimization. The multi-omics data integration strategies, including early, intermediate, late, network-based and graph/pathway-based fusion techniques. The survey synthesizes recent developments in drug sensitivity prediction, immunotherapy response modeling, tumor evolution forecasting and virtual clinical trials, while critically analyzing challenges related to data heterogeneity, interpretability, generalization, privacy, regulatory compliance and ethical considerations. Finally, future directions are highlighted such as real-time adaptive digital twins, federated learning, explainable AI and regulatory ready clinical deployment frameworks. Overall, this review provides a structured taxonomy, comparative analysis and research roadmap for advancing integrated digital twin and multi omics AI systems toward clinically actionable precision oncology.",
+        "authors": [
+          "S Saravanakumar",
+          "Gnana Jeevan A N",
+          "Jackson Daniel",
+          "S Sankar Ganesh"
+        ],
+        "journal": "Computational biology and chemistry",
+        "published": "2026-11-10",
+        "doi": "10.1016/j.compbiolchem.2026.109532",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43025061/",
+        "score": 5.0,
+        "matched_terms": [
+          "drug response",
+          "drug sensitivity"
+        ],
+        "bucket": "focus",
+        "reason": "研究问题：聚焦药物响应、药物敏感性、预测。\n现状不足：仍存在挑战。\n模型功能：可预测药物响应、模拟细胞在扰动下的响应。\n特点优势：可解释性强；具备跨物种或跨细胞系泛化能力。",
+        "is_extractive": true,
+        "one_line": "药物响应、预测、多组学"
+      },
+      {
+        "uid": "openalex:W7254328788",
+        "source": "openalex",
+        "source_id": "W7254328788",
+        "title": "Hypothesis-Driven Artificial Intelligence in Complex Biological Systems: A Closed-Loop Discovery Framework",
+        "abstract": "Complex biological systems cannot be understood through predictive modelling alone. Biological function emerges from nonlinear gene-regulatory interactions, context-dependent cell states, spatial microenvironmental cues, and feedback across molecular, cellular, and tissue scales — properties that demand models capable of generating mechanistically grounded, experimentally testable hypotheses rather than merely maximizing the predictive accuracy. This narrative review synthesises recent advances in single-cell and multi-omic analysis, causal inference, perturbation biology, spatial transcriptomics, and biological foundation models, based on a documented PubMed search (542 records identified, 500 screened, 279 eligible) supplemented by seminal and methodological works. For better organisation of this literature, we employ the Closed-Loop Hypothesis Discovery Framework (CHDF), a six-layer integrative architecture that connects established components — biological prior knowledge, representation learning, causal and mechanistic inference, perturbation planning, experimental validation, and model updating — in an iterative discovery loop. Closed-loop discovery itself is not new; the contribution of CHDF is a biology-specific specification of what each layer must contain, tiers of causal evidence, and operational criteria for five maturity levels (CHDF-1 to CHDF-5), illustrated with 11 published systems. Among these systems, one has met the criteria for closed-loop discovery (CHDF-5), and four have run multi-round loops that optimised a predictive objective without revising a mechanistic or causal model. CHDF remains a conceptual assessment framework that awaits independent validation. Independent benchmarks further show that many perturbation-prediction and foundation models have yet to outperform simple baselines. We identify where current methods are the strongest and where they remain limited by non-identifiability, intervention-target uncertainty, batch effects, data sparsity, and incomplete biological coverage, and provide a minimal reporting checklist. CHDF is offered as a practical roadmap for researchers seeking to deploy artificial intelligence as a mechanism-aware partner in biological inquiry.",
+        "authors": [
+          "Ahmad Ali Alasmari"
+        ],
+        "journal": "Discovery Medicine",
+        "published": "2026-12-24",
+        "doi": "10.24976/discov.med.202638215.289",
+        "url": "https://doi.org/10.24976/discov.med.202638215.289",
+        "score": 3.257,
+        "matched_terms": [],
+        "bucket": "adjacent",
+        "reason": "研究问题：聚焦基础模型、表征学习、空间转录组。\n特点优势：性能达到当前最优或优于基线。",
+        "is_extractive": true,
+        "one_line": "邻近探索方向"
+      },
+      {
+        "uid": "pubmed:43052657",
+        "source": "pubmed",
+        "source_id": "43052657",
+        "title": "AI-Driven Analysis of Patient-Derived Models.",
+        "abstract": "As a crucial component in preclinical cancer research, patient-derived models (PDMs) are experiencing a substantial transformation due to AI integration. AI improves the conversion efficiency of PDMs' static-dynamic predictions through cross-modal data integration and supports a comprehensive precision medicine technology platform that encompasses everything from molecular mechanisms to clinical translation. In clinical translation, the \"AI-PDMs\" system is revolutionizing oncology drug development and enabling personalized treatment decisions, moving from experience-based methods to data-driven strategies. This paper provides a detailed summary of AI's innovative uses of PDMs, such as machine learning-based high-dimensional pharmacological sensitivity data mining, deep learning-enhanced 3D tumor microenvironment modeling, and computer vision-driven advancements in pathological feature annotation, thereby offering a systematic framework for future cancer diagnosis and treatment innovations.",
+        "authors": [
+          "Jialu Zhuang",
+          "Hong Yao",
+          "Junjun She",
+          "Chengyun Yao",
+          "Qi Sun",
+          "Guoren Zhou",
+          "Zhangjun Cheng",
+          "Hongping Xia"
+        ],
+        "journal": "Methods in molecular biology (Clifton, N.J.)",
+        "published": "2027-01-01",
+        "doi": "10.1007/978-1-0716-5695-2_13",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43052657/",
+        "score": 2.5,
+        "matched_terms": [
+          "pharmacological"
+        ],
+        "bucket": "serendipity",
+        "reason": "研究问题：围绕患者，针对该任务的关键难点给出新方案。",
+        "is_extractive": true,
+        "one_line": "患者"
+      }
+    ]
+  },
+  {
     "date": "2026-12-25",
     "generated_at": "2026-12-25T04:53:08+00:00",
     "interest": "跨物种迁移、基因网络调控、加药后响应预测；同时保留对邻近方向和跨界方法的关注",
