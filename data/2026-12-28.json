@@ -1,133 +1,129 @@
 {
   "date": "2026-12-28",
-  "generated_at": "2026-12-28T05:00:35+00:00",
+  "generated_at": "2026-12-28T20:04:10+00:00",
   "interest": "跨物种迁移、基因网络调控、加药后响应预测；同时保留对邻近方向和跨界方法的关注",
   "items": [
     {
-      "uid": "openalex:W7254310077",
-      "source": "openalex",
-      "source_id": "W7254310077",
-      "title": "Virtual laser scanning-based data augmentation for improved semantic segmentation of LiDAR point clouds in geospatial applications",
-      "abstract": "The success of deep learning algorithms for the semantic segmentation of images has inspired the development of architectures tailored to the unique properties of LiDAR point clouds. However, the limited quantity and diversity of labeled data in geospatial applications often constrain the performance and generalizability of supervised models. To address this challenge, we propose a data augmentation approach that uses the virtual laser scanning simulator HELIOS++ to construct virtual scenes from a labeled real-world point cloud and scan them virtually. Simulating complementary sensing systems and acquisition platforms imprints diverse sensor- and platform-specific characteristics on the resulting point clouds in a physically meaningful way. Scanning the scenes from different perspectives further simulates realistic occlusion effects, creating an augmented training dataset that better resembles real-world conditions. We evaluate the proposed approach across two distinct geospatial domains, forest and urban environments, using three deep learning architectures. On a small forest dataset collected with a handheld LiDAR device, our method improves in-domain performance, increasing the mean IoU by up to 6.0 percentage points. Domain adaptation experiments demonstrate its ability to generalize across sensing modalities, with mean IoU improvements of up to 19.2 percentage points on UAV and terrestrial laser scanning data. Evaluations on the urban Hessigheim 3D dataset indicate that the approach can also transfer to urban scenes, with mean IoU improvements of up to 2.2 percentage points, although the benefits are architecture-dependent. Our results highlight the effectiveness of virtual laser scanning-based data augmentation for improving performance and generalization of deep learning models for the majority of evaluated architecture and dataset combinations, offering a solution to the challenges of limited labeled data.",
+      "uid": "pubmed:43159440",
+      "source": "pubmed",
+      "source_id": "43159440",
+      "title": "GCB-MCDRP: Graph contrastive bilinear interactive attention framework for multi-omics cancer drug response prediction.",
+      "abstract": "Accurate prediction of drug responses in cancer cell lines is important for identifying effective therapeutic compounds and improving drug screening in precision oncology. We propose GCB-MCDRP, a graph contrastive learning framework for cancer drug response prediction that integrates drug molecular structures with multi-omics profiles of cancer cell lines. GCB-MCDRP incorporates gene expression, somatic mutation, DNA methylation, and pathway activity information to characterize heterogeneous cellular states. Drug molecules are represented as molecular graphs, and Chebyshev graph convolution is employed to learn topology-aware drug representations. Graph contrastive learning is further introduced to improve the consistency and robustness of drug representations under graph perturbations. The resulting drug and multi-omics cell-line representations are integrated through a bilinear interaction module to model drug-cell associations for IC50 prediction. Experiments on benchmark datasets show that GCB-MCDRP consistently outperforms representative deep learning and graph-based models across multiple evaluation metrics. Case studies and interpretability analyses further identify molecular features and pathways associated with the predicted drug response patterns.",
       "authors": [
-        "Felix Rocco Matzke",
-        "Anette Eltner"
+        "BingWei Zhou",
+        "Hao Zhang",
+        "Xingmingyue Chen",
+        "XiTing Cai",
+        "Bo Liu",
+        "HaiXia Long"
       ],
-      "journal": "ISPRS Journal of Photogrammetry and Remote Sensing",
-      "published": "2026-12-24",
-      "doi": "10.1016/j.isprsjprs.2026.12.020",
-      "url": "https://doi.org/10.1016/j.isprsjprs.2026.12.020",
-      "score": 4.143,
+      "journal": "PLoS computational biology",
+      "published": "2026-12-09",
+      "doi": "10.1371/journal.pcbi.1015009",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43159440/",
+      "score": 4.0,
       "matched_terms": [
-        "domain adaptation"
+        "drug response"
       ],
       "bucket": "focus",
-      "reason": "研究问题：解决地理空间应用中LiDAR点云标签数据有限且多样性不足，制约监督模型性能与泛化能力的问题。\n方法：提出基于虚拟激光扫描模拟器HELIOS++的数据增强方法，从标记真实点云构建虚拟场景并扫描。\n模型功能：构建虚拟场景，模拟互补传感系统与平台特征，模拟遮挡效应，生成增强训练数据。\n特点优势：物理上有意义地印上传感器特征，模拟真实遮挡，生成更接近现实条件的增强数据集。\n关键结果：手持LiDAR数据集平均IoU提升6.0个百分点，UAV和地面LiDAR数据平均IoU提升19.2个百分点，城市数据集提升2.2个百分点。\n局限：在城市场景中，该方法收益取决于具体架构，并非所有架构组合均受益。",
+      "reason": "研究问题：准确预测癌症细胞系药物反应，辅助识别有效治疗化合物。\n方法：提出GCB-MCDRP框架，整合药物分子结构与多组学概况，利用切比雪夫图卷积和图对比学习建模药物-细胞关联。\n模型功能：预测癌症细胞系对药物的IC50值，并支持可解释性分析以识别相关分子特征和通路。\n特点优势：整合基因表达、突变、甲基化和通路信息，利用切比雪夫图卷积学习拓扑感知表示，通过图对比学习增强鲁棒性。",
       "is_extractive": false,
-      "one_line": "当前关注方向"
+      "one_line": "GCB-MCDRP · 药物响应、预测"
     },
     {
-      "uid": "pubmed:43201402",
+      "uid": "pubmed:43038755",
       "source": "pubmed",
-      "source_id": "43201402",
-      "title": "Patient-Level Drug Response Prediction through Dual Adversarial Alignment of Pre- and Post-Drug Treatment Transcriptomic States.",
-      "abstract": "Patient-level drug response prediction is essential for precision oncology, but its model development remains limited by the scarcity of patient-level drug response data. Existing methods typically transfer knowledge from cell lines to patient tumors by aligning pretreatment transcriptomic profiles across domains while learning cell-line drug response labels. However, relying solely on pretreatment transcriptomic alignment fails to explicitly model drug-induced transcriptional responses, which are fundamental to therapeutic sensitivity. An alternative approach would leverage models for drug-induced posttreatment transcriptomic changes in cell lines, e.g., CSG2A, which demonstrated transfer of drug-induced transcriptomic changes in LINCS to cell-level drug response prediction. However, this approach remains cell-line-specific, and how to transfer cell-line-derived posttreatment representations to patient-level drug response prediction remains unclear. We propose a patient-level framework for drug response prediction through dual adversarial alignment of pre- and post-drug treatment transcriptomic states. Using a frozen CSG2A model, our deep learning framework generates cell-line-derived drug-induced posttreatment representations, aligns them into a patient-compatible latent space, and integrates them with aligned pretreatment representations for response classification. In TCGA evaluation, PANDA's 10-model ensemble achieved AUROC 0.783, outperforming PANCDR, CODE-AE-ADV, and CSG2A in patient-cluster paired bootstrap comparisons. Ablation and latent-space analyses showed that both the domain-adapted pre- and posttreatment transcriptomic state branches contribute to improved patient-level generalization. Transductive external validation in paclitaxel-treated breast cancer patients from I-SPY2 demonstrated significant separation between responders and nonresponders. These findings demonstrate that integrating pretreatment transcriptomic alignment with posttreatment perturbation adaptation improves patient-level drug response prediction by mapping cell-line-derived therapeutic signals into a patient-compatible latent space.",
+      "source_id": "43038755",
+      "title": "PathGuard-DRP: A leakage-controlled benchmark and external audit of a pathway-aware model for cancer drug response prediction.",
+      "abstract": "Drug response predictors are often evaluated on drug-cell pair splits in which compounds and cell lines remain represented during training. Such estimates support interpolation but can overstate performance under held-out cells, unseen drugs, new scaffolds, tissue shifts, or external assays. We introduce PathGuard-DRP, a leakage-controlled benchmark for pathway-aware prior modelling across separated regimes. The benchmark freezes 178,567 GDSC2 response pairs covering 967 cell lines, 214 drugs, 193 Bemis-Murcko scaffolds, and 28 tissue groups. Preprocessing, empirical priors, and hyperparameters are estimated within training folds, and performance is assessed on warm, cell-cold, tissue-heldout, drug-cold, scaffold-cold, and a sixth double-cold family that holds out drugs and cell lines simultaneously. PathGuard-prior combines Morgan fingerprints, Reactome pathway summaries, and train-only priors through a drug-conditioned pathway gate. It substantially improves warm ranking (Spearman 0.7984 versus 0.7299 for the drug-mean baseline; paired-fold 95% CI for the difference [0.0651,0.0719]) and yields only a non-significant cell-cold increment of ＋0.0045 (95% CI [-0.0007,0.0097]). It does not outperform the strongest legal simple baselines on drug-cold, scaffold-cold, or double-cold splits, where the best simple scores are 0.2627, 0.1929, and 0.1570, respectively. In a frozen PRISM known-drug audit with 16,032 rows, 344 GDSC-overlapping cells, and 55 overlapping GDSC drugs, PathGuard-prior shows a small global ranking advantage against identity and empirical-prior controls; versus GDSC-trained Morgan-only Ridge, the Spearman delta is 0.0180 (row-level 95% CI [0.0109,0.0256]; drug-clustered 95% CI [-0.0229,0.0653]). Conversely, on 353,693 PRISM rows with scaffolds absent from GDSC, PathGuard-prior reaches Spearman 0.0718 and does not exceed Morgan-only Ridge (0.0887). Both PRISM audits are cell-warm: all 344 scored cells already occur in GDSC. GDSC-calibrated split-conformal intervals transfer poorly to PRISM, with 0.5471 coverage for a nominal 0.90 target. PathGuard-DRP supports leakage-controlled evaluation and bounded known-drug interpolation, while delimiting the evidence required for chemical cold-start, uncertainty-calibration, mechanistic, or clinical claims.",
       "authors": [
-        "Sugyun An",
-        "Changyun Cho",
-        "Sun Kim"
+        "Cuicui Liu",
+        "Yiting Zhou",
+        "Chaofeng Zhang",
+        "Shuang Wu",
+        "Wanjun Ma"
       ],
-      "journal": "Computational and structural biotechnology journal",
-      "published": "2026-12-16",
-      "doi": "10.34133/csbj.0306",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43201402/",
+      "journal": "Computational biology and chemistry",
+      "published": "2026-11-13",
+      "doi": "10.1016/j.compbiolchem.2026.109563",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43038755/",
       "score": 4.0,
       "matched_terms": [
         "drug response"
       ],
       "bucket": "focus",
-      "reason": "研究问题：围绕药物响应、转录组、预测，针对该任务的关键难点给出新方案。\n现状不足：相关机制尚不清楚；已有方法仍有改进空间。\n模型功能：可预测药物响应、生成表达谱或细胞状态、完成细胞类型分类。\n特点优势：性能达到当前最优或优于基线；具备跨物种或跨细胞系泛化能力。\n关键结果：AUROC 为 0.783。",
-      "is_extractive": true,
-      "one_line": "药物响应、转录组、预测"
+      "reason": "研究问题：解决药物反应预测中因训练集包含测试集导致的评估偏差问题，以及模型在未见药物、细胞系等场景下的泛化能力不足。\n现状不足：现有方法在未见细胞、新骨架、组织转移或外部实验中高估性能，且缺乏跨分离场景的通路感知先验建模基准。\n方法：提出PathGuard-DRP基准，采用PathGuard-prior模型，结合Morgan指纹、Reactome通路摘要和训练集先验，通过药物条件化通路门控融合。\n模型功能：支持泄漏控制评估和有界已知药物插值，限制化学冷启动、不确定性校准、机制或临床声明所需证据，评估多种冷启动场景。\n特点优势：通过药物条件化通路门控融合多种特征，显著提升热启动排名，且在细胞冷启动场景下仅产生微小非显著增量。\n数据规模：使用178,567对GDSC2反应数据，涵盖967个细胞系、214种药物、193个Bemis-Murcko骨架和28个组织组。\n关键结果：热启动Spearman 0.7984（优于drug-mean baseline 0.7299）；细胞冷启动增量0.0045；PRISM已知药物场景Spearman delta 0.0180。\n局限：在新骨架场景下性能不如Morgan-only Ridge，且GDSC校准的分割分位数区间在PRISM上覆盖率为0.5471（目标0.90）。",
+      "is_extractive": false,
+      "one_line": "PathGuard-DRP · 药物响应、预测"
     },
     {
-      "uid": "pubmed:43182983",
+      "uid": "pubmed:43228389",
       "source": "pubmed",
-      "source_id": "43182983",
-      "title": "Auditing Pretraining Label Exposure and Simple Baselines in Cell-Line-Blind Drug Response Prediction.",
-      "abstract": "Predicting drug response in cultured cancer cells, quantified as the half-maximal inhibitory concentration (IC50), is a fundamental challenge in precision oncology. Deep models are increasingly pretrained on large response datasets, and recent evaluations question whether they beat simple baselines at all. Whether a pretraining stage that observes response labels inflates reported performance, and whether the usual checks against memorization would detect it, has not been measured. Using MoSQ (Modality-Slot Q-Former) with Drug Response-Aware (DR-A) supervised contrastive pretraining over IC50 strata as a case study on 173,942 GDSC drug-cell-line pairs, we audited how pretraining label exposure and simple baselines shape reported performance. DR-A pretraining gains depended on label exposure: when pretraining observed the test cell-lines' binned labels, R2 rose by 0.048, more than the range from a per-drug mean to the best model we tested (0.042); a size-matched contrast attributes 0.034 of it mainly to exposure. Standard memorization checks passed under exposure and failed without it (drug-centered R2 0.223 vs 0.051; transcriptomic advantage +0.057 vs -0.005). Simple baselines set the bar: per-drug ridge and RNA nearest neighbors outperformed every deep model, as did training-free kriging once part of a cell-line's panel is screened. Without pretraining, MoSQ was competitive with other deep architectures and gradient boosting on identical features (all within 0.009 R2) and outperformed faithful tCNNS, DeepCDR and DrugCell pipelines by 0.023-0.076 R2, mostly through shared foundation-model features. MoSQ thus offers a competitive modular backbone, provided pretraining is blind to evaluated labels. Source code and all predictions are available at github.com/Riandanis/MoSQ. IC50 data are from the GDSC database (https://www.cancerrxgene.org/).",
+      "source_id": "43228389",
+      "title": "Correcting hidden sampling biases in null models of canalizing Boolean networks.",
+      "abstract": "Boolean networks are widely used to model gene regulatory systems. Their structural and dynamical properties are commonly interpreted by comparison with ensembles of random Boolean networks generated by sampling Boolean functions for individual nodes. Canalizing and nested canalizing functions, in which one or more regulatory inputs dominate the output, capture an important feature of gene regulation. These functions are typically generated by sampling their defining parameters uniformly at random. Because multiple parametrizations can represent the same Boolean function, however, this procedure induces a biased distribution over functions and consequently over null models. We develop efficient algorithms for uniformly sampling Boolean functions with prescribed canalizing depth, thereby correcting this systematic bias. Using these unbiased null models, we show that the sampling measure substantially alters function- and network-level properties. Whereas parameter-uniform sampling yields nested canalizing functions with expected average sensitivity one, these sensitivities increase with degree under function-uniform sampling and approach 1.183. These differences alter expectations for robustness, attractor structure and stability. Reanalysis of 122 published Boolean gene regulatory network models reveals substantially stronger enrichment of low-sensitivity canalizing architectures than previously recognized. Widely used parameter-based null models therefore systematically underestimate baseline sensitivity and overestimate the stabilizing role of canalization.",
       "authors": [
-        "Rian Pratama",
-        "Byeongjin Kim",
-        "Hwaseong Park",
-        "Sanghun Sel",
-        "Juseong Kim",
-        "Yeeun Lee",
-        "Hyeok Kang",
-        "Seungeun Baek"
+        "Ahana Ghosh",
+        "Claus Kadelka"
       ],
-      "journal": "Bioinformatics (Oxford, England)",
-      "published": "2026-12-14",
-      "doi": "10.1093/bioinformatics/btag934",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43182983/",
-      "score": 4.0,
+      "journal": "Journal of the Royal Society, Interface",
+      "published": "2026-12-01",
+      "doi": "10.1098/rsif.2026.0904",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43228389/",
+      "score": 3.5,
       "matched_terms": [
-        "drug response"
+        "gene regulatory network"
       ],
       "bucket": "focus",
-      "reason": "研究问题：围绕药物响应、预测、基线，针对该任务的关键难点给出新方案。\n现状不足：仍存在挑战。\n模型功能：可预测药物响应、评估候选调控关系。\n特点优势：性能达到当前最优或优于基线。",
+      "reason": "研究问题：聚焦基因调控网络、调控网络、基线。\n现状不足：已有方法仍有改进空间。\n方法：efficient，将基因调控网络、调控网络、基线纳入统一框架。\n特点优势：鲁棒性较好；计算效率高、可扩展。",
       "is_extractive": true,
-      "one_line": "药物响应、预测、基线"
+      "one_line": "efficient"
     },
     {
-      "uid": "openalex:W7212123255",
+      "uid": "openalex:W7254787347",
       "source": "openalex",
-      "source_id": "W7212123255",
-      "title": "Spatial Multi-Omics Dissecting Drug Resistance and Therapeutic Vulnerability in Ovarian Cancer: Insights Primarily from High-Grade Serous Carcinoma",
-      "abstract": "Drug resistance in ovarian cancer, particularly platinum and immunotherapy resistance, is not a uniform tumor property but arises from spatially discrete microenvironmental niches. Conventional bulk and single-cell sequencing approaches cannot resolve this spatial organization, obscuring the regional heterogeneity that governs therapeutic vulnerability. Spatial multi-omics technologies, including spatial transcriptomics, multiplexed spatial proteomics, and mass spectrometry imaging-based metabolomics, now enable direct interrogation of these resistance niches within intact tissue architecture. This review aims to synthesize how spatial multi-omics redefines the mechanistic understanding of platinum and immunotherapy resistance in ovarian cancer and to propose a framework of spatially resolved biomarkers for niche-specific patient stratification. In high-grade serous ovarian carcinoma, four principal resistance microdomains have been proposed: the perivascular cancer stem-like cell niche, the hypoxic HIF-1α/NRF2/glutathione-rich niche, the cancer-associated fibroblast barrier niche mediating immune exclusion, and the omental adipocyte niche driving fatty acid oxidation-dependent chemoresistance. Spatial analysis further reveals that tertiary lymphoid structures (TLSs) in ovarian cancer harbor terminally exhausted rather than progenitor T cells, which may help to explain paradoxical immunotherapy failure despite immune infiltration. Integration of spatial transcriptomic, proteomic, and metabolomic data generates candidate biomarker scores, including spatial immune infiltration, cancer-associated fibroblast (CAF) organization, metabolic niche, chemoresistance niche, and spatial heterogeneity scores, that are presented here as hypothesis-generating research tools for niche-specific stratification rather than as clinical decision rules. Prospective validation of these spatial biomarkers in clinical trial cohorts represents the critical next step toward spatially informed precision oncology in ovarian cancer.",
+      "source_id": "W7254787347",
+      "title": "Q1 2027 AI-to-Wet-Lab Validation Pricing and Capacity Brief: 44 Assays Across US and European University Cores and 226 Commercial CROs",
+      "abstract": "A zero-friction practitioner benchmark brief and curator resource kit compiled by Labweave for AI-for-science research teams, university core facility directors, and biotech R&D planners setting Q1 2027 wet-lab validation budgets. Key verified findings (December 2026): 44 wet-lab validation experiment categories (39 with published indicative price ranges) grouped across five AI-for-science tracks: Protein Design & Structure, Single-Cell & Spatial Transcriptomics, Virtual Screening & Omics, CRISPR/iPSC/Organoids, and Imaging & Flow Cores. Commercial CRO price transparency gap: Across 226 US and European commercial CROs audited by Labweave, only 43 (19%) publish direct prices on their public websites and 72 (32%) state turnaround windows. Representative published ranges: Bulk RNA-seq ($50 to $400/sample, 72 labs), Proteomics ($230 to $931/sample, 89 labs), Protein expression ($1,355 to $4,480/protein, 45 labs), Single-cell RNA-seq ($2,156 to $3,098/sample, 86 labs), Cryo-EM ($2,174 to $3,415/day, 51 labs), Spatial transcriptomics ($3,500 to $4,950/sample, 61 labs), CRISPR cell lines ($2,700 to $12,500/line, 27 labs), and iPSC lines ($12,129 to $14,847/line, 26 labs). Includes the 4-page Labweave house-styled PDF brief, high-resolution CC BY 4.0 PNG benchmark chart, complete 44-assay CSV table, and ready-to-reprint Markdown newsletter/curator kit. Live interactive comparisons: labweave.co/labs/compare. Free AI Experiment Validation Planner: labweave.co/labs/plan. Self-serve Pro ($19/mo) & Lab Team ($59/mo) Word/CSV budget exports: labweave.co/pricing#plans. Interactive web version: founden-bot.github.io/labweave-mcp/q1-2027-ai-wetlab-brief.html.",
       "authors": [
-        "Zhewei Zhang",
-        "Jie Wu",
-        "Kit Ying Chan",
-        "Tat‐San Lau",
-        "Chi Chiu Wang"
+        "Labweave"
       ],
-      "journal": "Oncology Research Featuring Preclinical and Clinical Cancer Therapeutics",
-      "published": "2027-01-01",
-      "doi": "10.32604/or.2026.085305",
-      "url": "https://doi.org/10.32604/or.2026.085305",
-      "score": 2.3,
+      "journal": "Zenodo (CERN European Organization for Nuclear Research)",
+      "published": "2026-12-26",
+      "doi": "10.5281/zenodo.25658555",
+      "url": "https://doi.org/10.5281/zenodo.25658555",
+      "score": 1.871,
       "matched_terms": [],
       "bucket": "adjacent",
       "reason": "研究问题：聚焦空间转录组、单细胞、转录组。",
       "is_extractive": true,
-      "one_line": "多组学、癌症"
+      "one_line": "邻近探索方向"
     },
     {
-      "uid": "openalex:W7225149043",
-      "source": "openalex",
-      "source_id": "W7225149043",
-      "title": "Metal–ligand orbital mixing mediates spin–phonon coupling in group VI tetraaryl molecular color centers",
-      "abstract": "Understanding the microscopic mechanisms governing spin-phonon coupling in transition metal complexes is essential for the rational design of molecular qubits with long coherence and relaxation times. Here, we present a comprehensive first-principles study of spin-phonon relaxation in Cr(o-tolyl)4 and Mo(o-tolyl)4 diluted in a diamagnetic Sn(o-tolyl)4 crystal matrix. Our calculations predict a striking two-order-of-magnitude difference in T 1 relaxation times between the two systems, in excellent agreement with experiment. By combining advanced electronic structure theory with lattice dynamical calculations, we reproduce the observed relaxation behavior and uncover the microscopic origin of the enhanced T 1 in Cr(o-tolyl)4. Our analysis reveals that the main difference between the two metal centers is primarily governed by the metal-ligand electronic structure. Greater metal-ligand orbital mixing in the Mo complex, together with its stronger spin-orbit coupling, substantially increase the sensitivity of the zero-field splitting tensor to ligand nuclear motion. This enhanced spin-phonon coupling accelerates spin relaxation and accounts for the shorter T 1 of Mo(o-tolyl)4. Our results establish a direct connection between electronic structure, vibrational coupling, and spin relaxation, providing a microscopic design principle for the development of T 1 relaxation times.",
+      "uid": "pubmed:43195102",
+      "source": "pubmed",
+      "source_id": "43195102",
+      "title": "Lung organoid-based pharmacology for chronic lung diseases: from disease-specific modeling to translational drug evaluation.",
+      "abstract": "Human lung organoids have emerged as human-relevant new approach methodologies (NAMs) for modeling chronic lung diseases and enabling pharmacological evaluation. By recapitulating region-specific epithelial characteristics and selected pathological processes in a three-dimensional context, these models provide experimental platforms for investigating chronic obstructive pulmonary disease (COPD), pulmonary fibrosis (PF), and asthma-three clinically important chronic lung diseases-through quantifiable disease-associated phenotypes. Structural, functional, and molecular readouts offer opportunities for evaluating therapeutic interventions and, in suitable experimental configurations, compound screening and prioritization. However, the extent to which current lung organoid models support different stages of drug development requires critical assessment. To evaluate their pharmacological utility in the context of translational drug development, this review examines experimental studies of COPD, PF, and asthma within a staged drug-development framework. This assessment reveals that the experimental evidence supporting pharmacological applications varies across disease contexts and stages of drug development, with clinical drug-response prediction remaining unvalidated. These findings highlight the importance of matching organoid models and experimental readouts to specific pharmacological objectives, while identifying the validation required to extend their translational utility. Integration with multicellular co-culture systems, microphysiological systems (MPS), molecular profiling, and AI-assisted analysis may further strengthen their experimental capabilities. Collectively, this review identifies evidence-supported applications and priorities for advancing human lung organoids as complementary translational NAMs for mechanistic discovery and human-relevant drug development in chronic lung diseases.",
       "authors": [
-        "Victor Chang Lee",
-        "Jaewon Lee",
-        "Hong Youl Park",
-        "Dane A. Johnson",
-        "Mark C. Hersam",
-        "Danna E. Freedman",
-        "James M. Rondinelli"
+        "Myungkyung Noh",
+        "Yu-Jeong Lee",
+        "Jeong-Kee Yoon",
+        "Young Hoon Son",
+        "Gun-Jae Jeong"
       ],
-      "journal": "Chemical Science",
-      "published": "2027-01-01",
-      "doi": "10.1039/d6sc06308j",
-      "url": "https://doi.org/10.1039/d6sc06308j",
-      "score": 1.5,
-      "matched_terms": [],
+      "journal": "Frontiers in pharmacology",
+      "published": "2026-12-01",
+      "doi": "10.3389/fphar.2026.1975323",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43195102/",
+      "score": 1.0,
+      "matched_terms": [
+        "pharmacological"
+      ],
       "bucket": "serendipity",
-      "reason": "研究问题：聚焦发育、提高。",
+      "reason": "研究问题：聚焦药理学、预测、器官。\n现状不足：已有方法仍有改进空间。\n模型功能：可评估候选调控关系。",
       "is_extractive": true,
-      "one_line": "发散阅读方向"
+      "one_line": "器官"
     }
   ]
 }
