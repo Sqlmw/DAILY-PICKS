@@ -1,0 +1,137 @@
+{
+  "date": "2026-12-29",
+  "generated_at": "2026-12-29T06:06:54+00:00",
+  "interest": "跨物种迁移、基因网络调控、加药后响应预测；同时保留对邻近方向和跨界方法的关注",
+  "items": [
+    {
+      "uid": "pubmed:43201402",
+      "source": "pubmed",
+      "source_id": "43201402",
+      "title": "Patient-Level Drug Response Prediction through Dual Adversarial Alignment of Pre- and Post-Drug Treatment Transcriptomic States.",
+      "abstract": "Patient-level drug response prediction is essential for precision oncology, but its model development remains limited by the scarcity of patient-level drug response data. Existing methods typically transfer knowledge from cell lines to patient tumors by aligning pretreatment transcriptomic profiles across domains while learning cell-line drug response labels. However, relying solely on pretreatment transcriptomic alignment fails to explicitly model drug-induced transcriptional responses, which are fundamental to therapeutic sensitivity. An alternative approach would leverage models for drug-induced posttreatment transcriptomic changes in cell lines, e.g., CSG2A, which demonstrated transfer of drug-induced transcriptomic changes in LINCS to cell-level drug response prediction. However, this approach remains cell-line-specific, and how to transfer cell-line-derived posttreatment representations to patient-level drug response prediction remains unclear. We propose a patient-level framework for drug response prediction through dual adversarial alignment of pre- and post-drug treatment transcriptomic states. Using a frozen CSG2A model, our deep learning framework generates cell-line-derived drug-induced posttreatment representations, aligns them into a patient-compatible latent space, and integrates them with aligned pretreatment representations for response classification. In TCGA evaluation, PANDA's 10-model ensemble achieved AUROC 0.783, outperforming PANCDR, CODE-AE-ADV, and CSG2A in patient-cluster paired bootstrap comparisons. Ablation and latent-space analyses showed that both the domain-adapted pre- and posttreatment transcriptomic state branches contribute to improved patient-level generalization. Transductive external validation in paclitaxel-treated breast cancer patients from I-SPY2 demonstrated significant separation between responders and nonresponders. These findings demonstrate that integrating pretreatment transcriptomic alignment with posttreatment perturbation adaptation improves patient-level drug response prediction by mapping cell-line-derived therapeutic signals into a patient-compatible latent space.",
+      "authors": [
+        "Sugyun An",
+        "Changyun Cho",
+        "Sun Kim"
+      ],
+      "journal": "Computational and structural biotechnology journal",
+      "published": "2026-12-16",
+      "doi": "10.34133/csbj.0306",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43201402/",
+      "score": 4.0,
+      "matched_terms": [
+        "drug response"
+      ],
+      "bucket": "focus",
+      "reason": "研究问题：围绕药物响应、转录组、预测，针对该任务的关键难点给出新方案。\n现状不足：相关机制尚不清楚；已有方法仍有改进空间。\n模型功能：可预测药物响应、生成表达谱或细胞状态、完成细胞类型分类。\n特点优势：性能达到当前最优或优于基线；具备跨物种或跨细胞系泛化能力。\n关键结果：AUROC 为 0.783。",
+      "is_extractive": true,
+      "one_line": "药物响应、转录组、预测",
+      "abstract_zh": "患者层面的药物反应预测对于精准肿瘤学至关重要，但其模型开发仍受限于患者层面药物反应数据的稀缺。现有方法通常通过跨域对齐预处理转录组概况，同时学习细胞系的药物反应标签，从而将知识从细胞系转移到患者肿瘤。然而，仅依赖预处理转录组对齐无法显式建模药物诱导的转录反应，而这对于治疗敏感性至关重要。替代方法可以利用细胞系中药物诱导的术后转录组变化模型，例如 CSG2A，它证明了将 LINCS 中的药物诱导转录组变化转移到细胞级药物反应预测。然而，这种方法仍局限于细胞系，如何将细胞系衍生的术后表示转移到患者级药物反应预测尚不清楚。我们提出了一种患者级的药物反应预测框架，通过预处理和术后转录组状态的双重对抗对齐来实现。使用冻结的 CSG2A 模型，我们的深度学习框架生成细胞系衍生的药物诱导术后表示，将其对齐到患者兼容的潜在空间，并与对齐的预处理表示集成以进行反应分类。在 TCGA 评估中，PANDA 的 10 模型集成达到了 AUROC 0.783，在患者簇配对 bootstrap 比较中优于 PANCDR、CODE-AE-ADV 和 CSG2A。消融实验和潜在空间分析表明，领域适应的预处理和术后转录组状态分支都有助于提高患者级泛化能力。在 I-SPY2 的紫杉醇治疗乳腺癌患者的归纳外部验证中，应答者与非应答者之间显示出显著分离。这些发现表明，将预处理转录组对齐与术后扰动适应相结合，通过将细胞系衍生的治疗信号映射到患者兼容的潜在空间，提高了患者级药物反应预测。"
+    },
+    {
+      "uid": "pubmed:43182983",
+      "source": "pubmed",
+      "source_id": "43182983",
+      "title": "Auditing Pretraining Label Exposure and Simple Baselines in Cell-Line-Blind Drug Response Prediction.",
+      "abstract": "Predicting drug response in cultured cancer cells, quantified as the half-maximal inhibitory concentration (IC50), is a fundamental challenge in precision oncology. Deep models are increasingly pretrained on large response datasets, and recent evaluations question whether they beat simple baselines at all. Whether a pretraining stage that observes response labels inflates reported performance, and whether the usual checks against memorization would detect it, has not been measured. Using MoSQ (Modality-Slot Q-Former) with Drug Response-Aware (DR-A) supervised contrastive pretraining over IC50 strata as a case study on 173,942 GDSC drug-cell-line pairs, we audited how pretraining label exposure and simple baselines shape reported performance. DR-A pretraining gains depended on label exposure: when pretraining observed the test cell-lines' binned labels, R2 rose by 0.048, more than the range from a per-drug mean to the best model we tested (0.042); a size-matched contrast attributes 0.034 of it mainly to exposure. Standard memorization checks passed under exposure and failed without it (drug-centered R2 0.223 vs 0.051; transcriptomic advantage +0.057 vs -0.005). Simple baselines set the bar: per-drug ridge and RNA nearest neighbors outperformed every deep model, as did training-free kriging once part of a cell-line's panel is screened. Without pretraining, MoSQ was competitive with other deep architectures and gradient boosting on identical features (all within 0.009 R2) and outperformed faithful tCNNS, DeepCDR and DrugCell pipelines by 0.023-0.076 R2, mostly through shared foundation-model features. MoSQ thus offers a competitive modular backbone, provided pretraining is blind to evaluated labels. Source code and all predictions are available at github.com/Riandanis/MoSQ. IC50 data are from the GDSC database (https://www.cancerrxgene.org/).",
+      "authors": [
+        "Rian Pratama",
+        "Byeongjin Kim",
+        "Hwaseong Park",
+        "Sanghun Sel",
+        "Juseong Kim",
+        "Yeeun Lee",
+        "Hyeok Kang",
+        "Seungeun Baek"
+      ],
+      "journal": "Bioinformatics (Oxford, England)",
+      "published": "2026-12-14",
+      "doi": "10.1093/bioinformatics/btag934",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43182983/",
+      "score": 4.0,
+      "matched_terms": [
+        "drug response"
+      ],
+      "bucket": "focus",
+      "reason": "研究问题：深度模型在药物响应预测中是否优于简单基线？预训练标签暴露是否夸大性能？标准记忆检查能否检测标签泄露？\n现状不足：现有评估质疑深度模型是否击败简单基线，且未测量观察标签的预训练阶段是否夸大性能。\n方法：采用 MoSQ 模型结合 DR-A 监督对比预训练，在 IC50 分箱数据上进行训练。\n模型功能：预测药物响应 IC50 值，审计预训练标签暴露对模型性能的影响。\n特点优势：模块化基座设计，通过共享基座特征提升性能，区分了标签暴露与对比属性的影响。\n数据规模：使用 173,942 个 GDSC 药物-细胞系对。\n关键结果：预训练暴露使 R2 上升 0.048；药物中心 R2 为 0.223（有暴露）vs 0.051（无暴露）；MoSQ 比 DeepCDR 高 0.023-0.076 R2。",
+      "is_extractive": false,
+      "one_line": "药物响应、预测、基线",
+      "abstract_zh": "预测培养癌细胞中的药物反应（量化为半最大抑制浓度 IC50）是精准肿瘤学中的一个基本挑战。深度模型越来越多地在大型反应数据集上进行预训练，最近的评估质疑它们是否真的优于简单的基线。预训练阶段观察反应标签是否会夸大报告的性能，以及通常的防记忆化检查是否能检测到这一点，尚未被测量。使用 MoSQ（Modality-Slot Q-Former）结合针对 IC50 分层的 Drug Response-Aware（DR-A）有监督对比预训练，以 173,942 个 GDSC 药物-细胞系对为案例研究，我们审计了预训练标签暴露和简单基线如何塑造报告的性能。DR-A 预训练收益取决于标签暴露：当预训练观察到测试细胞系的分箱标签时，R2 上升了 0.048，超过了从每药物均值到我们测试的最佳模型的范围（0.042）；大小匹配的对比属性将其中的 0.034 主要归因于暴露。标准防记忆化检查在暴露下通过，而在没有暴露时失败（以药物为中心的 R2 为 0.223 vs 0.051；转录组优势为 +0.057 vs -0.005）。简单基线设定了标准：每药物岭回归和 RNA 最近邻优于所有深度模型，一旦筛选出细胞系面板的一部分，无训练克里金法也能做到这一点。在没有预训练的情况下，MoSQ 在相同特征上与其他深度架构和梯度提升具有竞争力（都在 0.009 R2 范围内），并通过共享基础模型特征比 faithful tCNNS、DeepCDR 和 DrugCell 流水线高出 0.023-0.076 R2。因此，MoSQ 提供了一个具有竞争力的模块化骨干网络，前提是预训练对评估标签是盲目的。源代码和所有预测可在 github.com/Riandanis/MoSQ 上获得。IC50 数据来自 GDSC 数据库（https://www.cancerrxgene.org/）。"
+    },
+    {
+      "uid": "openalex:W7254310077",
+      "source": "openalex",
+      "source_id": "W7254310077",
+      "title": "Virtual laser scanning-based data augmentation for improved semantic segmentation of LiDAR point clouds in geospatial applications",
+      "abstract": "The success of deep learning algorithms for the semantic segmentation of images has inspired the development of architectures tailored to the unique properties of LiDAR point clouds. However, the limited quantity and diversity of labeled data in geospatial applications often constrain the performance and generalizability of supervised models. To address this challenge, we propose a data augmentation approach that uses the virtual laser scanning simulator HELIOS++ to construct virtual scenes from a labeled real-world point cloud and scan them virtually. Simulating complementary sensing systems and acquisition platforms imprints diverse sensor- and platform-specific characteristics on the resulting point clouds in a physically meaningful way. Scanning the scenes from different perspectives further simulates realistic occlusion effects, creating an augmented training dataset that better resembles real-world conditions. We evaluate the proposed approach across two distinct geospatial domains, forest and urban environments, using three deep learning architectures. On a small forest dataset collected with a handheld LiDAR device, our method improves in-domain performance, increasing the mean IoU by up to 6.0 percentage points. Domain adaptation experiments demonstrate its ability to generalize across sensing modalities, with mean IoU improvements of up to 19.2 percentage points on UAV and terrestrial laser scanning data. Evaluations on the urban Hessigheim 3D dataset indicate that the approach can also transfer to urban scenes, with mean IoU improvements of up to 2.2 percentage points, although the benefits are architecture-dependent. Our results highlight the effectiveness of virtual laser scanning-based data augmentation for improving performance and generalization of deep learning models for the majority of evaluated architecture and dataset combinations, offering a solution to the challenges of limited labeled data.",
+      "authors": [
+        "Felix Rocco Matzke",
+        "Anette Eltner"
+      ],
+      "journal": "ISPRS Journal of Photogrammetry and Remote Sensing",
+      "published": "2026-12-24",
+      "doi": "10.1016/j.isprsjprs.2026.12.020",
+      "url": "https://doi.org/10.1016/j.isprsjprs.2026.12.020",
+      "score": 3.929,
+      "matched_terms": [
+        "domain adaptation"
+      ],
+      "bucket": "focus",
+      "reason": "研究问题：地理空间应用中 LiDAR 点云标注数据有限且多样不足，制约了监督模型的性能与泛化能力。\n方法：提出基于虚拟激光扫描模拟器 HELIOS++ 的数据增强方法，从真实点云构建虚拟场景并扫描。\n模型功能：构建虚拟场景并扫描，模拟不同传感平台和视角，生成增强训练数据以提升语义分割性能。\n特点优势：模拟互补传感系统和采集平台，在物理上有意义地印上特征，并模拟真实遮挡效应。\n关键结果：手持 LiDAR 森林数据集平均 IoU 提升 6.0 个百分点；UAV 和地面激光扫描数据提升 19.2 个百分点；Hessigheim 3D 数据集提升 2.2 个百分点。\n局限：在城市 Hessigheim 3D 数据集上的收益依赖于所使用的深度学习架构。",
+      "is_extractive": false,
+      "one_line": "当前关注方向",
+      "abstract_zh": "深度学习算法在图像语义分割方面的成功激发了针对 LiDAR 点云独特属性开发架构的灵感。然而，地理空间应用中标记数据的数量和多样性有限，这往往限制了监督模型的性能和泛化能力。为了解决这一挑战，我们提出了一种数据增强方法，使用虚拟激光扫描模拟器 HELIOS++ 从标记的真实世界点云构建虚拟场景并对其进行虚拟扫描。模拟互补传感系统和采集平台以物理有意义的方式将各种传感器和平台特定特征印在生成的点云上。从不同角度扫描场景进一步模拟了真实的遮挡效果，创建了一个更接近现实世界条件的增强训练数据集。我们使用三种深度学习架构在两个不同的地理空间领域——森林和城市环境——评估了所提出的方法。在使用手持 LiDAR 设备收集的小型森林数据集上，我们的方法提高了领域内性能，将平均 IoU 提高了高达 6.0 个百分点。领域适应实验证明了其在跨传感模态泛化方面的能力，在 UAV 和地面激光扫描数据上平均 IoU 提高了高达 19.2 个百分点。对城市 Hessigheim 3D 数据集的评估表明，该方法也可以转移到城市场景，平均 IoU 提高了高达 2.2 个百分点，尽管收益取决于架构。我们的结果强调了基于虚拟激光扫描的数据增强在提高大多数评估架构和数据集组合的深度学习模型性能和泛化能力方面的有效性，为有限标记数据的挑战提供了解决方案。"
+    },
+    {
+      "uid": "openalex:W7212123255",
+      "source": "openalex",
+      "source_id": "W7212123255",
+      "title": "Spatial Multi-Omics Dissecting Drug Resistance and Therapeutic Vulnerability in Ovarian Cancer: Insights Primarily from High-Grade Serous Carcinoma",
+      "abstract": "Drug resistance in ovarian cancer, particularly platinum and immunotherapy resistance, is not a uniform tumor property but arises from spatially discrete microenvironmental niches. Conventional bulk and single-cell sequencing approaches cannot resolve this spatial organization, obscuring the regional heterogeneity that governs therapeutic vulnerability. Spatial multi-omics technologies, including spatial transcriptomics, multiplexed spatial proteomics, and mass spectrometry imaging-based metabolomics, now enable direct interrogation of these resistance niches within intact tissue architecture. This review aims to synthesize how spatial multi-omics redefines the mechanistic understanding of platinum and immunotherapy resistance in ovarian cancer and to propose a framework of spatially resolved biomarkers for niche-specific patient stratification. In high-grade serous ovarian carcinoma, four principal resistance microdomains have been proposed: the perivascular cancer stem-like cell niche, the hypoxic HIF-1α/NRF2/glutathione-rich niche, the cancer-associated fibroblast barrier niche mediating immune exclusion, and the omental adipocyte niche driving fatty acid oxidation-dependent chemoresistance. Spatial analysis further reveals that tertiary lymphoid structures (TLSs) in ovarian cancer harbor terminally exhausted rather than progenitor T cells, which may help to explain paradoxical immunotherapy failure despite immune infiltration. Integration of spatial transcriptomic, proteomic, and metabolomic data generates candidate biomarker scores, including spatial immune infiltration, cancer-associated fibroblast (CAF) organization, metabolic niche, chemoresistance niche, and spatial heterogeneity scores, that are presented here as hypothesis-generating research tools for niche-specific stratification rather than as clinical decision rules. Prospective validation of these spatial biomarkers in clinical trial cohorts represents the critical next step toward spatially informed precision oncology in ovarian cancer.",
+      "authors": [
+        "Zhewei Zhang",
+        "Jie Wu",
+        "Kit Ying Chan",
+        "Tat‐San Lau",
+        "Chi Chiu Wang"
+      ],
+      "journal": "Oncology Research Featuring Preclinical and Clinical Cancer Therapeutics",
+      "published": "2027-01-01",
+      "doi": "10.32604/or.2026.085305",
+      "url": "https://doi.org/10.32604/or.2026.085305",
+      "score": 2.3,
+      "matched_terms": [],
+      "bucket": "adjacent",
+      "reason": "研究问题：解决卵巢癌铂类和免疫治疗耐药的空间异质性问题，揭示耐药微环境生态位。\n现状不足：传统bulk和单细胞测序无法解析空间组织，掩盖了决定治疗脆弱性的区域异质性。\n方法：提出空间多组学技术整合空间转录组、蛋白质组和代谢组学数据。\n模型功能：生成候选生物标志物评分，用于生态位特异性患者分层。\n特点优势：直接在完整组织架构中解析耐药生态位，揭示TLS中终末耗竭T细胞。\n关键结果：识别四个主要耐药微域，提出空间免疫浸润、CAF组织等评分。\n局限：这些生物标志物仅为假设生成工具，需在临床试验队列中前瞻性验证。",
+      "is_extractive": false,
+      "one_line": "多组学、癌症",
+      "abstract_zh": "卵巢癌中的药物耐药性，特别是铂类和免疫治疗耐药性，不是一种均匀的肿瘤属性，而是源于空间离散的微环境生态位。传统的批量测序和单细胞测序方法无法解析这种空间组织，从而掩盖了决定治疗脆弱性的区域异质性。空间多组学技术，包括空间转录组学、多重空间蛋白质组学和基于质谱成像的代谢组学，现在能够对完整组织结构内的这些耐药生态位进行直接探测。本综述旨在综合空间多组学如何重新定义对卵巢癌中铂类和免疫治疗耐药性的机制理解，并提出一个用于生态位特异性患者分层的空间解析生物标志物框架。在高级别浆液性卵巢癌中，提出了四个主要的耐药微域：血管周围癌样细胞生态位、缺氧 HIF-1α/NRF2/谷胱甘肽丰富生态位、介导免疫排斥的癌相关成纤维细胞屏障生态位以及驱动脂肪酸氧化依赖性化疗耐药的网膜脂肪细胞生态位。空间分析进一步揭示，卵巢癌中的三级淋巴结构（TLSs）包含终末耗竭的 T 细胞而非祖代 T 细胞，这可能有助于解释尽管有免疫浸润但免疫治疗失败的反常现象。空间转录组学、蛋白质组学和代谢组学数据的整合产生了候选生物标志物评分，包括空间免疫浸润、癌相关成纤维细胞（CAF）组织、代谢生态位、化疗耐药生态位和空间异质性评分，此处作为用于生态位特异性分层的假设生成研究工具提出，而非临床决策规则。在临床试验队列中对这些空间生物标志物进行前瞻性验证，代表了迈向卵巢癌空间引导精准肿瘤学的关键一步。"
+    },
+    {
+      "uid": "openalex:W7225648820",
+      "source": "openalex",
+      "source_id": "W7225648820",
+      "title": "Engineered genome structural diversification for structure–function mapping",
+      "abstract": "Structural variants (SVs) are major drivers of genome evolution and disease. However, their functional consequences are often inferred from naturally occurring rearrangements, while direct experimental testing of complex SVs remains challenging. Here, we define engineered genome structural diversification as a framework for controlled, library-level structural search. By installing or exploiting programmable rearrangement systems, these approaches generate libraries of alternative genome architectures within defined boundaries and time windows. The resulting structural states can be identified and paired with molecular, cellular or chemical phenotypes. We focus on two system classes: genome-scale structural diversification and local functional architecture diversification. Genome-scale rearrangement probes whole-genome plasticity, whereas local rearrangement links functional architectures to expression states and phenotypic outputs. We further discuss related systems that use local DNA rearrangements to label cells or record cellular histories. We also emphasize that differences in cell survival across genome architectures can complicate the interpretation of observed structure-phenotype associations. Finally, the distinctive structure-phenotype datasets generated by this framework could be used to train artificial intelligence models that guide genome design towards desired cellular functions.",
+      "authors": [
+        "Ye Wang",
+        "Zongheng Fu",
+        "Qing Li",
+        "Fuchou Tang",
+        "Sijie Zhou",
+        "Yingjin Yuan"
+      ],
+      "journal": "Chemical Science",
+      "published": "2027-01-01",
+      "doi": "10.1039/d6sc06941j",
+      "url": "https://doi.org/10.1039/d6sc06941j",
+      "score": 1.5,
+      "matched_terms": [],
+      "bucket": "serendipity",
+      "reason": "研究问题：复杂结构变异的功能后果难以直接实验测试，现有方法多依赖自然发生的重排推断。\n现状不足：现有方法多依赖自然发生的重排推断功能后果，直接实验测试复杂SV具有挑战性。\n方法：提出工程化基因组结构多样性框架，利用可编程重排系统生成替代基因组架构文库。\n模型功能：识别结构状态并与分子、细胞或化学表型配对，探索全基因组可塑性及功能架构。\n特点优势：实现受控文库级结构搜索，在定义边界和时间窗口内生成替代基因组架构。\n局限：细胞存活率的差异可能使观察到的结构-表型关联解读复杂化。",
+      "is_extractive": false,
+      "one_line": "发散阅读方向",
+      "abstract_zh": "结构变异（SVs）是基因组进化和疾病的主要驱动因素。然而，它们的功能后果通常是从自然发生的重排中推断出来的，而复杂 SV 的直接实验测试仍然具有挑战性。在这里，我们将工程化基因组结构多样性定义为一种受控的、文库级结构搜索的框架。通过安装或利用可编程重排系统，这些方法在定义的边界和时间窗口内生成替代基因组架构的文库。生成的结构状态可以被识别并与分子、细胞或化学表型配对。我们专注于两类系统：基因组规模的结构多样化和局部功能架构多样化。基因组规模的重排探测全基因组可塑性，而局部重排将功能架构与表达状态和表型输出联系起来。我们还讨论了使用局部 DNA 重排来标记细胞或记录细胞历史的相关系统。我们还强调，基因组架构之间的细胞存活差异可能会使观察到的结构-表型关联的解释变得复杂。最后，由该框架生成的独特结构-表型数据集可用于训练人工智能模型，引导基因组设计以实现期望的细胞功能。"
+    }
+  ]
+}
