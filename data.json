@@ -1,5 +1,144 @@
 [
   {
+    "date": "2026-12-31",
+    "generated_at": "2026-12-31T17:10:18+00:00",
+    "interest": "跨物种迁移、基因网络调控、加药后响应预测；同时保留对邻近方向和跨界方法的关注",
+    "items": [
+      {
+        "uid": "pubmed:43254021",
+        "source": "pubmed",
+        "source_id": "43254021",
+        "title": "A spatial multi-omic atlas of interspecies pregnancy reveals species-specific implementation of conserved maternal programs.",
+        "abstract": "Although core maternal programs governing implantation and decidualization are broadly conserved across mammals, how these programs are differentially implemented across species remains poorly understood. Here, we present an integrated genomic analysis of early post-implantation decidual development in mouse and rat, revealing a conserved maternal scaffold defined by shared spatial organization, major cell lineages, and motif-family activity. Within this framework, we uncover species-specific implementations, including differences in ortholog expression patterns, transcription factor deployment, and ligand-receptor interactions within shared signaling pathways. Using reciprocal mouse-rat interspecies pregnancies as an in vivo perturbation, we further show that the deciduae retain many canonical features of decidualization despite embryo species mismatch. Leveraging this preserved scaffold, we delineate the robustness and limits of conserved maternal programs across species. Together, these findings establish a cross-species genomic framework for understanding how a conserved maternal scaffold is maintained, reshaped, and differentially executed during early pregnancy.",
+        "authors": [
+          "Kyomi J Igarashi",
+          "Toshiya Nishimura",
+          "Fabian P Suchy",
+          "Julie C Baker",
+          "Hiromitsu Nakauchi"
+        ],
+        "journal": "Developmental cell",
+        "published": "2026-12-29",
+        "doi": "10.1016/j.devcel.2026.12.004",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43254021/",
+        "score": 11.571,
+        "matched_terms": [
+          "cross species",
+          "cross-species",
+          "transcription factor"
+        ],
+        "bucket": "focus",
+        "reason": "研究问题：围绕图谱，针对该任务的关键难点给出新方案。\n特点优势：具备跨物种或跨细胞系泛化能力；鲁棒性较好。",
+        "is_extractive": true,
+        "one_line": "图谱"
+      },
+      {
+        "uid": "arxiv:2612.41682v1",
+        "source": "arxiv",
+        "source_id": "2612.41682v1",
+        "title": "Weight-Space Programming for Cross-Species Aging Clocks: Plato-Inspired Alignment and Pareto Trade-offs in Single-Cell Foundation Models",
+        "abstract": "When a human age classifier is adapted to another species, which human predictions should it retain? Restricting Geneformer to shared genes reduced human balanced accuracy from 90.70% to 53.37% before adaptation. We study weight-space programming in scGPT and Geneformer under simultaneous constraints on the native and shared human gene panels. Inspired by Plato's Key, we align paired representations of the same human cells and fold the resulting maps into model weights. We evaluate supervised edits by withholding whole animals or collection groups, using 58,236 cells and nuclei from 26 units across fly, mouse and worm. At the prespecified limit of 1.8 percentage points of loss on each human panel, aligning two age directions changed balanced accuracy by $+0.004$ to $+0.031$ points in scGPT and $-0.613$ to $-0.124$ points in Geneformer relative to centering and scaling. At zero permitted loss, Geneformer gained 1.149 to 11.845 points. A post hoc decomposition attributes most of these gains to folds where only age alignment produced an eligible edit. In a separate scGPT analysis, a human-anchored readout trailed ridge by less than two points overall yet lost recall in all nine middle-aged groups. These internal comparisons show why reporting edit eligibility and stage-specific errors changes the interpretation of an accuracy trade-off.",
+        "authors": [
+          "Mohammad Aman Ullah Al Amin",
+          "Hong Qin"
+        ],
+        "journal": "arXiv 预印本",
+        "published": "2026-12-25",
+        "doi": "",
+        "url": "http://arxiv.org/abs/2612.41682v1",
+        "score": 6.514,
+        "matched_terms": [
+          "cross-species"
+        ],
+        "bucket": "focus",
+        "reason": "研究问题：围绕基础模型、单细胞，针对该任务的关键难点给出新方案。\n模型功能：可完成细胞类型分类、评估候选调控关系。\n数据规模：58,236 个细胞。",
+        "is_extractive": true,
+        "one_line": "跨物种、基础模型、单细胞"
+      },
+      {
+        "uid": "openalex:W7223466807",
+        "source": "openalex",
+        "source_id": "W7223466807",
+        "title": "FOXC1–GMDS axis-driven glycolytic reprogramming promotes tumor progression in triple-negative breast cancer",
+        "abstract": "Triple-negative breast cancer (TNBC) is a clinically aggressive subtype that is highly reliant on glycolytic metabolism. Despite this well-characterized metabolic feature, the molecular mechanisms governing glycolytic fitness and the therapeutic potential to exploit these metabolic adaptations remain poorly defined. In this study, we pinpoint GDP-mannose 4,6-dehydratase (GMDS) as a transcriptionally regulated metabolic effector that sustains glycolytic fitness and promotes tumorigenesis and progression in TNBC. Multiomic analyses converge to identify GMDS as a pivotal metabolic node in TNBC, while mechanistic investigations demonstrate that the transcription factor FOXC1 drives GMDS expression by directly binding to its promoter region. GMDS induces a glycolytic metabolic state via the cAMP/PKA-CREB-PFKFB2 signaling axis, thereby enhancing the proliferative and metastatic capacities of TNBC cells. Genetic ablation of GMDS impairs glycolytic flux and potently inhibits tumor growth, defining GMDS as a critical metabolic dependency in TNBC. Furthermore, structure-guided screening yields a candidate GMDS inhibitor that recapitulates the phenotypic effects of GMDS depletion and effectively inhibits the progression of TNBC, revealing a pharmacologically actionable metabolic vulnerability. Collectively, our findings establish a FOXC1-GMDS metabolic axis that connects lineage-specific transcriptional control to glycolytic rewiring, and position GMDS as a druggable metabolic effector and precision therapeutic target in TNBC.",
+        "authors": [
+          "Mingkai Gong",
+          "Meijuan Gong",
+          "Xian Zhao",
+          "Hongming Song",
+          "Qisheng Hao",
+          "Guofei Dong",
+          "Chengye Zhao",
+          "Qingze Li"
+        ],
+        "journal": "Cell Death and Disease",
+        "published": "2026-12-30",
+        "doi": "10.1038/s41419-026-09290-z",
+        "url": "https://doi.org/10.1038/s41419-026-09290-z",
+        "score": 5.786,
+        "matched_terms": [
+          "pharmacological",
+          "transcription factor"
+        ],
+        "bucket": "focus",
+        "reason": "研究问题：围绕肿瘤、癌症，针对该任务的关键难点给出新方案。",
+        "is_extractive": true,
+        "one_line": "肿瘤、癌症"
+      },
+      {
+        "uid": "openalex:W4405933357",
+        "source": "openalex",
+        "source_id": "W4405933357",
+        "title": "RNAGenesis: a generative foundation model for functional RNA therapeutics",
+        "abstract": "Understanding RNA sequence-structure-function relationships is essential for therapeutic design. Here we introduce RNAGenesis, a generative RNA foundation model integrating sequence representation, structure prediction, and functional design. Trained on diverse non-coding RNAs, RNAGenesis combines a sequence encoder, query-based latent compression, and diffusion with inference-time alignment. It achieves state-of-the-art performance on 10 of 13 BEACON tasks and strong performance in RNA tertiary structure prediction. We introduce RNATx-Bench, comprising over 100,000 experimentally validated sequences, and demonstrate strong predictive performance across antisense oligonucleotides, siRNAs, shRNAs, circular RNAs, aptamers, and untranslated region variants. Experimental validation identifies an IGFBP3-binding aptamer with a dissociation constant of 4.02 nM and guide RNA scaffolds that improve CRISPR-Cas9, base editing, and prime editing, with up to 2.5-fold improvement in cytosine base editing. RNAGenesis provides a unified framework for RNA understanding and functional design.",
+        "authors": [
+          "Zaixi Zhang",
+          "Ruofan Jin",
+          "Linlin Chao",
+          "Guangxue Xu",
+          "Youjuan Wang",
+          "Yikun Zhang",
+          "Guowei Zhou",
+          "Di Yin"
+        ],
+        "journal": "Nature Communications",
+        "published": "2026-12-30",
+        "doi": "10.1038/s41467-026-80093-8",
+        "url": "https://doi.org/10.1038/s41467-026-80093-8",
+        "score": 2.086,
+        "matched_terms": [],
+        "bucket": "adjacent",
+        "reason": "研究问题：围绕基础模型、生成式，针对该任务的关键难点给出新方案。\n方法：RNAGenesis、RNATx-Bench，将基础模型、预测、生成式纳入统一框架。\n特点优势：统一框架，兼顾多类信息；性能达到当前最优或优于基线。",
+        "is_extractive": true,
+        "one_line": "RNAGenesis · 基础模型、生成式"
+      },
+      {
+        "uid": "pubmed:43222911",
+        "source": "pubmed",
+        "source_id": "43222911",
+        "title": "Virtual-cell models for sequential cancer therapy: Pharmacological windows and experimental validation.",
+        "abstract": "Anticancer treatment alters apoptotic competence, cell cycling, chromatin and metabolism, creating transient vulnerabilities but potentially protecting survivors or increasing normal-tissue injury. This narrative review critically assesses how virtual-cell models could guide sequences, using evidence from mechanistic experiments, perturbation models and clinical sequencing trials. We distinguish drug order, exposure overlap, interval effects and adaptive treatment. A proposed validation framework requires measurable state changes, feasible exposure, benefit over timing-matched alternatives and durable tumour control within normal-tissue constraints. Mechanisms must be linked to measurements and experiments that could challenge the predicted advantage. Models must assess order, interval and decision value separately from molecular reconstruction, accounting for selection, hidden treatment history and accumulating simulation error. Current AI workflows support preclinical sequence nomination; clinical sequencing trials do not validate virtual-cell policies. Prospective evaluation must establish the predicted intermediate state and the benefit of acting on it.",
+        "authors": [
+          "Ben Wu",
+          "Shanshan Xie",
+          "Bin-Sheng He"
+        ],
+        "journal": "Critical reviews in oncology/hematology",
+        "published": "2026-12-21",
+        "doi": "10.1016/j.critrevonc.2026.105780",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43222911/",
+        "score": 3.0,
+        "matched_terms": [
+          "pharmacological"
+        ],
+        "bucket": "serendipity",
+        "reason": "研究问题：围绕药理学，针对该任务的关键难点给出新方案。\n现状不足：仍存在挑战。\n模型功能：可模拟细胞在扰动下的响应、评估候选调控关系。",
+        "is_extractive": true,
+        "one_line": "药理学、癌症"
+      }
+    ]
+  },
+  {
     "date": "2026-12-29",
     "generated_at": "2026-12-29T06:06:54+00:00",
     "interest": "跨物种迁移、基因网络调控、加药后响应预测；同时保留对邻近方向和跨界方法的关注",
