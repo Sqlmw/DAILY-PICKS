@@ -1,0 +1,144 @@
+{
+  "date": "2027-01-01",
+  "generated_at": "2027-01-01T05:36:03+00:00",
+  "interest": "跨物种迁移、基因网络调控、加药后响应预测；同时保留对邻近方向和跨界方法的关注",
+  "items": [
+    {
+      "uid": "biorxiv:10.64898/2026.08.24.746658",
+      "source": "biorxiv",
+      "source_id": "10.64898/2026.08.24.746658",
+      "title": "Regulatory stochasticity drives opposing phenotypic outcomes in cell-fate decision networks",
+      "abstract": "Models of gene regulatory networks (GRNs) underlying cell-fate decisions treat regulatory parameters as fixed quantities, although the effective strength of transcriptional regulation varies with molecular context. We asked how temporal fluctuations in interaction strength alter phenotype occupancy in multistable GRNs. We applied three stochastic update rules to the fold-change parameters of RACIPE ensembles of mutually inhibitory circuits. The rules describe fluctuations anchored to their initial values, a bounded additive random walk, and a multiplicative walk that strengthens interactions toward a maximal strength. We also tested additive and stationary (anchored) noise in Boolean models of epithelial--mesenchymal plasticity and gonadal-fate determination. Anchored fluctuations largely preserved deterministic occupancies of network states. Additive fluctuations increased occupancy of all-high co-expression states, an effect that extended to hybrid team-expression states in both biological networks. Multiplicative fluctuations increased single-high occupancy in most ODE motifs; the increase depended on network topology and on the maximum allowed interaction strength. Fixed-parameter controls reproduced much of the occupancy shift at low noise amplitudes. Faster fluctuations further increased all-high occupancy under additive noise, because derepression acts independently of the regulator whereas repression requires it, and reduced single-high occupancy under multiplicative noise, relative to controls with fixed draws from the same distribution. Thus, both the distribution and the timescale of regulatory fluctuations shape phenotype occupancy, with outcomes constrained by network topology.",
+      "authors": [
+        "Hari, K.",
+        " Gupta, A.",
+        " Shivakumar, L. M.",
+        " Kulkarni, P.",
+        " Salgia, R.",
+        " Jolly, M. K.",
+        " Levine, H."
+      ],
+      "journal": "bioRxiv 预印本",
+      "published": "2026-12-25",
+      "doi": "10.64898/2026.08.24.746658",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.08.24.746658v1",
+      "score": 7.0,
+      "matched_terms": [
+        "gene regulatory network",
+        "grn"
+      ],
+      "bucket": "focus",
+      "reason": "研究问题：研究交互强度的时序波动如何改变多稳态基因调控网络中的表型占据率。\n现状不足：现有 GRN 模型将调控参数视为固定值，未考虑随分子环境变化的波动。\n方法：将三种随机更新规则（锚定、有界加性随机游走、乘性随机游走）应用于 RACIPE 互抑制电路及 EMT、性腺命运决定模型。\n模型功能：分析交互强度波动对多稳态 GRN 表型占据率的影响，区分不同噪声类型。\n特点优势：区分锚定、加性和乘性波动，发现拓扑结构约束表型占据率。\n数据规模：数据规模为 RACIPE 互抑制电路集合及 EMT、性腺命运决定布尔模型。\n关键结果：锚定波动保持确定性占据率；加性波动增加所有高状态；乘性波动增加单高状态。\n局限：局限是表型占据率结果受网络拓扑约束。",
+      "is_extractive": false,
+      "one_line": "当前关注方向"
+    },
+    {
+      "uid": "pubmed:43253486",
+      "source": "pubmed",
+      "source_id": "43253486",
+      "title": "TRIM28 Modulates FOXA1 SUMOylation and Metabolic Adaptation Associated with Enzalutamide Resistance in Castration-Resistant Prostate Cancer.",
+      "abstract": "The transition from hormone-sensitive prostate cancer to castration-resistant prostate cancer is frequently accompanied by enzalutamide (ENZ) resistance. Here, single-cell gene regulatory network analysis and functional studies identified TRIM28 as a regulator associated with CRPC progression and ENZ resistance. Mechanistically, TRIM28 promoted SUMO3 modification of FOXA1 at K6 and K288, increasing FOXA1 stability, reducing SKP2-mediated K48-linked polyubiquitination, and enhancing FOXA1-AR interaction. This TRIM28-FOXA1-AR axis was associated with metabolic remodeling toward increased mitochondrial oxidative activity, including enhanced SLC2A4 expression, glucose uptake, oxidative phosphorylation, and mitochondrial ATP production. In parallel, TRIM28-expressing myofibroblastic cancer-associated fibroblasts(CAFs) exhibited increased glycolytic activity, LDHA/MCT4 expression, and lactate secretion following ENZ treatment. CAFs-derived lactate was associated with mitochondrial remodeling and oxidative metabolic adaptation in tumor cells. Virtual screening further identified K204-0043 as a candidate compound that modulates the TRIM28-FOXA1 interaction, reduces FOXA1 SUMOylation-associated signals, alters mitochondrial phenotypes, and enhances ENZ sensitivity. Collectively, these findings identify a TRIM28-centered regulatory network linking FOXA1-AR signaling, metabolic adaptation, and stromal crosstalk, and suggest the TRIM28-FOXA1 axis as a potential therapeutic vulnerability in ENZ-resistant prostate cancer.",
+      "authors": [
+        "Xiangpeng Zhan",
+        "Hao Wan",
+        "Tao Chen",
+        "Weiting Xie",
+        "Yunqiang Xiong",
+        "Hongji Hu",
+        "Situ Xiong",
+        "Sheng Li"
+      ],
+      "journal": "Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
+      "published": "2026-12-29",
+      "doi": "10.1002/advs.79401",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43253486/",
+      "score": 4.357,
+      "matched_terms": [
+        "gene regulatory network"
+      ],
+      "bucket": "focus",
+      "reason": "研究问题：探究CRPC进展及恩杂鲁胺耐药的分子机制，特别是TRIM28如何调控代谢适应。\n方法：采用单细胞基因调控网络分析、功能实验及虚拟筛选，鉴定TRIM28调控网络。\n模型功能：识别TRIM28为关键调节因子，揭示其通过SUMO3修饰FOXA1增强ENZ耐药的机制，并筛选出K204-0043候选化合物。\n特点优势：联合肿瘤细胞与CAF研究基质串扰，揭示TRIM28-FOXA1轴介导的代谢重编程及线粒体氧化适应机制。\n关键结果：发现TRIM28促进FOXA1在K6和K288位点的SUMO3修饰，增强SLC2A4表达、葡萄糖摄取及线粒体ATP产生，筛选出K204-0043。",
+      "is_extractive": false,
+      "one_line": "癌症"
+    },
+    {
+      "uid": "pubmed:43169754",
+      "source": "pubmed",
+      "source_id": "43169754",
+      "title": "Antler-inspired progenitor-derived nanovesicles empower functional skin restoration by orchestrating the regenerative niche.",
+      "abstract": "Full-thickness skin wounds rarely regenerate their original architecture; repair instead defaults to fibrotic closure without appendages or matched neurovascular supply. Drawing on the deer antler-the only mammalian organ that regenerates periodically and at scale-we isolated antler blastema progenitor cells (ABPCs) and characterised their secreted extracellular vesicles (ABPC-EVs) against adipose-derived MSC-EVs (ADSC-EVs) as a clinically relevant benchmark. Comparative multi-omic profiling (proteomic, lipidomic, and sRNA profiling) revealed distinct molecular architectures in ABPC-EVs, highlighting key bioactive cargo-such as enriched pro-regenerative miR-10a-5p-tailored for cutaneous restoration. In C57BL/6 full-thickness wounds, ABPC-EVs accelerated closure by 8-10 days relative to vehicle, shifted macrophages from an M1 to M2 profile, restrained α-SMA-positive myofibroblasts, and supported appendage-bearing repair with rete-ridge formation and a physiological COL I/III trajectory. Longitudinal scRNA-seq and perturbation assays revealed that ABPC-EVs promote early macrophage M2 polarization via Ldlr-mediated endocytosis and facilitate late-stage barrier execution through a fibroblast-to-keratinocyte FN1 axis. Knockdown of Ldlr or FN1 impaired EV uptake or attenuated keratinocyte migration and barrier gene expression (Serpinb5, Abca12, Pkp1). To address delivery, we engineered an HAMA-based microneedle patch (ABPC-EVs@MN) that provided reproducible dermal loading and sustained release. ABPC-EVs@MN accelerated healing in streptozotocin-induced diabetic mice, reduced scar-elevation index and reorganised collagen in a rabbit-ear hypertrophic-scar model, and produced ordered epidermal and appendage reconstruction in Bama swine full-thickness defects. Together, these integrated multi-omic, mechanistic, and cross-species bioengineering data position ABPC-EVs as a candidate bio-instructive modality for skin regeneration and motivate mechanistic, dosimetric and long-term safety studies before clinical translation.",
+      "authors": [
+        "Huiling Sun",
+        "Tingfeng Xue",
+        "Bohan Hu",
+        "Zhenguo Wang",
+        "Haocheng Yang",
+        "Jiajun Yao",
+        "Anhui Qin",
+        "Xueli Gao"
+      ],
+      "journal": "Bioactive materials",
+      "published": "2026-12-03",
+      "doi": "10.1016/j.bioactmat.2026.11.032",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43169754/",
+      "score": 3.5,
+      "matched_terms": [
+        "cross-species"
+      ],
+      "bucket": "focus",
+      "reason": "研究问题：全层皮肤伤口难以再生原始结构，修复通常导致纤维化闭合，缺乏附属器和神经血管供应。\n方法：分离鹿角芽基前体细胞（ABPCs）及其分泌的外泌体（ABPC-EVs），构建 HAMA 基质微针贴片（ABPC-EVs@MN）。\n模型功能：促进全层伤口愈合，加速闭合 8-10 天，促进巨噬细胞 M2 极化，抑制 α-SMA 阳性肌成纤维细胞，支持附属器修复。\n特点优势：基于“唯一周期性再生哺乳动物器官”灵感，富含 miR-10a-5p，通过 Ldlr 介导内吞和 FN1 轴促进 M2 极化及屏障执行。\n数据规模：C57BL/6 全层伤口、STZ 诱导糖尿病小鼠、兔耳肥厚性疤痕模型、巴马猪全层缺损。\n关键结果：加速愈合 8-10 天，巨噬细胞从 M1 转向 M2，抑制 α-SMA 阳性肌成纤维细胞，降低疤痕指数，有序重建表皮和附属器。\n局限：需要在临床转化前进行机制、剂量和长期安全性研究。",
+      "is_extractive": false,
+      "one_line": "生成式"
+    },
+    {
+      "uid": "pubmed:43218833",
+      "source": "pubmed",
+      "source_id": "43218833",
+      "title": "Study Provenance and Evaluation Sensitivity in Single-Cell Foundation Model Benchmarks.",
+      "abstract": "Single-cell foundation models are pretrained on public atlases and evaluated on the same resources, yet benchmarks rarely establish whether test data were training data or how evaluation choices shape comparisons. A record-matching procedure, validated against the documented training inventories of Universal Cell Embedding (UCE), scCello and Geneformer, recognizes 73%-100% of listed studies from publication records when inventory entries carry or resolve to study metadata and calls no study released after an inventory, but cannot identify which cells a model saw. On identical cells of blood, skin and lung cohorts (108 donors, 125 000 cells), Geneformer and scGPT, used without fine-tuning, do not exceed a well-configured expression baseline in macro recall, whereas the position of UCE depends on the baseline, classifier and metric. Thirty-two configurations of the expression baseline span 8-18 percentage points, as much as the encoders differ. scGPT reads 34%-41% of each cell's counts, and its deficit largely disappears against a baseline masked to the same genes; Geneformer reads 92%-97% and its deficit persists. Swapping among five lung references reverses some encoder-vs.-expression differences, and the held-out unit and metric change the meaning and even the sign of split effects. A benchmark result is therefore a statement about its configuration.",
+      "authors": [
+        "Hao Chi",
+        "Shaoqiu Chen",
+        "Hua Yang",
+        "Youping Deng"
+      ],
+      "journal": "Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
+      "published": "2026-12-20",
+      "doi": "10.1002/advs.79375",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43218833/",
+      "score": 1.6,
+      "matched_terms": [],
+      "bucket": "adjacent",
+      "reason": "研究问题：围绕基础模型、单细胞、基准，针对该任务的关键难点给出新方案。\n模型功能：可完成细胞类型分类、评估候选调控关系。\n特点优势：无需额外标注或先验信息。\n数据规模：125000 个细胞。",
+      "is_extractive": true,
+      "one_line": "基础模型、单细胞、基准"
+    },
+    {
+      "uid": "europepmc:43250069:MED",
+      "source": "europepmc",
+      "source_id": "43250069",
+      "title": "Integrated single-cell transcriptomics and weighted gene co-expression network analysis identify T-cell-associated diagnostic markers and drug-repurposing candidates for interstitial cystitis.",
+      "abstract": "",
+      "authors": [
+        "Zhao Y",
+        "Xu Z",
+        "Tao B",
+        "Wu J",
+        "Niu Y",
+        "He Y",
+        "Shi L",
+        "Wang L."
+      ],
+      "journal": "PLoS One",
+      "published": "2026-12-28",
+      "doi": "10.1371/journal.pone.0358175",
+      "url": "https://europepmc.org/article/MED/43250069",
+      "score": 0.643,
+      "matched_terms": [],
+      "bucket": "serendipity",
+      "reason": "",
+      "is_extractive": true,
+      "one_line": "单细胞、转录组"
+    }
+  ]
+}
