@@ -1,5 +1,137 @@
 [
   {
+    "date": "2027-01-02",
+    "generated_at": "2027-01-02T05:02:03+00:00",
+    "interest": "跨物种迁移、基因网络调控、加药后响应预测；同时保留对邻近方向和跨界方法的关注",
+    "items": [
+      {
+        "uid": "pubmed:43253486",
+        "source": "pubmed",
+        "source_id": "43253486",
+        "title": "TRIM28 Modulates FOXA1 SUMOylation and Metabolic Adaptation Associated with Enzalutamide Resistance in Castration-Resistant Prostate Cancer.",
+        "abstract": "The transition from hormone-sensitive prostate cancer to castration-resistant prostate cancer is frequently accompanied by enzalutamide (ENZ) resistance. Here, single-cell gene regulatory network analysis and functional studies identified TRIM28 as a regulator associated with CRPC progression and ENZ resistance. Mechanistically, TRIM28 promoted SUMO3 modification of FOXA1 at K6 and K288, increasing FOXA1 stability, reducing SKP2-mediated K48-linked polyubiquitination, and enhancing FOXA1-AR interaction. This TRIM28-FOXA1-AR axis was associated with metabolic remodeling toward increased mitochondrial oxidative activity, including enhanced SLC2A4 expression, glucose uptake, oxidative phosphorylation, and mitochondrial ATP production. In parallel, TRIM28-expressing myofibroblastic cancer-associated fibroblasts(CAFs) exhibited increased glycolytic activity, LDHA/MCT4 expression, and lactate secretion following ENZ treatment. CAFs-derived lactate was associated with mitochondrial remodeling and oxidative metabolic adaptation in tumor cells. Virtual screening further identified K204-0043 as a candidate compound that modulates the TRIM28-FOXA1 interaction, reduces FOXA1 SUMOylation-associated signals, alters mitochondrial phenotypes, and enhances ENZ sensitivity. Collectively, these findings identify a TRIM28-centered regulatory network linking FOXA1-AR signaling, metabolic adaptation, and stromal crosstalk, and suggest the TRIM28-FOXA1 axis as a potential therapeutic vulnerability in ENZ-resistant prostate cancer.",
+        "authors": [
+          "Xiangpeng Zhan",
+          "Hao Wan",
+          "Tao Chen",
+          "Weiting Xie",
+          "Yunqiang Xiong",
+          "Hongji Hu",
+          "Situ Xiong",
+          "Sheng Li"
+        ],
+        "journal": "Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
+        "published": "2026-12-29",
+        "doi": "10.1002/advs.79401",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43253486/",
+        "score": 4.143,
+        "matched_terms": [
+          "gene regulatory network"
+        ],
+        "bucket": "focus",
+        "reason": "研究问题：探究CRPC进展及恩杂鲁胺耐药机制，寻找潜在治疗靶点。\n方法：采用单细胞基因调控网络分析、功能研究及虚拟筛选方法。\n模型功能：鉴定TRIM28-FOXA1-AR轴调控网络，筛选增强恩杂鲁胺敏感性的化合物。\n特点优势：揭示基质串扰与代谢重塑关联，明确TRIM28对FOXA1 SUMO3修饰的具体位点。\n关键结果：鉴定出K204-0043化合物，降低FOXA1 SUMO化信号，增强ENZ敏感性。",
+        "is_extractive": false,
+        "one_line": "癌症"
+      },
+      {
+        "uid": "arxiv:2612.43743v1",
+        "source": "arxiv",
+        "source_id": "2612.43743v1",
+        "title": "Ripple: Post-Training Language Models to Predict Genetic and Chemical Perturbation Responses as Gene Sets",
+        "abstract": "Virtual cell models aim to simulate how cells change under different contexts and external perturbations. Predicting the effect of a genetic or chemical perturbation is a central task, yet most existing methods fit expression values or classify genes one at a time, making it hard to capture the overall response, gene-set outputs, and readable biological explanations together. We study how perturbation prediction can be posed as a natural-language task for large language models. Given a cell-line context and a CRISPRi target or a drug, the model directly generates the sets of upregulated and downregulated differentially expressed genes (DEGs), and is evaluated on gene-set hits, direction consistency, ranking, and pathway enrichment. Unlike per-gene QA such as PerturbQA, this avoids querying each candidate gene separately and models the whole response as one set-generation task. On this basis we post-train Qwen3.5-9B for DEG-set generation in three stages: SFT on relational biological knowledge from curated databases, SFT on genetic and chemical mechanistic reasoning traces, and reinforcement learning with DAPO using a direction-sensitive set reward that favours perturbation-specific genes. Across 3,045 test perturbations in 13 cell lines, Ripple-9B improves substantially over its supervised starting point and predicts its top-ranked genes as precisely as GPT-6.2-Astra, which wrote its training traces. Under prompt-aligned, budget-matched comparisons against non-LLM baselines, Ripple-9B outperforms an scVI latent-shift model on genetic top-20 precision and surpasses ridge regression on perturbation-specific SpecF1 whenever both target and cell line are new as well as on unseen-cell-line drug screens, whereas supervised ridge retains higher overall overlap when target or cell-line lookup is available.",
+        "authors": [
+          "Mutian Hong"
+        ],
+        "journal": "arXiv 预印本",
+        "published": "2026-12-11",
+        "doi": "",
+        "url": "http://arxiv.org/abs/2612.43743v1",
+        "score": 4.0,
+        "matched_terms": [
+          "chemical perturbation"
+        ],
+        "bucket": "focus",
+        "reason": "研究问题：围绕化学扰动、扰动，针对该任务的关键难点给出新方案。\n方法：Ripple，将化学扰动、扰动、CRISPRi纳入统一框架。\n模型功能：可模拟细胞在扰动下的响应、完成细胞类型分类、评估候选调控关系。\n特点优势：性能达到当前最优或优于基线。\n数据规模：13 个细胞系。",
+        "is_extractive": true,
+        "one_line": "Ripple · 化学扰动、扰动"
+      },
+      {
+        "uid": "pubmed:43169754",
+        "source": "pubmed",
+        "source_id": "43169754",
+        "title": "Antler-inspired progenitor-derived nanovesicles empower functional skin restoration by orchestrating the regenerative niche.",
+        "abstract": "Full-thickness skin wounds rarely regenerate their original architecture; repair instead defaults to fibrotic closure without appendages or matched neurovascular supply. Drawing on the deer antler-the only mammalian organ that regenerates periodically and at scale-we isolated antler blastema progenitor cells (ABPCs) and characterised their secreted extracellular vesicles (ABPC-EVs) against adipose-derived MSC-EVs (ADSC-EVs) as a clinically relevant benchmark. Comparative multi-omic profiling (proteomic, lipidomic, and sRNA profiling) revealed distinct molecular architectures in ABPC-EVs, highlighting key bioactive cargo-such as enriched pro-regenerative miR-10a-5p-tailored for cutaneous restoration. In C57BL/6 full-thickness wounds, ABPC-EVs accelerated closure by 8-10 days relative to vehicle, shifted macrophages from an M1 to M2 profile, restrained α-SMA-positive myofibroblasts, and supported appendage-bearing repair with rete-ridge formation and a physiological COL I/III trajectory. Longitudinal scRNA-seq and perturbation assays revealed that ABPC-EVs promote early macrophage M2 polarization via Ldlr-mediated endocytosis and facilitate late-stage barrier execution through a fibroblast-to-keratinocyte FN1 axis. Knockdown of Ldlr or FN1 impaired EV uptake or attenuated keratinocyte migration and barrier gene expression (Serpinb5, Abca12, Pkp1). To address delivery, we engineered an HAMA-based microneedle patch (ABPC-EVs@MN) that provided reproducible dermal loading and sustained release. ABPC-EVs@MN accelerated healing in streptozotocin-induced diabetic mice, reduced scar-elevation index and reorganised collagen in a rabbit-ear hypertrophic-scar model, and produced ordered epidermal and appendage reconstruction in Bama swine full-thickness defects. Together, these integrated multi-omic, mechanistic, and cross-species bioengineering data position ABPC-EVs as a candidate bio-instructive modality for skin regeneration and motivate mechanistic, dosimetric and long-term safety studies before clinical translation.",
+        "authors": [
+          "Huiling Sun",
+          "Tingfeng Xue",
+          "Bohan Hu",
+          "Zhenguo Wang",
+          "Haocheng Yang",
+          "Jiajun Yao",
+          "Anhui Qin",
+          "Xueli Gao"
+        ],
+        "journal": "Bioactive materials",
+        "published": "2026-12-03",
+        "doi": "10.1016/j.bioactmat.2026.11.032",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43169754/",
+        "score": 3.5,
+        "matched_terms": [
+          "cross-species"
+        ],
+        "bucket": "focus",
+        "reason": "研究问题：围绕生成式，针对该任务的关键难点给出新方案。\n特点优势：具备跨物种或跨细胞系泛化能力。",
+        "is_extractive": true,
+        "one_line": "生成式"
+      },
+      {
+        "uid": "europepmc:43262547:MED",
+        "source": "europepmc",
+        "source_id": "43262547",
+        "title": "MI-Workbench: An autonomous multi-agent platform for mechanistic interpretability of biological foundation models.",
+        "abstract": "",
+        "authors": [
+          "Kendiukhov I."
+        ],
+        "journal": "PLoS One",
+        "published": "2026-12-31",
+        "doi": "10.1371/journal.pone.0365137",
+        "url": "https://europepmc.org/article/MED/43262547",
+        "score": 1.871,
+        "matched_terms": [],
+        "bucket": "adjacent",
+        "reason": "",
+        "is_extractive": true,
+        "one_line": "MI-Workbench · 基础模型"
+      },
+      {
+        "uid": "arxiv:2612.38195v1",
+        "source": "arxiv",
+        "source_id": "2612.38195v1",
+        "title": "CREST: Contrastive Metric Learning for Perturbation Modeling and Retrieval",
+        "abstract": "In target and drug discovery, the vast combinatorial space of genetic and compound perturbations makes exhaustive screening intractable, positioning candidate retrieval -- the in silico prioritization of promising conditions for physical validation -- as a central practical application. Yet current models frequently fail to rank candidates reliably across unseen cellular contexts, suffering from mode collapse, a behavior encouraged by pointwise reconstruction losses that lack geometric constraints to separate distinct perturbation signatures. We present CREST (Contrastive Retrieval of Expression State Transitions), a metric learning framework that co-embeds context-conditioned perturbation queries and measured transcriptional responses via contrastive alignment, learning a shared geometry that separates distinct conditions for similarity-based candidate ranking. On LINCS L1000 profiles, CREST substantially outperforms all evaluated baselines on candidate retrieval under cell line holdout, and as context diversity scales to 92 cell line-modality pairs, CREST exhibits near-linear gains in retrieval, while capacity-matched pointwise models remain nearly flat. Beyond candidate ranking, CREST's discriminative space flexibly extends to transcriptional response prediction: retrieving nearest-neighbor reference profiles for unseen queries yields response estimates that match or outperform dedicated models. Moreover, CREST extends natively to multi-context single-cell Perturb-seq: on a recently released benchmark for inverse perturbation retrieval across unseen contexts, it significantly outperforms 12 of 13 baselines and achieves near-parity with the top method despite training on fewer cellular contexts. Overall, CREST highlights contrastive metric learning as an effective, scalable foundation for candidate prioritization and perturbation response prediction within a single geometric framework.",
+        "authors": [
+          "An Wang",
+          "David Richmond",
+          "Meena Subramanian",
+          "Alexander P. Wu"
+        ],
+        "journal": "arXiv 预印本",
+        "published": "2026-12-23",
+        "doi": "",
+        "url": "http://arxiv.org/abs/2612.38195v1",
+        "score": 1.0,
+        "matched_terms": [
+          "compound perturbation"
+        ],
+        "bucket": "serendipity",
+        "reason": "研究问题：围绕扰动，针对该任务的关键难点给出新方案。\n方法：CREST，将化合物扰动、扰动、单细胞纳入统一框架。\n模型功能：可评估候选调控关系。\n特点优势：性能达到当前最优或优于基线；计算效率高、可扩展。\n数据规模：92 个细胞。",
+        "is_extractive": true,
+        "one_line": "CREST · 扰动"
+      }
+    ]
+  },
+  {
     "date": "2027-01-01",
     "generated_at": "2027-01-01T17:18:52+00:00",
     "interest": "跨物种迁移、基因网络调控、加药后响应预测；同时保留对邻近方向和跨界方法的关注",
